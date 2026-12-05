@@ -12,7 +12,7 @@ These are checked by `node scripts/check.mjs` (or `bun scripts/check.mjs`). A pu
 - **Plain ASCII only.** Straight quotes `'`, three dots `...`, no curly quotes, no accents, no emoji. The game font drops anything else.
 - **No double quotes inside a line.** They end the value early and break the whole file.
 - **No em dashes or en dashes.** Use a comma, a full stop or `...` instead.
-- **Keep `%` and `%%` exactly as they are.** Some maps need the doubled form.
+- **Write a percent sign once: `75%`, never `75%%`.** The text is shown as written, so a doubled sign shows up doubled.
 - **Leave counters alone.** Lines that are only a number (`"7"`) are countdown digits.
 - **Leave the robot language alone.** The `0101...` lines stay as they are.
 - **`GAME_TEXT` and `GAME_TEXT_TF` stay `"MOD"`.** They are markers, not text.
@@ -57,6 +57,28 @@ A light touch of each class's own voice. The line must still read clearly to som
 - **Gray:** calm, superior, threatening.
 - **Merasmus:** theatrical, self-important, a bit pathetic.
 - **Announcer:** the robots' arena host. Big, showy, wrestling-ring energy.
+
+## Who they are
+
+The voices above are how each class sounds. This is who they are, from the Meet the Team films, the official comics and the wider TF2 story. Use it to pick the right attitude for a line, not to add story.
+
+- **Scout:** from Boston, the youngest of eight brothers. Brags, talks over people, needs to be the best. Baseball and Bonk! fan. Doesn't know Spy is his father, and finds Spy creepy.
+- **Soldier:** a self-made patriot who was never actually in the army. Gets history and famous quotes wrong with total confidence. Merasmus is his roommate. Not smart, but brave and loyal to the team.
+- **Pyro:** nobody knows who is under the mask. Sees the world as a happy candy land while setting it on fire. Gentle and childlike, gleeful in a fight.
+- **Demoman:** Tavish DeGroot from Ullapool, Scotland. One eye, always a bottle within reach, explosives run in his family. Loud, cheerful, a mean fighter when sober enough. Gets on with Soldier.
+- **Heavy:** Russian, softer-spoken and smarter than he looks. Loves his minigun Sasha and his sandvich more than most people. Medic is his closest friend. Calls weak enemies tiny or babies.
+- **Engineer:** Dell Conagher from Texas, a soft-spoken problem solver with a stack of engineering degrees. Plays guitar. Fixes things first, panics never.
+- **Medic:** German, lost his medical licence, and enjoys his experiments a little too much. Keeps doves. Cheerful about blood. Heavy's closest friend.
+- **Sniper:** an Australian bushman who lives in his camper van. Calls himself a professional, not a killer. Dry, patient, a loner. Jarate is his.
+- **Spy:** French, smokes, impeccably polite and quietly superior. Secretly Scout's father. Calls the others gentlemen or laborers, never panics in public.
+- **Gray Mann:** the third Mann brother, who built the robot army to take Mann Co. Polite, patient and completely ruthless.
+- **Merasmus:** a wizard who can never quite win. Theatrical, easily offended, and Soldier's long-suffering roommate.
+
+How to use it:
+
+- Let a trait change the attitude of a line, not its facts. Spy stays calm when everyone else shouts. Engineer solves, Soldier charges, Heavy is blunt but not stupid.
+- Small references are fine where they fit the moment: Heavy and his sandvich, Medic's doves, Sniper being a professional, Soldier getting a quote wrong. One per scene at most, never in a line that carries a plot point.
+- Never add story the map does not show. No new relationships, reveals or jokes that need wiki knowledge to follow.
 
 ## Game messages
 

@@ -65,4 +65,4 @@ Spotted a typo, a line that sounds off, or something that does not match what ha
 ## Credits
 
 - **redmyclan** made Machine Attacks. **Teratorn** modified Episode 10b.
-- Subtitle fixes by the titan.tf team, **fk456**, **Ah_Roon** and everyone who sent a pull request.
+- Subtitle fixes by the titan.tf team, **fk456**, **Ah_Roon**, **Realswitzer** and everyone who sent a pull request.
