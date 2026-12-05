@@ -57,7 +57,8 @@ for (const file of files) {
     if (before !== undefined && /^\d+$/.test(before) && value !== before) fail(file, n, "counter digits must not change");
     const binary = (s) => (s.match(/[01]{8,}/) || [""])[0];
     if (before !== undefined && binary(before) && binary(value) !== binary(before)) fail(file, n, "robot language must not change");
-    // Some maps need %% where others use %, so count a doubled one as one.
+    // The text is shown as written, so a doubled %% shows up doubled in game.
+    if (value.includes("%%")) fail(file, n, "write % once, not %%");
     const pct = (s) => (s.replace(/%%/g, "%").match(/%/g) || []).length;
     if (before !== undefined && pct(before) !== pct(value)) fail(file, n, `% count changed (${pct(before)} to ${pct(value)})`);
     if (value.trim() !== value || / {2,}/.test(value)) fail(file, n, "extra spaces");
