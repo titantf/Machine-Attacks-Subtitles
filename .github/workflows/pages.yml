@@ -1,0 +1,40 @@
+name: Pages
+
+# Publishes the landing page in site/ to GitHub Pages on every push to master that touches site/.
+# Preview: https://titantf.github.io/Machine-Attacks-Subtitles/ (later https://ma.titan.tf/).
+# Static files only, no build step. Free while the repo is public. Same setup as jiaweing/orchard.
+# The site is served under /Machine-Attacks-Subtitles/ on the preview and under / on ma.titan.tf,
+# so pages in site/ must link their files with relative paths.
+
+on:
+  push:
+    branches: [master]
+    paths: ['site/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
