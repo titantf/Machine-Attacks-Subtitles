@@ -1,12 +1,68 @@
 # Machine Attacks Subtitles
-This is a community project to fix the subtitles for Machine Attacks.
 
-### How does this work?
----
-Each map's subtitles are listed in their own .cfg file. The lines found in these files will directly override the ones shown in the game.
+Better English for **Machine Attacks**, the 21-map Mann vs Machine story campaign by redmyclan. The maps tell their story through on-screen text, and the original lines were hard to follow. This project rewrites every line so the story reads clearly and each class sounds like themselves, without changing a single map.
 
-### I want to make a change!
----
-If you wish to make a change to the subtitles, [fork](https://github.com/TitanTF/Machine-Attacks-Subtitles/fork) this repository and edit on your forked repository. Then make a pull request to this repository. We will review the changes accordingly.
+The subtitles run on the [titan.tf](https://titan.tf) MvM servers.
 
-Only edit the files within the `Updated` folder.
+## The campaign
+
+| Episode | Chapter | File |
+| --- | --- | --- |
+| 1 | Machine Attacks | `mvm_ma_ep1_3_1` |
+| 2 | Escape | `mvm_ma_ep2_3_1` |
+| 3 | To a New Place | `mvm_ma_ep3_3` |
+| 4 | Reaper | `mvm_ma_ep4_3_1` |
+| 5 | Into the Deep | `mvm_ma_ep5_3` |
+| 6 | The Mastermind | `mvm_ma_ep6_3` |
+| 7 | The Trial | `mvm_ma_ep7_3` |
+| 8 | The Waves | `mvm_ma_ep8_3` |
+| 9 | The Battle Ships | `mvm_ma_ep9_3` |
+| 10 | Death Ahead | `mvm_ma_ep10_3` |
+| 10b | Afterlife | `mvm_ma_ep10b_4_tera` |
+| 11 | We Are Back! | `mvm_ma_ep11_3` |
+| 12 | The Rebel Robot | `mvm_ma_ep12_3` |
+| 12, part 1 | No title card | `mvm_ma_ep12b1_3` |
+| 12, part 2 | No title card | `mvm_ma_ep12b2_3` |
+| 12, part 3 | No title card | `mvm_ma_ep12b3_3` |
+| 13 | Dust | `mvm_ma_ep13_3` |
+| 14 | Welcome to Mann City | `mvm_ma_ep14_3_fix3` |
+| 15 | The Way to the Main Base | `mvm_ma_ep15_3_fix` |
+| 16 | Final Fight! | `mvm_ma_ep16_3` |
+| 16b | No title card | `mvm_ma_ep16b_3` |
+
+## How it works
+
+Each map has one `.cfg` file. Every line pairs a map text entity with the words it should show:
+
+```
+"t_scd_e_96458"		"Sniper: Over here, everyone! Found the door!"
+```
+
+The key on the left is the entity's name plus its Hammer ID. When a round starts, the server plugin finds each `game_text` and `game_text_tf` entity in the map, looks up its key, and swaps the text. The map file itself is never touched, so the maps stay the same for everyone.
+
+| Folder | What it holds |
+| --- | --- |
+| `Updated/` | The rewritten subtitles. These are the files servers load. |
+| `Original/` | The text exactly as it ships in the maps. Reference only, never edit. |
+
+### Running it on your server
+
+Copy the files from `Updated/` into `addons/sourcemod/configs/maps_translation/` on your server. The file name must match the map name. You also need a plugin that applies them; titan.tf uses its own translation hook plugin for this.
+
+## Help improve them
+
+Spotted a typo, a line that sounds off, or something that does not match what happens on screen?
+
+1. [Fork this repository](https://github.com/TitanTF/Machine-Attacks-Subtitles/fork) and edit the files in `Updated/`.
+2. Read the [style guide](STYLE.md). It covers the rules every line has to follow and how each class talks.
+3. Run the checker from the repo root and make sure it passes:
+   ```
+   node scripts/check.mjs
+   ```
+   It works with `bun` too. It catches changed keys, lines that are too long, characters the game cannot show, and other mistakes that would break a map.
+4. Open a pull request. We review every change.
+
+## Credits
+
+- **redmyclan** made Machine Attacks. **Teratorn** modified Episode 10b.
+- Subtitle fixes by the titan.tf team, **fk456**, **Ah_Roon** and everyone who sent a pull request.
