@@ -1044,9 +1044,23 @@ footer a:hover {
 		aspect-ratio: 4 / 3;
 	}
 }
+.brand {
+	white-space: nowrap;
+}
 @media (max-width: 360px) {
 	.wrap {
 		width: calc(100% - 28px);
+	}
+	.brand {
+		font-size: 0.9rem;
+		gap: 8px;
+	}
+	.brand svg {
+		width: 26px;
+		height: 26px;
+	}
+	.top nav {
+		gap: 2px;
 	}
 	.top nav a {
 		padding: 8px 11px;
