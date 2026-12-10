@@ -16,6 +16,7 @@
 <link rel="preload" href="fonts/PixelifySans-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/HankenGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -92,10 +93,10 @@
 			<p>Blast open a vault door. Shoot the missiles off a robot train. Hack the only gate out while wave after wave comes in. Ride an elevator until it crashes. Parachute onto a battleship. Escape a self-destructing base in bumper cars.</p>
 		</div>
 		<dl class="facts">
-			<div><dt>21</dt><dd>maps, from Episode 1 to Episode 16b</dd></div>
-			<div><dt>9</dt><dd>Reapers, Gray Mann's elite robots, one for each class</dd></div>
-			<div><dt>50,000</dt><dd>health on a Titan Robot, the giants of the later maps</dd></div>
-			<div><dt>6</dt><dd>players, the same team size as any Mann vs. Machine mission</dd></div>
+			<div><dt><span class="ma-count" style="--c:21"><span>21</span></span></dt><dd>maps, from Episode 1 to Episode 16b</dd></div>
+			<div><dt><span class="ma-count" style="--c:9"><span>9</span></span></dt><dd>Reapers, Gray Mann's elite robots, one for each class</dd></div>
+			<div><dt><span class="ma-count" style="--c:50000"><span>50,000</span></span></dt><dd>health on a Titan Robot, the giants of the later maps</dd></div>
+			<div><dt><span class="ma-count" style="--c:6"><span>6</span></span></dt><dd>players, the same team size as any Mann vs. Machine mission</dd></div>
 		</dl>
 	</div>
 </section>
@@ -141,6 +142,33 @@
 		<p class="lede">Five stretches of road, from a fallen base to the top of Gray's tower. Every line quoted here is said on screen in the maps.</p>
 	</div>
 
+	<nav class="story-nav" aria-label="Story progress">
+		<p class="story-now" aria-hidden="true"><span style="--t:--s1">Machine Attacks</span><span style="--t:--s2">Escape</span><span style="--t:--s3">To a New Place</span><span style="--t:--s4">Reaper</span><span style="--t:--s5">Into the Deep</span><span style="--t:--s6">The Mastermind</span><span style="--t:--s7">The Trial</span><span style="--t:--s8">The Waves</span><span style="--t:--s9">The Battle Ships</span><span style="--t:--s10">Death Ahead</span><span style="--t:--s11">Afterlife</span><span style="--t:--s12">We Are Back!</span><span style="--t:--s13">The Rebel Robot</span><span style="--t:--s14">Out by bumper car</span><span style="--t:--s15">Dust</span><span style="--t:--s16">Welcome to Mann City</span><span style="--t:--s17">The Way to the Main Base</span><span style="--t:--s18">Final Fight!</span><span style="--t:--s19">The Gray Arena</span></p>
+		<ol>
+			<li><a href="#map-1" style="--t:--s1" aria-label="Episode 1: Machine Attacks"><span>1</span></a></li>
+			<li><a href="#map-2" style="--t:--s2" aria-label="Episode 2: Escape"><span>2</span></a></li>
+			<li><a href="#map-3" style="--t:--s3" aria-label="Episode 3: To a New Place"><span>3</span></a></li>
+			<li><a href="#map-4" style="--t:--s4" aria-label="Episode 4: Reaper"><span>4</span></a></li>
+			<li><a href="#map-5" style="--t:--s5" aria-label="Episode 5: Into the Deep"><span>5</span></a></li>
+			<li><a href="#map-6" style="--t:--s6" aria-label="Episode 6: The Mastermind"><span>6</span></a></li>
+			<li><a href="#map-7" style="--t:--s7" aria-label="Episode 7: The Trial"><span>7</span></a></li>
+			<li><a href="#map-8" style="--t:--s8" aria-label="Episode 8: The Waves"><span>8</span></a></li>
+			<li><a href="#map-9" style="--t:--s9" aria-label="Episode 9: The Battle Ships"><span>9</span></a></li>
+			<li><a href="#map-10" style="--t:--s10" aria-label="Episode 10: Death Ahead"><span>10</span></a></li>
+			<li><a href="#map-11" style="--t:--s11" aria-label="Episode 10b: Afterlife"><span>10b</span></a></li>
+			<li><a href="#map-12" style="--t:--s12" aria-label="Episode 11: We Are Back!"><span>11</span></a></li>
+			<li><a href="#map-13" style="--t:--s13" aria-label="Episode 12: The Rebel Robot"><span>12</span></a></li>
+			<li><a href="#map-14" style="--t:--s14;--a:0.0%;--b:33.3%" aria-label="Episode 12, part 1: Out by bumper car"><span>12.1</span></a></li>
+			<li><a href="#map-14" style="--t:--s14;--a:33.3%;--b:66.7%" aria-label="Episode 12, part 2: Out by bumper car"><span>12.2</span></a></li>
+			<li><a href="#map-14" style="--t:--s14;--a:66.7%;--b:100.0%" aria-label="Episode 12, part 3: Out by bumper car"><span>12.3</span></a></li>
+			<li><a href="#map-17" style="--t:--s15" aria-label="Episode 13: Dust"><span>13</span></a></li>
+			<li><a href="#map-18" style="--t:--s16" aria-label="Episode 14: Welcome to Mann City"><span>14</span></a></li>
+			<li><a href="#map-19" style="--t:--s17" aria-label="Episode 15: The Way to the Main Base"><span>15</span></a></li>
+			<li><a href="#map-20" style="--t:--s18" aria-label="Episode 16: Final Fight!"><span>16</span></a></li>
+			<li><a href="#map-21" style="--t:--s19" aria-label="Episode 16b: The Gray Arena"><span>16b</span></a></li>
+		</ol>
+	</nav>
+
 	<article class="act a1" aria-labelledby="act1">
 		<div class="wrap">
 			<header class="act-head">
@@ -150,8 +178,13 @@
 					<p>Episodes 1 to 3</p>
 				</div>
 			</header>
+			<div class="act-stage" aria-hidden="true">
+				<figure class="st st-print" style="--t:--s1"><img src="img/ep1.webp" alt="" width="498" height="384" loading="lazy" decoding="async"><figcaption>Episode <b>1</b></figcaption></figure>
+				<figure class="st" style="--t:--s2"><img src="img/ep2.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>2</b></figcaption></figure>
+				<figure class="st" style="--t:--s3"><img src="img/ep3.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>3</b></figcaption></figure>
+			</div>
 			<ol class="eps">
-				<li class="ep lead">
+				<li class="ep lead" id="map-1" style="--t:--s1">
 					<img class="print" src="img/ep1.webp" alt="A RED base yard with fire under the walkways" width="498" height="384" loading="lazy">
 					<div class="ep-text">
 						<p class="ep-no">Episode 1 <span>mvm_ma_ep1_3_1</span></p>
@@ -160,7 +193,7 @@
 						<q>Demoman: Then let's blast the door down, lads! No door's too strong for my bombs!</q>
 					</div>
 				</li>
-				<li class="ep">
+				<li class="ep" id="map-2" style="--t:--s2">
 					<img src="img/ep2.webp" alt="Demoman under red laser beams" width="416" height="236" loading="lazy">
 					<div class="ep-text">
 						<p class="ep-no">Episode 2 <span>mvm_ma_ep2_3_1</span></p>
@@ -169,7 +202,7 @@
 						<q>Soldier: A road block? Nothing stops a true patriot! Clear it, NOW!</q>
 					</div>
 				</li>
-				<li class="ep">
+				<li class="ep" id="map-3" style="--t:--s3">
 					<img src="img/ep3.webp" alt="The team on top of a train in the desert" width="416" height="236" loading="lazy">
 					<div class="ep-text">
 						<p class="ep-no">Episode 3 <span>mvm_ma_ep3_3</span></p>
@@ -191,8 +224,14 @@
 					<p>Episodes 4 to 7</p>
 				</div>
 			</header>
+			<div class="act-stage" aria-hidden="true">
+				<figure class="st" style="--t:--s4"><img src="img/ep4.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>4</b></figcaption></figure>
+				<figure class="st" style="--t:--s5"><img src="img/ep5.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>5</b></figcaption></figure>
+				<figure class="st" style="--t:--s6"><img src="img/ep6.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>6</b></figcaption></figure>
+				<figure class="st" style="--t:--s7"><img src="img/ep7.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>7</b></figcaption></figure>
+			</div>
 			<ol class="eps">
-				<li class="ep lead">
+				<li class="ep lead" id="map-4" style="--t:--s4">
 					<img src="img/ep4.webp" alt="Mercs fighting a robot in a hall" width="416" height="236" loading="lazy">
 					<div class="ep-text">
 						<p class="ep-no">Episode 4 <span>mvm_ma_ep4_3_1</span></p>
@@ -201,7 +240,7 @@
 						<q>Jakete: It's time to PLAY BALL!</q>
 					</div>
 				</li>
-				<li class="ep">
+				<li class="ep" id="map-5" style="--t:--s5">
 					<img src="img/ep5.webp" alt="Mercs at the rail of a dark platform" width="416" height="236" loading="lazy">
 					<div class="ep-text">
 						<p class="ep-no">Episode 5 <span>mvm_ma_ep5_3</span></p>
@@ -210,7 +249,7 @@
 						<q>Medic: Ja, I will heal everyone now! So much blood... wunderbar.</q>
 					</div>
 				</li>
-				<li class="ep">
+				<li class="ep" id="map-6" style="--t:--s6">
 					<img src="img/ep6.webp" alt="Spy and Sniper sitting in a robot base" width="416" height="236" loading="lazy">
 					<div class="ep-text">
 						<p class="ep-no">Episode 6 <span>mvm_ma_ep6_3</span></p>
@@ -219,7 +258,7 @@
 						<q>Bannai: Now I am a SAMURAI!</q>
 					</div>
 				</li>
-				<li class="ep">
+				<li class="ep" id="map-7" style="--t:--s7">
 					<img src="img/ep7.webp" alt="The whole RED team charging under a blue sky" width="416" height="236" loading="lazy">
 					<div class="ep-text">
 						<p class="ep-no">Episode 7 <span>mvm_ma_ep7_3</span></p>
@@ -241,8 +280,13 @@
 					<p>Episodes 8 to 10</p>
 				</div>
 			</header>
+			<div class="act-stage" aria-hidden="true">
+				<figure class="st" style="--t:--s8"><img src="img/ep8.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>8</b></figcaption></figure>
+				<figure class="st" style="--t:--s9"><img src="img/ep9.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>9</b></figcaption></figure>
+				<figure class="st" style="--t:--s10"><img src="img/ep10.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>10</b></figcaption></figure>
+			</div>
 			<ol class="eps">
-				<li class="ep lead">
+				<li class="ep lead" id="map-8" style="--t:--s8">
 					<img src="img/ep8.webp" alt="Engineer and Heavy in a pipe room" width="416" height="236" loading="lazy">
 					<div class="ep-text">
 						<p class="ep-no">Episode 8 <span>mvm_ma_ep8_3</span></p>
@@ -251,7 +295,7 @@
 						<q>Spencer: By the POWER of POOTIS, I will judge you ALL!</q>
 					</div>
 				</li>
-				<li class="ep">
+				<li class="ep" id="map-9" style="--t:--s9">
 					<img src="img/ep9.webp" alt="Mercs on the deck of a ship at night" width="416" height="236" loading="lazy">
 					<div class="ep-text">
 						<p class="ep-no">Episode 9 <span>mvm_ma_ep9_3</span></p>
@@ -260,7 +304,7 @@
 						<q>Soldier: I have parachutes for everyone! Use them!</q>
 					</div>
 				</li>
-				<li class="ep">
+				<li class="ep" id="map-10" style="--t:--s10">
 					<img src="img/ep10.webp" alt="A Titan Robot in a red room" width="416" height="236" loading="lazy">
 					<div class="ep-text">
 						<p class="ep-no">Episode 10 <span>mvm_ma_ep10_3</span></p>
@@ -282,8 +326,15 @@
 					<p>Episodes 10b to 13</p>
 				</div>
 			</header>
+			<div class="act-stage" aria-hidden="true">
+				<figure class="st st-print" style="--t:--s11"><img src="img/ep10b.webp" alt="" width="469" height="474" loading="lazy" decoding="async"><figcaption>Episode <b>10b</b></figcaption></figure>
+				<figure class="st" style="--t:--s12"><img src="img/ep11.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>11</b></figcaption></figure>
+				<figure class="st" style="--t:--s13"><img src="img/ep12.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>12</b></figcaption></figure>
+				<figure class="st" style="--t:--s14"><img src="img/ep12b1.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>12.1 to 12.3</b></figcaption></figure>
+				<figure class="st" style="--t:--s15"><img src="img/ep13.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>13</b></figcaption></figure>
+			</div>
 			<ol class="eps">
-				<li class="ep lead">
+				<li class="ep lead" id="map-11" style="--t:--s11">
 					<img class="print" src="img/ep10b.webp" alt="Three prints of the underworld: a graveyard over lava and red caves" width="469" height="474" loading="lazy">
 					<div class="ep-text">
 						<p class="ep-no">Episode 10b <span>mvm_ma_ep10b_4_tera</span></p>
@@ -292,7 +343,7 @@
 						<q>Merasmus: It's not even Halloween! Wait... is it?</q>
 					</div>
 				</li>
-				<li class="ep">
+				<li class="ep" id="map-12" style="--t:--s12">
 					<img src="img/ep11.webp" alt="Mercs in a dark warehouse" width="416" height="236" loading="lazy">
 					<div class="ep-text">
 						<p class="ep-no">Episode 11 <span>mvm_ma_ep11_3</span></p>
@@ -301,7 +352,7 @@
 						<q>Scout: You! THIEF! Give us back all our money!</q>
 					</div>
 				</li>
-				<li class="ep">
+				<li class="ep" id="map-13" style="--t:--s13">
 					<img src="img/ep12.webp" alt="RED mercs on a floor covered in money" width="416" height="236" loading="lazy">
 					<div class="ep-text">
 						<p class="ep-no">Episode 12 <span>mvm_ma_ep12_3</span></p>
@@ -310,7 +361,7 @@
 						<q>Metalgen: And now I will turn this money... into my POWER!</q>
 					</div>
 				</li>
-				<li class="ep">
+				<li class="ep" id="map-14" style="--t:--s14">
 					<img src="img/ep12b1.webp" alt="Heavy driving a bumper car" width="416" height="236" loading="lazy">
 					<div class="ep-text">
 						<p class="ep-no">Episode 12, parts 1 to 3 <span>mvm_ma_ep12b1_3 to b3</span></p>
@@ -319,7 +370,7 @@
 						<q>Engineer: Reckon we take these bumper cars to Gray's main base.</q>
 					</div>
 				</li>
-				<li class="ep">
+				<li class="ep" id="map-17" style="--t:--s15">
 					<img src="img/ep13.webp" alt="A Sniper with a grappling hook in a canyon" width="416" height="236" loading="lazy">
 					<div class="ep-text">
 						<p class="ep-no">Episode 13 <span>mvm_ma_ep13_3</span></p>
@@ -341,8 +392,14 @@
 					<p>Episodes 14 to 16b</p>
 				</div>
 			</header>
+			<div class="act-stage" aria-hidden="true">
+				<figure class="st" style="--t:--s16"><img src="img/ep14.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>14</b></figcaption></figure>
+				<figure class="st" style="--t:--s17"><img src="img/ep15.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>15</b></figcaption></figure>
+				<figure class="st" style="--t:--s18"><img src="img/ep16.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>16</b></figcaption></figure>
+				<figure class="st" style="--t:--s19"><img src="img/ep16b.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>16b</b></figcaption></figure>
+			</div>
 			<ol class="eps">
-				<li class="ep lead">
+				<li class="ep lead" id="map-18" style="--t:--s16">
 					<img src="img/ep14.webp" alt="Soldier looking over Mann City at night" width="416" height="236" loading="lazy">
 					<div class="ep-text">
 						<p class="ep-no">Episode 14 <span>mvm_ma_ep14_3_fix3</span></p>
@@ -351,7 +408,7 @@
 						<q>Heavy: Do not worry! We crushed over 9000 robots. Let us go!</q>
 					</div>
 				</li>
-				<li class="ep">
+				<li class="ep" id="map-19" style="--t:--s17">
 					<img src="img/ep15.webp" alt="A Robot Spy and a Sniper on a rooftop at dusk" width="416" height="236" loading="lazy">
 					<div class="ep-text">
 						<p class="ep-no">Episode 15 <span>mvm_ma_ep15_3_fix</span></p>
@@ -360,7 +417,7 @@
 						<q>Robot Sniper: HOLY CRAP! TANKS! I SEE TANKS!</q>
 					</div>
 				</li>
-				<li class="ep">
+				<li class="ep" id="map-20" style="--t:--s18">
 					<img src="img/ep16.webp" alt="The team in a dark hall full of spikes" width="416" height="236" loading="lazy">
 					<div class="ep-text">
 						<p class="ep-no">Episode 16 <span>mvm_ma_ep16_3</span></p>
@@ -369,7 +426,7 @@
 						<q>Spy: We are here to defeat you, you moron. Prepare yourself.</q>
 					</div>
 				</li>
-				<li class="ep">
+				<li class="ep" id="map-21" style="--t:--s19">
 					<img src="img/ep16b.webp" alt="Heavy facing a robot in a lit corridor" width="416" height="236" loading="lazy">
 					<div class="ep-text">
 						<p class="ep-no">Episode 16b <span>mvm_ma_ep16b_3</span></p>
@@ -631,37 +688,37 @@
 		<ul class="giants">
 			<li>
 				<img src="img/reapers/giantsoldier.webp" alt="Giant Soldier Boss" width="480" height="640" loading="lazy">
-				<p class="g-tag"><span>Episode 1</span> <b>50,000</b></p>
+				<p class="g-tag"><span>Episode 1</span> <b><span class="ma-count" style="--c:50000"><span>50,000</span></span></b></p>
 				<h4>Giant Soldier Boss</h4>
 				<p>The first boss. It walks at half speed with the Original, saves up a full clip, then fires every rocket at once, all of them crits.</p>
 			</li>
 			<li>
 				<img src="img/reapers/latebackup.webp" alt="Late Backup" width="480" height="640" loading="lazy">
-				<p class="g-tag"><span>Episode 5</span> <b>99,999</b></p>
+				<p class="g-tag"><span>Episode 5</span> <b><span class="ma-count" style="--c:99999"><span>99,999</span></span></b></p>
 				<h4>Late Backup</h4>
 				<p>An SMG that never stops firing. Its hits bleed, it does 2x damage to buildings, and sentries do a fifth of their damage to it.</p>
 			</li>
 			<li>
 				<img src="img/reapers/tankheavy.webp" alt="Tank Heavy" width="480" height="640" loading="lazy">
-				<p class="g-tag"><span>Episode 8</span> <b>50,000</b></p>
+				<p class="g-tag"><span>Episode 8</span> <b><span class="ma-count" style="--c:50000"><span>50,000</span></span></b></p>
 				<h4>Tank Heavy</h4>
 				<p>Apoco-Fists only, walking at a third of the speed. Nothing pushes it back, not even airblast.</p>
 			</li>
 			<li>
 				<img src="img/reapers/tank.webp" alt="Tank" width="480" height="640" loading="lazy">
-				<p class="g-tag"><span>Episodes 8 and 15</span> <b>40,000</b></p>
+				<p class="g-tag"><span>Episodes 8 and 15</span> <b><span class="ma-count" style="--c:40000"><span>40,000</span></span></b></p>
 				<h4>Tank</h4>
 				<p>Episode 8 sends seven Tanks of 25,000 health each. Episode 15 sends one with 40,000.</p>
 			</li>
 			<li>
 				<img src="img/reapers/keeper.webp" alt="Keeper" width="480" height="640" loading="lazy">
-				<p class="g-tag"><span>Episode 10b</span> <b>10,000</b></p>
+				<p class="g-tag"><span>Episode 10b</span> <b><span class="ma-count" style="--c:10000"><span>10,000</span></span></b></p>
 				<h4>Keeper</h4>
 				<p>Two and a half times normal size, with the Sharpened Volcano Fragment. Every hit sets you on fire, and its burns do double damage.</p>
 			</li>
 			<li>
 				<img src="img/reapers/titan.webp" alt="Titan Heavy" width="480" height="640" loading="lazy">
-				<p class="g-tag"><span>Episodes 10 to 15</span> <b>50,000</b></p>
+				<p class="g-tag"><span>Episodes 10 to 15</span> <b><span class="ma-count" style="--c:50000"><span>50,000</span></span></b></p>
 				<h4>Titan Heavy</h4>
 				<p>Five times normal size. It fires twice as fast with 14x damage, and its bullets go through you. Titan Soldiers and Demomen match its health; Titan Scouts have 30,000.</p>
 			</li>
@@ -737,15 +794,15 @@
 			</div>
 			<p class="rungs-key" aria-hidden="true"><span>Level</span><span>Points needed</span><span>What you get</span></p>
 			<ol class="rungs">
-				<li style="--pt:5.7%"><span class="lv">2</span><span class="pt">40</span><span class="ab">Movement speed bonus</span></li>
-				<li style="--pt:8.6%"><span class="lv">3</span><span class="pt">60</span><span class="ab">Briefcase bonus cooldowns halved. Chance of attack speed</span></li>
-				<li style="--pt:12.9%"><span class="lv">4</span><span class="pt">90</span><span class="ab">Bonus room cooldowns halved. Chance of an ubercharge</span></li>
-				<li style="--pt:18.6%"><span class="lv">5</span><span class="pt">130</span><span class="ab">Job room cooldowns halved. Chance of crit damage</span></li>
-				<li style="--pt:25.7%"><span class="lv">6</span><span class="pt">180</span><span class="ab">Healing aura. No respawn time</span></li>
-				<li style="--pt:34.3%"><span class="lv">7</span><span class="pt">240</span><span class="ab">Attack speed for 15 seconds at the start. Chance of mini-crits for 20 seconds</span></li>
-				<li style="--pt:50%"><span class="lv">8</span><span class="pt">350</span><span class="ab">Uber for 15 seconds at the start. Chance of a defense buff for 20 seconds</span></li>
-				<li style="--pt:71.4%"><span class="lv">9</span><span class="pt">500</span><span class="ab">Crits for 15 seconds at the start. Chance of heal on hit for 20 seconds</span></li>
-				<li style="--pt:100%"><span class="lv">10</span><span class="pt">700</span><span class="ab">Every bonus cooldown cut by 75%. Chance to overheal</span></li>
+				<li style="--pt:5.7%"><span class="lv">2</span><span class="pt"><span class="ma-count" style="--c:40"><span>40</span></span></span><span class="ab">Movement speed bonus</span></li>
+				<li style="--pt:8.6%"><span class="lv">3</span><span class="pt"><span class="ma-count" style="--c:60"><span>60</span></span></span><span class="ab">Briefcase bonus cooldowns halved. Chance of attack speed</span></li>
+				<li style="--pt:12.9%"><span class="lv">4</span><span class="pt"><span class="ma-count" style="--c:90"><span>90</span></span></span><span class="ab">Bonus room cooldowns halved. Chance of an ubercharge</span></li>
+				<li style="--pt:18.6%"><span class="lv">5</span><span class="pt"><span class="ma-count" style="--c:130"><span>130</span></span></span><span class="ab">Job room cooldowns halved. Chance of crit damage</span></li>
+				<li style="--pt:25.7%"><span class="lv">6</span><span class="pt"><span class="ma-count" style="--c:180"><span>180</span></span></span><span class="ab">Healing aura. No respawn time</span></li>
+				<li style="--pt:34.3%"><span class="lv">7</span><span class="pt"><span class="ma-count" style="--c:240"><span>240</span></span></span><span class="ab">Attack speed for 15 seconds at the start. Chance of mini-crits for 20 seconds</span></li>
+				<li style="--pt:50%"><span class="lv">8</span><span class="pt"><span class="ma-count" style="--c:350"><span>350</span></span></span><span class="ab">Uber for 15 seconds at the start. Chance of a defense buff for 20 seconds</span></li>
+				<li style="--pt:71.4%"><span class="lv">9</span><span class="pt"><span class="ma-count" style="--c:500"><span>500</span></span></span><span class="ab">Crits for 15 seconds at the start. Chance of heal on hit for 20 seconds</span></li>
+				<li style="--pt:100%"><span class="lv">10</span><span class="pt"><span class="ma-count" style="--c:700"><span>700</span></span></span><span class="ab">Every bonus cooldown cut by 75%. Chance to overheal</span></li>
 			</ol>
 		</article>
 
@@ -811,54 +868,54 @@
 		<figure class="army">
 			<figcaption><b>The army grows.</b> Robot types in each map's mission file, with the giants in red.</figcaption>
 			<ol class="bars">
-				<li style="--n:8;--g:1"><span class="bn">8</span><span class="bl">1</span></li>
-				<li style="--n:9;--g:0"><span class="bn">9</span><span class="bl">2</span></li>
-				<li style="--n:10;--g:4"><span class="bn">10</span><span class="bl">3</span></li>
-				<li style="--n:15;--g:6"><span class="bn">15</span><span class="bl">4</span></li>
-				<li style="--n:13;--g:2"><span class="bn">13</span><span class="bl">5</span></li>
-				<li style="--n:21;--g:9"><span class="bn">21</span><span class="bl">6</span></li>
-				<li style="--n:28;--g:13"><span class="bn">28</span><span class="bl">7</span></li>
-				<li style="--n:60;--g:14"><span class="bn">60</span><span class="bl">8</span></li>
-				<li style="--n:23;--g:5"><span class="bn">23</span><span class="bl">9</span></li>
-				<li style="--n:24;--g:5"><span class="bn">24</span><span class="bl">10</span></li>
-				<li style="--n:19;--g:1"><span class="bn">19</span><span class="bl">10b</span></li>
-				<li style="--n:40;--g:17"><span class="bn">40</span><span class="bl">11</span></li>
-				<li style="--n:1;--g:1"><span class="bn">1</span><span class="bl">12</span></li>
-				<li style="--n:5;--g:2"><span class="bn">5</span><span class="bl">12.1</span></li>
-				<li style="--n:6;--g:3"><span class="bn">6</span><span class="bl">12.2</span></li>
-				<li style="--n:1;--g:0"><span class="bn">1</span><span class="bl">12.3</span></li>
-				<li style="--n:62;--g:22"><span class="bn">62</span><span class="bl">13</span></li>
-				<li style="--n:74;--g:26"><span class="bn">74</span><span class="bl">14</span></li>
-				<li style="--n:85;--g:35"><span class="bn">85</span><span class="bl">15</span></li>
-				<li style="--n:3;--g:1"><span class="bn">3</span><span class="bl">16</span></li>
-				<li style="--n:89;--g:44"><span class="bn">89</span><span class="bl">16b</span></li>
+				<li style="--n:8;--g:1;--j:0"><span class="bn"><span class="ma-count" style="--c:8"><span>8</span></span></span><span class="bl">1</span></li>
+				<li style="--n:9;--g:0;--j:1"><span class="bn"><span class="ma-count" style="--c:9"><span>9</span></span></span><span class="bl">2</span></li>
+				<li style="--n:10;--g:4;--j:2"><span class="bn"><span class="ma-count" style="--c:10"><span>10</span></span></span><span class="bl">3</span></li>
+				<li style="--n:15;--g:6;--j:3"><span class="bn"><span class="ma-count" style="--c:15"><span>15</span></span></span><span class="bl">4</span></li>
+				<li style="--n:13;--g:2;--j:4"><span class="bn"><span class="ma-count" style="--c:13"><span>13</span></span></span><span class="bl">5</span></li>
+				<li style="--n:21;--g:9;--j:5"><span class="bn"><span class="ma-count" style="--c:21"><span>21</span></span></span><span class="bl">6</span></li>
+				<li style="--n:28;--g:13;--j:6"><span class="bn"><span class="ma-count" style="--c:28"><span>28</span></span></span><span class="bl">7</span></li>
+				<li style="--n:60;--g:14;--j:7"><span class="bn"><span class="ma-count" style="--c:60"><span>60</span></span></span><span class="bl">8</span></li>
+				<li style="--n:23;--g:5;--j:8"><span class="bn"><span class="ma-count" style="--c:23"><span>23</span></span></span><span class="bl">9</span></li>
+				<li style="--n:24;--g:5;--j:9"><span class="bn"><span class="ma-count" style="--c:24"><span>24</span></span></span><span class="bl">10</span></li>
+				<li style="--n:19;--g:1;--j:10"><span class="bn"><span class="ma-count" style="--c:19"><span>19</span></span></span><span class="bl">10b</span></li>
+				<li style="--n:40;--g:17;--j:11"><span class="bn"><span class="ma-count" style="--c:40"><span>40</span></span></span><span class="bl">11</span></li>
+				<li style="--n:1;--g:1;--j:12"><span class="bn"><span class="ma-count" style="--c:1"><span>1</span></span></span><span class="bl">12</span></li>
+				<li style="--n:5;--g:2;--j:13"><span class="bn"><span class="ma-count" style="--c:5"><span>5</span></span></span><span class="bl">12.1</span></li>
+				<li style="--n:6;--g:3;--j:14"><span class="bn"><span class="ma-count" style="--c:6"><span>6</span></span></span><span class="bl">12.2</span></li>
+				<li style="--n:1;--g:0;--j:15"><span class="bn"><span class="ma-count" style="--c:1"><span>1</span></span></span><span class="bl">12.3</span></li>
+				<li style="--n:62;--g:22;--j:16"><span class="bn"><span class="ma-count" style="--c:62"><span>62</span></span></span><span class="bl">13</span></li>
+				<li style="--n:74;--g:26;--j:17"><span class="bn"><span class="ma-count" style="--c:74"><span>74</span></span></span><span class="bl">14</span></li>
+				<li style="--n:85;--g:35;--j:18"><span class="bn"><span class="ma-count" style="--c:85"><span>85</span></span></span><span class="bl">15</span></li>
+				<li style="--n:3;--g:1;--j:19"><span class="bn"><span class="ma-count" style="--c:3"><span>3</span></span></span><span class="bl">16</span></li>
+				<li style="--n:89;--g:44;--j:20"><span class="bn"><span class="ma-count" style="--c:89"><span>89</span></span></span><span class="bl">16b</span></li>
 			</ol>
 		</figure>
 
 		<table class="maplist">
 			<thead><tr><th scope="col">Episode</th><th scope="col">Title</th><th scope="col">Map</th><th scope="col">Waves</th><th scope="col">Robot types</th><th scope="col">Starting cash</th></tr></thead>
 			<tbody>
-				<tr><td>1</td><th scope="row">Machine Attacks</th><td>mvm_ma_ep1_3_1</td><td>1</td><td>8</td><td>$2,000</td></tr>
-				<tr><td>2</td><th scope="row">Escape</th><td>mvm_ma_ep2_3_1</td><td>1</td><td>9</td><td>$2,500</td></tr>
-				<tr><td>3</td><th scope="row">To a New Place</th><td>mvm_ma_ep3_3</td><td>1</td><td>10</td><td>$2,500</td></tr>
-				<tr><td>4</td><th scope="row">Reaper</th><td>mvm_ma_ep4_3_1</td><td>1</td><td>15</td><td>$2,500</td></tr>
-				<tr><td>5</td><th scope="row">Into the Deep</th><td>mvm_ma_ep5_3</td><td>1</td><td>13</td><td>$3,000</td></tr>
-				<tr><td>6</td><th scope="row">The Mastermind</th><td>mvm_ma_ep6_3</td><td>1</td><td>21</td><td>$3,000</td></tr>
-				<tr><td>7</td><th scope="row">The Trial</th><td>mvm_ma_ep7_3</td><td>1</td><td>28</td><td>$3,500</td></tr>
-				<tr><td>8</td><th scope="row">The Waves</th><td>mvm_ma_ep8_3</td><td>10</td><td>60</td><td>$4,000</td></tr>
-				<tr><td>9</td><th scope="row">The Battle Ships</th><td>mvm_ma_ep9_3</td><td>1</td><td>23</td><td>$4,500</td></tr>
-				<tr><td>10</td><th scope="row">Death Ahead</th><td>mvm_ma_ep10_3</td><td>1</td><td>24</td><td>$4,500</td></tr>
-				<tr><td>10b</td><th scope="row">Afterlife</th><td>mvm_ma_ep10b_4_tera</td><td>1</td><td>19</td><td>$4,000</td></tr>
-				<tr><td>11</td><th scope="row">We Are Back!</th><td>mvm_ma_ep11_3</td><td>1</td><td>40</td><td>$2,500</td></tr>
-				<tr><td>12</td><th scope="row">The Rebel Robot</th><td>mvm_ma_ep12_3</td><td>1</td><td>1</td><td>$8,000</td></tr>
-				<tr><td>12.1</td><th scope="row">Out by bumper car, part 1</th><td>mvm_ma_ep12b1_3</td><td>1</td><td>5</td><td>$3,000</td></tr>
-				<tr><td>12.2</td><th scope="row">Out by bumper car, part 2</th><td>mvm_ma_ep12b2_3</td><td>1</td><td>6</td><td>$3,000</td></tr>
-				<tr><td>12.3</td><th scope="row">Out by bumper car, part 3</th><td>mvm_ma_ep12b3_3</td><td>1</td><td>1</td><td>$3,000</td></tr>
-				<tr><td>13</td><th scope="row">Dust</th><td>mvm_ma_ep13_3</td><td>1</td><td>62</td><td>$5,000</td></tr>
-				<tr><td>14</td><th scope="row">Welcome to Mann City</th><td>mvm_ma_ep14_3_fix3</td><td>1</td><td>74</td><td>$5,000</td></tr>
-				<tr><td>15</td><th scope="row">The Way to the Main Base</th><td>mvm_ma_ep15_3_fix</td><td>1</td><td>85</td><td>$5,000</td></tr>
-				<tr><td>16</td><th scope="row">Final Fight!</th><td>mvm_ma_ep16_3</td><td>1</td><td>3</td><td>$5,000</td></tr>
-				<tr><td>16b</td><th scope="row">The Gray Arena</th><td>mvm_ma_ep16b_3</td><td>1</td><td>89</td><td>$5,000</td></tr>
+				<tr><td>1</td><th scope="row">Machine Attacks</th><td>mvm_ma_ep1_3_1</td><td>1</td><td><span class="ma-count" style="--c:8"><span>8</span></span></td><td>$<span class="ma-count" style="--c:2000"><span>2,000</span></span></td></tr>
+				<tr><td>2</td><th scope="row">Escape</th><td>mvm_ma_ep2_3_1</td><td>1</td><td><span class="ma-count" style="--c:9"><span>9</span></span></td><td>$<span class="ma-count" style="--c:2500"><span>2,500</span></span></td></tr>
+				<tr><td>3</td><th scope="row">To a New Place</th><td>mvm_ma_ep3_3</td><td>1</td><td><span class="ma-count" style="--c:10"><span>10</span></span></td><td>$<span class="ma-count" style="--c:2500"><span>2,500</span></span></td></tr>
+				<tr><td>4</td><th scope="row">Reaper</th><td>mvm_ma_ep4_3_1</td><td>1</td><td><span class="ma-count" style="--c:15"><span>15</span></span></td><td>$<span class="ma-count" style="--c:2500"><span>2,500</span></span></td></tr>
+				<tr><td>5</td><th scope="row">Into the Deep</th><td>mvm_ma_ep5_3</td><td>1</td><td><span class="ma-count" style="--c:13"><span>13</span></span></td><td>$<span class="ma-count" style="--c:3000"><span>3,000</span></span></td></tr>
+				<tr><td>6</td><th scope="row">The Mastermind</th><td>mvm_ma_ep6_3</td><td>1</td><td><span class="ma-count" style="--c:21"><span>21</span></span></td><td>$<span class="ma-count" style="--c:3000"><span>3,000</span></span></td></tr>
+				<tr><td>7</td><th scope="row">The Trial</th><td>mvm_ma_ep7_3</td><td>1</td><td><span class="ma-count" style="--c:28"><span>28</span></span></td><td>$<span class="ma-count" style="--c:3500"><span>3,500</span></span></td></tr>
+				<tr><td>8</td><th scope="row">The Waves</th><td>mvm_ma_ep8_3</td><td>10</td><td><span class="ma-count" style="--c:60"><span>60</span></span></td><td>$<span class="ma-count" style="--c:4000"><span>4,000</span></span></td></tr>
+				<tr><td>9</td><th scope="row">The Battle Ships</th><td>mvm_ma_ep9_3</td><td>1</td><td><span class="ma-count" style="--c:23"><span>23</span></span></td><td>$<span class="ma-count" style="--c:4500"><span>4,500</span></span></td></tr>
+				<tr><td>10</td><th scope="row">Death Ahead</th><td>mvm_ma_ep10_3</td><td>1</td><td><span class="ma-count" style="--c:24"><span>24</span></span></td><td>$<span class="ma-count" style="--c:4500"><span>4,500</span></span></td></tr>
+				<tr><td>10b</td><th scope="row">Afterlife</th><td>mvm_ma_ep10b_4_tera</td><td>1</td><td><span class="ma-count" style="--c:19"><span>19</span></span></td><td>$<span class="ma-count" style="--c:4000"><span>4,000</span></span></td></tr>
+				<tr><td>11</td><th scope="row">We Are Back!</th><td>mvm_ma_ep11_3</td><td>1</td><td><span class="ma-count" style="--c:40"><span>40</span></span></td><td>$<span class="ma-count" style="--c:2500"><span>2,500</span></span></td></tr>
+				<tr><td>12</td><th scope="row">The Rebel Robot</th><td>mvm_ma_ep12_3</td><td>1</td><td><span class="ma-count" style="--c:1"><span>1</span></span></td><td>$<span class="ma-count" style="--c:8000"><span>8,000</span></span></td></tr>
+				<tr><td>12.1</td><th scope="row">Out by bumper car, part 1</th><td>mvm_ma_ep12b1_3</td><td>1</td><td><span class="ma-count" style="--c:5"><span>5</span></span></td><td>$<span class="ma-count" style="--c:3000"><span>3,000</span></span></td></tr>
+				<tr><td>12.2</td><th scope="row">Out by bumper car, part 2</th><td>mvm_ma_ep12b2_3</td><td>1</td><td><span class="ma-count" style="--c:6"><span>6</span></span></td><td>$<span class="ma-count" style="--c:3000"><span>3,000</span></span></td></tr>
+				<tr><td>12.3</td><th scope="row">Out by bumper car, part 3</th><td>mvm_ma_ep12b3_3</td><td>1</td><td><span class="ma-count" style="--c:1"><span>1</span></span></td><td>$<span class="ma-count" style="--c:3000"><span>3,000</span></span></td></tr>
+				<tr><td>13</td><th scope="row">Dust</th><td>mvm_ma_ep13_3</td><td>1</td><td><span class="ma-count" style="--c:62"><span>62</span></span></td><td>$<span class="ma-count" style="--c:5000"><span>5,000</span></span></td></tr>
+				<tr><td>14</td><th scope="row">Welcome to Mann City</th><td>mvm_ma_ep14_3_fix3</td><td>1</td><td><span class="ma-count" style="--c:74"><span>74</span></span></td><td>$<span class="ma-count" style="--c:5000"><span>5,000</span></span></td></tr>
+				<tr><td>15</td><th scope="row">The Way to the Main Base</th><td>mvm_ma_ep15_3_fix</td><td>1</td><td><span class="ma-count" style="--c:85"><span>85</span></span></td><td>$<span class="ma-count" style="--c:5000"><span>5,000</span></span></td></tr>
+				<tr><td>16</td><th scope="row">Final Fight!</th><td>mvm_ma_ep16_3</td><td>1</td><td><span class="ma-count" style="--c:3"><span>3</span></span></td><td>$<span class="ma-count" style="--c:5000"><span>5,000</span></span></td></tr>
+				<tr><td>16b</td><th scope="row">The Gray Arena</th><td>mvm_ma_ep16b_3</td><td>1</td><td><span class="ma-count" style="--c:89"><span>89</span></span></td><td>$<span class="ma-count" style="--c:5000"><span>5,000</span></span></td></tr>
 			</tbody>
 		</table>
 	</div>

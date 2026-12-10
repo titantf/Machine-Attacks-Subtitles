@@ -156,7 +156,7 @@ h2 {
 .wall {
 	position: absolute;
 	inset: -12% -20% -12% -20%;
-	transform: rotate(-6deg);
+	rotate: -6deg;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -504,7 +504,7 @@ h2 {
 .giants-head { margin: clamp(56px, 8vw, 96px) 0 clamp(20px, 3vw, 32px); }
 .giants-head h3 { font: 900 clamp(32px, 4.6vw, 64px)/.95 var(--display); text-transform: uppercase; }
 .giants { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-.giants li { background: var(--night-2); border-radius: 4px; padding: 0 clamp(16px, 2vw, 24px) clamp(18px, 2.2vw, 26px); display: grid; align-content: start; gap: 10px; overflow: hidden; }
+.giants li { background: var(--night-2); border-radius: 4px; padding: 0 clamp(16px, 2vw, 24px) clamp(18px, 2.2vw, 26px); display: grid; align-content: start; gap: 10px; overflow: clip; }
 .giants li:nth-child(even) { background: var(--night-3); }
 .giants img { width: calc(100% + 2 * clamp(16px, 2vw, 24px)); margin: 0 calc(-1 * clamp(16px, 2vw, 24px)); height: 260px; object-fit: contain; object-position: 50% 100%; padding-top: 16px; background: radial-gradient(55% 60% at 50% 70%, rgba(233, 162, 59, .2), transparent 72%); transition: transform .35s ease; }
 .giants li:hover img { transform: scale(1.04); }
@@ -562,11 +562,11 @@ h2 {
 .cost { background: #3c1b1d; color: #ffb0a8; }
 
 /* Inside the maps */
-.inside { background: var(--bg-2); padding: clamp(72px, 10vw, 140px) 0; overflow: hidden; }
+.inside { background: var(--bg-2); padding: clamp(72px, 10vw, 140px) 0; overflow: clip; }
 .inside-head { margin-bottom: clamp(36px, 5vw, 64px); }
 .board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); align-items: start; }
-.note { margin: 0; background: var(--sign); padding: 10px 10px 12px; border-radius: 3px; box-shadow: 0 18px 34px -18px rgba(40, 30, 20, .45); position: relative; transform: rotate(var(--r, -2deg)); transition: transform .25s ease; }
-.note:hover { transform: rotate(0deg) scale(1.02); }
+.note { margin: 0; background: var(--sign); padding: 10px 10px 12px; border-radius: 3px; box-shadow: 0 18px 34px -18px rgba(40, 30, 20, .45); position: relative; rotate: var(--r, -2deg); transition: rotate .25s ease, scale .25s ease; }
+.note:hover { rotate: 0deg; scale: 1.02; }
 .note::before { content: ""; position: absolute; top: -12px; left: 50%; width: 86px; height: 24px; transform: translateX(-50%) rotate(-3deg); background: rgba(233, 162, 59, .55); }
 .note img { width: 100%; border-radius: 2px; }
 .note figcaption { color: #3e3832; font: 700 20px/1.15 var(--hand); margin-top: 10px; }
@@ -672,7 +672,7 @@ h2 {
 	.bar nav { gap: 0; }
 	.bar nav a { font-size: 14px; padding: 8px 6px; }
 	.hero { min-height: 0; display: block; }
-	.wall { position: relative; inset: auto; transform: rotate(-6deg) scale(1.15); margin: -10px 0 -40px; padding: 18px 0; gap: 10px; }
+	.wall { position: relative; inset: auto; rotate: -6deg; scale: 1.15; margin: -10px 0 -40px; padding: 18px 0; gap: 10px; }
 	.strip { gap: 10px; }
 	.strip img { width: 210px; }
 	.r3 { display: none; }
@@ -717,7 +717,7 @@ h2 {
 	.bl { order: 0; margin: 0; font-size: 13px; }
 	.maplist thead { display: none; }
 	.maplist, .maplist tbody { display: block; }
-	.maplist tbody tr { display: grid; grid-template-columns: 58px minmax(0, .6fr) minmax(0, 1fr) minmax(0, 1.1fr); margin-bottom: 3px; background: var(--bg-2); border-radius: 4px; overflow: hidden; padding: 12px 0; }
+	.maplist tbody tr { display: grid; grid-template-columns: 58px minmax(0, .6fr) minmax(0, 1fr) minmax(0, 1.1fr); margin-bottom: 3px; background: var(--bg-2); border-radius: 4px; overflow: clip; padding: 12px 0; }
 	.maplist tbody tr:nth-child(even) { background: var(--bg-3); }
 	.maplist td, .maplist tbody th { background: transparent !important; padding: 2px 12px 2px 0; border-radius: 0 !important; }
 	.maplist tbody td:first-child { grid-row: span 3; padding: 2px 0 0 14px; white-space: normal; font-size: 17px; }
@@ -743,7 +743,7 @@ h2 {
 	html { scroll-behavior: auto; }
 	.strip, .volt polyline { animation: none; }
 	.btn, .note, .gametext, .picks button, .hud-top b, .hud-cash { transition: none; }
-	.note:hover { transform: rotate(var(--r, -2deg)); }
+	.note:hover { rotate: var(--r, -2deg); scale: none; }
 	.roll button, .roll button img, .boss-fill, .stage-gl, .stage-still, .giants img { transition: none; }
 	.arena.js .file.on { animation: none; }
 	.roll button:hover img, .giants li:hover img { transform: none; }

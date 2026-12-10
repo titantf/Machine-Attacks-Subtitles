@@ -1,0 +1,755 @@
+/* Machine Attacks: how the page moves on scroll.
+ *
+ * One motion language with Attack on Teufort (aot.titan.tf):
+ *  - scroll-driven CSS animations only (animation-timeline), so the page
+ *    scrolls natively: the story pins with position: sticky, nothing takes
+ *    over the wheel or the finger, no script listens to scroll;
+ *  - transform and opacity only, linear where scroll scrubs it, the stamp
+ *    overshoot (cubic-bezier(0.2, 1.4, 0.4, 1)) where something lands;
+ *  - numbers count up through a registered integer laid over the real
+ *    number, which stays in the page to hold the width and be read aloud;
+ *  - with reduced motion, or a browser without scroll-driven animation, the
+ *    page is the finished picture: everything where it ends up, no counting.
+ */
+
+@property --ma-n {
+	syntax: "<integer>";
+	inherits: true;
+	initial-value: 0;
+}
+
+@property --ma-k {
+	syntax: "<integer>";
+	inherits: true;
+	initial-value: 0;
+}
+
+@counter-style ma-pad3 {
+	system: extends decimal;
+	pad: 3 "0";
+}
+
+/* The story's stage and progress strip only exist where they can move. */
+.story-nav,
+.act-stage {
+	display: none;
+}
+
+:root {
+	--bar-h: 60px;
+	--nav-h: 58px;
+	--stamp: cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@media (max-width: 720px) {
+	:root {
+		--bar-h: 56px;
+		--nav-h: 50px;
+	}
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes ma-stamp {
+	from {
+		opacity: 0;
+		transform: translateY(-0.3em) scale(1.3);
+	}
+}
+
+@keyframes ma-slap {
+	from {
+		opacity: 0;
+		transform: scale(1.7) rotate(-10deg);
+	}
+}
+
+@keyframes ma-pin {
+	from {
+		opacity: 0;
+		transform: translateY(-1.2rem) scale(1.12) rotate(-5deg);
+	}
+}
+
+@keyframes ma-rise {
+	from {
+		opacity: 0;
+		transform: translateY(1.6rem);
+	}
+}
+
+@keyframes ma-plate {
+	from {
+		opacity: 0;
+		transform: translateY(2.4rem);
+	}
+}
+
+@keyframes ma-deal {
+	from {
+		opacity: 0;
+		transform: translateX(3rem) rotate(4deg);
+	}
+}
+
+@keyframes ma-row-in {
+	from {
+		opacity: 0;
+		transform: translateX(-1.4rem);
+	}
+}
+
+@keyframes ma-tile-in {
+	from {
+		opacity: 0;
+		transform: translateY(1.4rem) scale(0.92);
+	}
+}
+
+@keyframes ma-fade-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes ma-grow-x {
+	from {
+		transform: scaleX(0);
+	}
+}
+
+@keyframes ma-grow-y {
+	from {
+		transform: scaleY(0);
+	}
+}
+
+@keyframes ma-count {
+	from {
+		--ma-n: 0;
+	}
+	to {
+		--ma-n: var(--c);
+	}
+}
+
+/* The header's layers: the wall of screenshots lags and closes in, its back
+ * row sinks, its front row comes forward, the plate drifts back. */
+@keyframes ma-hero-wall {
+	to {
+		transform: translateY(14vh) scale(1.1);
+	}
+}
+
+@keyframes ma-hero-back {
+	to {
+		transform: translateY(8vh);
+	}
+}
+
+@keyframes ma-hero-front {
+	to {
+		transform: translateY(-7vh);
+	}
+}
+
+@keyframes ma-hero-title {
+	to {
+		opacity: 0.25;
+		transform: translateY(16vh) scale(0.94);
+	}
+}
+
+/* The story: art pushes in slowly while its episode is read, the episode
+ * being read is lit, the strip's title changes with it. */
+@keyframes ma-push {
+	from {
+		transform: scale(1.1) translateY(2%);
+	}
+}
+
+@keyframes ma-lit {
+	0%,
+	100% {
+		opacity: 0.32;
+	}
+	12%,
+	88% {
+		opacity: 1;
+	}
+}
+
+@keyframes ma-now {
+	0% {
+		opacity: 0;
+		transform: translateY(0.6em);
+	}
+	12%,
+	88% {
+		opacity: 1;
+		transform: none;
+	}
+	100% {
+		opacity: 0;
+		transform: translateY(-0.6em);
+	}
+}
+
+@keyframes ma-now-first {
+	0%,
+	88% {
+		opacity: 1;
+		transform: none;
+	}
+	100% {
+		opacity: 0;
+		transform: translateY(-0.6em);
+	}
+}
+
+@keyframes ma-now-last {
+	0% {
+		opacity: 0;
+		transform: translateY(0.6em);
+	}
+	12%,
+	100% {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* ---------- Motion, opt-in ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+	/* On load, once: the wall fades up, the plate rises, the title stamps
+	 * down line by line, the rivets are hammered in, the HUD is dealt. */
+	.wall {
+		animation: ma-fade-in 1.2s ease-out both;
+	}
+
+	.plate {
+		animation: ma-plate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s both;
+	}
+
+	.plate .kicker,
+	.plate h1 > span {
+		animation: ma-stamp 0.5s var(--stamp) both;
+	}
+
+	.plate .kicker {
+		animation-delay: 0.2s;
+	}
+
+	.plate h1 > .steel {
+		animation-delay: 0.32s;
+	}
+
+	.plate h1 > .att {
+		animation-delay: 0.44s;
+	}
+
+	.rivet {
+		animation: ma-slap 0.45s var(--stamp) both;
+	}
+
+	.rivet.tl {
+		animation-delay: 0.62s;
+	}
+
+	.rivet.tr {
+		animation-delay: 0.68s;
+	}
+
+	.rivet.br {
+		animation-delay: 0.74s;
+	}
+
+	.rivet.bl {
+		animation-delay: 0.8s;
+	}
+
+	.plate .lede,
+	.go-row {
+		animation: ma-rise 0.6s ease-out both;
+	}
+
+	.plate .lede {
+		animation-delay: 0.5s;
+	}
+
+	.go-row {
+		animation-delay: 0.6s;
+	}
+
+	.hud {
+		animation: ma-deal 0.6s cubic-bezier(0.2, 1.25, 0.4, 1) 0.7s both;
+	}
+
+	@supports ((animation-timeline: view()) and (animation-range: entry)) {
+		/* ----- Header layers on scroll ----- */
+		.wall {
+			animation:
+				ma-fade-in 1.2s ease-out both,
+				ma-hero-wall linear both;
+			animation-timeline: auto, scroll(root);
+			animation-range: normal, 0 100svh;
+		}
+
+		.r1,
+		.r3,
+		.hero-in {
+			animation-timing-function: linear;
+			animation-fill-mode: both;
+			animation-timeline: scroll(root);
+			animation-range: 0 100svh;
+		}
+
+		.r1 {
+			animation-name: ma-hero-back;
+		}
+
+		.r3 {
+			animation-name: ma-hero-front;
+		}
+
+		.hero-in {
+			animation-name: ma-hero-title;
+			transform-origin: 50% 100%;
+		}
+
+		/* How far down the page you are, along the bottom of the top bar. */
+		.bar::after {
+			content: "";
+			position: absolute;
+			inset: auto 0 0;
+			height: 2px;
+			background: var(--amber);
+			transform-origin: 0 50%;
+			animation: ma-grow-x linear both;
+			animation-timeline: scroll(root);
+		}
+
+		/* ----- Headings and copy rise into place ----- */
+		.about-copy > *,
+		:is(.classes-head, .story-head, .bonuses-head, .inside-head, .maps-head, .giants-head) > *,
+		.reapers-head > div > *,
+		.act-head h3,
+		.act-head p,
+		:is(.ladder-head, .trade-head) > *,
+		.play-in > div > *,
+		.subs-in > :not(.btn),
+		.credits-in > h2,
+		.credits li,
+		.pickups li,
+		.picker,
+		.army,
+		.ladder,
+		.trade {
+			animation: ma-rise ease-out both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 80%;
+		}
+
+		:is(.picker, .army, .ladder, .trade) {
+			animation-range: entry 0% entry 45%;
+		}
+
+		.skull,
+		.act-no {
+			animation: ma-stamp var(--stamp) both;
+			animation-timeline: view();
+			animation-range: entry 15% entry 100%;
+		}
+
+		.skull {
+			animation-name: ma-slap;
+		}
+
+		.arena {
+			animation: ma-rise ease-out both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 35%;
+		}
+
+		/* ----- Rows slide in, tiles land, notes are pinned up ----- */
+		.facts > div,
+		.rungs li,
+		.swaps li,
+		.how li,
+		.maplist tbody tr {
+			animation: ma-row-in ease-out both;
+			animation-timeline: view();
+			animation-range: entry calc(10% + var(--s, 0) * 12%) entry calc(80% + var(--s, 0) * 12%);
+		}
+
+		.giants li,
+		.sign {
+			animation: ma-tile-in var(--stamp) both;
+			animation-timeline: view();
+			animation-range: entry calc(10% + var(--s, 0) * 15%) entry calc(70% + var(--s, 0) * 15%);
+		}
+
+		.sign {
+			animation-range: entry calc(5% + var(--s, 0) * 8%) entry calc(30% + var(--s, 0) * 8%);
+		}
+
+		.note {
+			animation: ma-pin var(--stamp) both;
+			animation-timeline: view();
+			animation-range: entry calc(10% + var(--s, 0) * 12%) entry calc(70% + var(--s, 0) * 12%);
+		}
+
+		.giants li:nth-child(3n + 2),
+		.swaps li:nth-child(even),
+		.sign.s-job,
+		.note:is(.n2, .n6) {
+			--s: 1;
+		}
+
+		.giants li:nth-child(3n),
+		.sign.s-nuke,
+		.note:is(.n3, .n7) {
+			--s: 2;
+		}
+
+		.note:is(.n4, .n8) {
+			--s: 3;
+		}
+
+		/* Leveling: each rung's points bar fills as it comes in. */
+		.pt::before {
+			transform-origin: 0 50%;
+			animation: ma-grow-x cubic-bezier(0.2, 0.8, 0.2, 1) both;
+			animation-timeline: view();
+			animation-range: entry 40% cover 45%;
+		}
+
+		/* The army chart: bars grow left to right on one clock, numbers count. */
+		.bars {
+			view-timeline: --ma-bars block;
+		}
+
+		.bars li::after {
+			transform-origin: 50% 100%;
+			animation: ma-grow-y cubic-bezier(0.2, 0.8, 0.2, 1) both;
+			animation-timeline: --ma-bars;
+			animation-range: entry calc(var(--j) * 2.5%) cover calc(30% + var(--j) * 2.5%);
+		}
+
+		.bars .ma-count {
+			animation-timeline: --ma-bars;
+			animation-range: entry calc(var(--j) * 2.5%) cover calc(30% + var(--j) * 2.5%);
+		}
+
+		@media (max-width: 720px) {
+			.bars li::after {
+				transform-origin: 0 50%;
+				animation-name: ma-grow-x;
+			}
+		}
+
+		/* ----- Counting up anywhere on the page ----- */
+		.ma-count {
+			position: relative;
+			display: inline-block;
+			--ma-k: round(down, var(--ma-n) / 1000, 1);
+			counter-reset: ma-k var(--ma-k) ma-r calc(var(--ma-n) - var(--ma-k) * 1000);
+			animation: ma-count ease-out both;
+			animation-timeline: view();
+			animation-range: entry 30% cover 50%;
+		}
+
+		.ma-count > span {
+			visibility: hidden;
+		}
+
+		.ma-count::after {
+			position: absolute;
+			inset: 0 auto 0 0;
+			white-space: nowrap;
+			content: counter(ma-k) "," counter(ma-r, ma-pad3);
+		}
+
+		@container style(--ma-k: 0) {
+			.ma-count::after {
+				content: counter(ma-r);
+			}
+		}
+
+		.maplist tbody tr .ma-count {
+			animation-range: entry 40% cover 40%;
+		}
+	}
+
+	/* ----- The story: the art holds still while the episodes scroll past ----- */
+	@supports (animation-timeline: view()) and (timeline-scope: none) {
+		.story {
+			timeline-scope: --s1, --s2, --s3, --s4, --s5, --s6, --s7, --s8, --s9, --s10, --s11, --s12, --s13, --s14, --s15, --s16, --s17, --s18, --s19;
+		}
+
+		/* Each episode is "being read" while it crosses a thin band at the
+		 * middle of the screen. */
+		.ep {
+			view-timeline: var(--t) block;
+			view-timeline-inset: 45% 45%;
+			scroll-margin-top: calc(var(--nav-h) + 12px);
+		}
+
+		/* The strip: one segment per map, filling as its episode is read. */
+		.story-nav {
+			position: sticky;
+			top: var(--bar-h);
+			z-index: 12;
+			display: grid;
+			grid-template-columns: minmax(180px, 300px) minmax(0, 1fr);
+			align-items: center;
+			gap: clamp(16px, 3vw, 40px);
+			height: var(--nav-h);
+			padding: 0 max(var(--pad), (100% - var(--wrap)) / 2 + var(--pad));
+			background: var(--night);
+			color: var(--paper);
+		}
+
+		.story-now {
+			position: relative;
+			height: 20px;
+			overflow: clip;
+		}
+
+		.story-now span {
+			position: absolute;
+			inset: 0;
+			font: 700 15px/20px var(--display);
+			text-transform: uppercase;
+			letter-spacing: 0.03em;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			animation: ma-now linear both;
+			animation-timeline: var(--t);
+			animation-range: cover 0% cover 100%;
+		}
+
+		.story-now span:first-child {
+			animation-name: ma-now-first;
+		}
+
+		.story-now span:last-child {
+			animation-name: ma-now-last;
+		}
+
+		.story-nav ol {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+			display: grid;
+			grid-template-columns: repeat(21, minmax(0, 1fr));
+			gap: 3px;
+		}
+
+		.story-nav a {
+			display: grid;
+			gap: 5px;
+			padding: 8px 0 6px;
+			text-decoration: none;
+			border-radius: 2px;
+		}
+
+		.story-nav a::before,
+		.story-nav a::after {
+			content: "";
+			grid-area: 1 / 1;
+			height: 6px;
+			border-radius: 1px;
+		}
+
+		.story-nav a::before {
+			background: rgba(255, 255, 255, 0.14);
+		}
+
+		.story-nav a::after {
+			background: var(--amber);
+			transform-origin: 0 50%;
+			animation: ma-grow-x linear both;
+			animation-timeline: var(--t);
+			animation-range: cover var(--a, 0%) cover var(--b, 100%);
+		}
+
+		.story-nav a span {
+			font: 600 11px/1 var(--display);
+			color: var(--paper-2);
+			white-space: nowrap;
+		}
+
+		.story-nav a:hover span {
+			color: #fff;
+		}
+
+		.story-nav a:hover::before {
+			background: rgba(255, 255, 255, 0.3);
+		}
+
+		/* Each act: the stage on the left, the episodes on the right. */
+		.act > .wrap {
+			display: grid;
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			column-gap: clamp(32px, 5vw, 72px);
+		}
+
+		.act-head {
+			grid-column: 1 / -1;
+		}
+
+		.act-stage {
+			display: block;
+			grid-column: 1;
+			grid-row: 2;
+			align-self: start;
+			position: sticky;
+			top: calc(var(--bar-h) + var(--nav-h) + 6vh);
+			aspect-ratio: 416 / 236;
+			border-radius: 4px;
+			background:
+				radial-gradient(70% 70% at 50% 45%, rgba(255, 255, 255, 0.08), transparent 70%),
+				rgba(0, 0, 0, 0.2);
+			box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.85);
+			isolation: isolate;
+		}
+
+		.st {
+			position: absolute;
+			inset: 0;
+			margin: 0;
+			border-radius: inherit;
+			overflow: hidden;
+		}
+
+		.st:not(:first-child) {
+			animation: ma-fade-in linear both;
+			animation-timeline: var(--t);
+			animation-range: cover 0% cover 14%;
+		}
+
+		.st img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			animation: ma-push linear both;
+			animation-timeline: var(--t);
+			animation-range: cover 0% cover 100%;
+		}
+
+		.st-print img {
+			object-fit: contain;
+			padding: 5%;
+			filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.45));
+		}
+
+		.st figcaption {
+			position: absolute;
+			left: 14px;
+			bottom: 14px;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			padding: 9px 12px;
+			border-radius: 4px;
+			background: rgba(10, 10, 12, 0.82);
+			color: var(--paper-2);
+			font: 600 14px/1 var(--display);
+		}
+
+		.st figcaption b {
+			color: #fff;
+			font-size: 18px;
+		}
+
+		.eps {
+			grid-column: 2;
+			grid-row: 2;
+			display: block;
+		}
+
+		.ep,
+		.ep.lead {
+			display: flex;
+			align-items: center;
+			min-height: 72vh;
+			margin: 0;
+		}
+
+		.story .ep > img {
+			display: none;
+		}
+
+		.ep-text {
+			animation: ma-lit linear both;
+			animation-timeline: var(--t);
+			animation-range: cover 0% cover 100%;
+		}
+
+		@media (max-width: 1000px) {
+			.act > .wrap {
+				grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			}
+
+			.story-nav {
+				grid-template-columns: minmax(0, 1fr);
+				gap: 4px;
+				padding-top: 6px;
+				padding-bottom: 6px;
+			}
+
+			.story-nav a {
+				padding: 4px 0;
+			}
+
+			.story-nav a span {
+				display: none;
+			}
+		}
+
+		/* Phone: the stage sits under the strip, full width, and the
+		 * episodes scroll up beneath it. */
+		@media (max-width: 720px) {
+			.act > .wrap {
+				display: block;
+			}
+
+			.act-stage {
+				top: calc(var(--bar-h) + var(--nav-h));
+				z-index: 3;
+				margin: 0 calc(-1 * var(--pad));
+				border-radius: 0;
+				box-shadow: none;
+				background-color: var(--band);
+			}
+
+			.act-stage::after {
+				content: "";
+				position: absolute;
+				inset: 100% 0 auto;
+				height: 40px;
+				background: linear-gradient(var(--band), transparent);
+				pointer-events: none;
+			}
+
+			.ep,
+			.ep.lead {
+				min-height: 64svh;
+				padding: 28px 0;
+			}
+
+			.ep {
+				view-timeline-inset: 58% 32%;
+				scroll-margin-top: calc(var(--nav-h) + 56.8vw + 12px);
+			}
+
+			.st figcaption {
+				left: var(--pad);
+				bottom: 10px;
+			}
+		}
+	}
+}
