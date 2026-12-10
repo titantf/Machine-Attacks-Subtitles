@@ -1,41 +1,96 @@
 ---
 title: Getting started
-description: What you need before Episode 1, how a map plays, and what to do when your team wipes.
+description: Download the maps and the upgrade HUD, install them, start Episode 1, and what to do when your team wipes.
 icon: Rocket
 ---
 
-Machine Attacks is a Mann vs. Machine campaign that plays like one long story. Each of the 21 maps is a chapter. The robots still come, but the mercs talk while they fight, text on screen tells you what just happened, and the job keeps changing: open a vault, shoot missiles off a train, hack a gate, ride an elevator, jump onto a battleship.
+Machine Attacks is a Mann vs. Machine campaign that plays like one long story. The robots still come, but the mercs talk while they fight, text on screen tells you what just happened, and the job keeps changing: open a vault, shoot missiles off a train, hack a gate, ride an elevator, jump onto a battleship.
 
 ## What you need
 
 <Steps>
 <Step>
 
-### A server that runs it
+### The maps
 
-Machine Attacks is played on a community server that has the maps and their mission files. The maps download when you join, like any community map. The [titan.tf](https://titan.tf) MvM servers run the whole campaign with the [rewritten subtitles](https://github.com/TitanTF/Machine-Attacks-Subtitles).
+hamn remade every map between 2019 and 2023: better lighting, fixes, and harder missions that one player can finish. These "New Version" maps are the ones to get. They are on GameBanana, one page per episode, with Episodes 10b, 12b and 16b on the same page as 10, 12 and 16. **There is no single pack for the whole campaign.** The full set is about <DownloadTotal />. Every page is in [the list below](#downloads), and each episode page has its own Download button.
+
+redmyclan's original maps are on GameBanana too. The walkthroughs here were written from the originals, and hamn changed a few puzzles, so a step can play out a little differently.
 
 </Step>
 <Step>
 
 ### The upgrade HUD
 
-The maps sell premium upgrades that the normal upgrade screen cannot show. A sign in the maps asks you to install a custom upgrade HUD into your `tf/custom` folder first. Pick one:
+The maps sell premium upgrades that the normal upgrade screen cannot show. Pick one HUD:
 
-- [Premium Upgrade HUD for MA](https://gamebanana.com/guis/31376), the one the signs point to
-- [Enhanced MvM Upgrade HUD](https://gamebanana.com/mods/425789), a newer HUD made to work with Machine Attacks
+- [Enhanced MvM Upgrade HUD](https://gamebanana.com/mods/425789), the newer one, in a Classic or a Machine Attacks style
+- [Premium Upgrade HUD for MA](https://gamebanana.com/mods/26837), redmyclan's own, the one the signs in the maps point to
 
-Without it you can still play, but some upgrades will show up blank or out of place.
+Without one you can still play, but some upgrades show up blank or out of place.
 
 </Step>
 <Step>
 
-### Five friends
+### Five friends, or none
 
-Every map is made for six players, the same as any MvM mission. Some doors need four players standing on a spot, some puzzles need someone to stay behind, and Episode 16 needs three controllers held at once. A full team makes all of it easier.
+Every map is made for six players. Some doors need four players standing on a spot, some puzzles need someone to stay behind, and Episode 16 needs three controllers held at once. hamn tested every new version with one player, so you can also play alone.
 
 </Step>
 </Steps>
+
+## Install
+
+<Steps>
+<Step>
+
+### Unzip
+
+Most maps come as `.7z` files (Episode 7 is a `.zip`). Open them with [7-Zip](https://www.7-zip.org), which is free.
+
+</Step>
+<Step>
+
+### Copy into tf
+
+Each archive holds one folder, such as `ep1_v4`. Copy what is inside it (`maps`, `scripts`, and `cfg` for Episode 13) into your `Team Fortress 2/tf` folder, and let it merge with the folders already there. To find that folder in Steam, right-click Team Fortress 2, then Manage, then Browse local files.
+
+Updating a map? Delete its older `.bsp` from `tf/maps` first.
+
+</Step>
+<Step>
+
+### Add the HUD
+
+Unzip the HUD and put its folder in `tf/custom`. The Enhanced HUD has two style folders inside: copy only one.
+
+</Step>
+<Step>
+
+### Start Episode 1
+
+Turn on the developer console under Options, Advanced. Open it and type these two lines:
+
+`sv_allow_point_servercommand always`
+
+`map mvm_ma_ep1_3_v4`
+
+hamn's maps need the first line to run their story events. For other episodes, use the map name from the list below. A server needs the same files and the same setting in its `server.cfg`.
+
+</Step>
+</Steps>
+
+<Note>
+Rather not install anything? Join a community server that runs the campaign. The maps download when you join, like any community map. The [titan.tf](https://titan.tf) MvM servers run it with the [rewritten subtitles](https://github.com/TitanTF/Machine-Attacks-Subtitles).
+</Note>
+
+## Downloads
+
+New version is hamn's remake. Original is redmyclan's map. Sizes are hamn's files.
+
+<DownloadList />
+
+Episode 15 has two files on its page. Take `ep15_v5a`: it is the same map with smaller sound files (61.5 MB instead of 159.4 MB). Skip hamn's older "Ep16b (Non Used)" page, since Episode 16b now sits on the Episode 16 page.
 
 ## How a map plays
 

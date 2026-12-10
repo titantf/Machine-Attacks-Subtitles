@@ -354,6 +354,7 @@ h2 {
 .ep-links a:hover { background: #fff; color: var(--ink); }
 .ep-links a:hover span { color: inherit; }
 .ep-links .walk { background: var(--hi); color: var(--ink); }
+.ep-links .dl::before { content: ""; width: 11px; height: 12px; background: currentColor; clip-path: polygon(35% 0, 65% 0, 65% 45%, 92% 45%, 50% 88%, 8% 45%, 35% 45%); }
 
 /* Reapers */
 .reapers { background: var(--grain), radial-gradient(50% 30% at 85% 0%, rgba(200, 57, 60, .34), transparent 72%), var(--night); padding: var(--band) 0; --hi: var(--hot); }
@@ -633,6 +634,7 @@ h2 {
 .how li::before { content: counter(how); font: 900 clamp(64px, 7vw, 100px)/.78 var(--display); letter-spacing: -.03em; color: var(--amber); }
 .how h3 { font: 900 clamp(21px, 1.9vw, 26px)/1.05 var(--display); text-transform: uppercase; }
 .how p { color: rgba(255, 255, 255, .88); font-size: 15.5px; line-height: 1.5; }
+.how p b { color: var(--amber); font-weight: 700; overflow-wrap: anywhere; }
 .links { display: flex; flex-wrap: wrap; gap: 6px; }
 .links a { background: var(--amber); color: var(--ink); font: 700 13.5px/1.2 var(--display); text-transform: uppercase; letter-spacing: .02em; text-decoration: none; padding: 10px 11px 9px; border-radius: 3px; transition: background-color .15s ease; }
 .links a:hover { background: #fff; }

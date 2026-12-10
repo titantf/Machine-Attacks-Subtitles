@@ -4,13 +4,16 @@ import { Tab, Tabs } from "fumadocs-ui/components/tabs";
 import defaultMdxComponents from "fumadocs-ui/mdx";
 import type { MDXComponents } from "mdx/types";
 
-import { EpisodeHero, Note, Pics, Robot, Watch } from "@/components/ma";
+import { Download, DownloadList, DownloadTotal, EpisodeHero, Note, Pics, Robot, Watch } from "@/components/ma";
 
 export function getMDXComponents(components?: MDXComponents) {
 	return {
 		...defaultMdxComponents,
 		Accordion,
 		Accordions,
+		Download,
+		DownloadList,
+		DownloadTotal,
 		EpisodeHero,
 		Note,
 		Pics,
