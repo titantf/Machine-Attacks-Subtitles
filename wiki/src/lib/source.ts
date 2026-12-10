@@ -8,6 +8,8 @@ const docs = defineDocs({
 	dir: "content/docs",
 	docs: {
 		mdxOptions: applyMdxPreset({
+			// Search previews show a note's text, not its <Callout> tag
+			remarkStructureOptions: { filterElement: () => false },
 			rehypeCodeOptions: {
 				defaultColor: false,
 				themes: { dark: "github-dark-default", light: "github-light-high-contrast" },

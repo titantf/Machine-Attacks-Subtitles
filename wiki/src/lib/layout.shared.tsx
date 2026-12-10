@@ -1,26 +1,11 @@
 import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
-import { ArrowUpRight } from "lucide-react";
 
-export const landing = "https://ma.titan.tf";
-
-function Wordmark() {
-	return (
-		<span className="ma-mark">
-			<img alt="" height={28} src="/img/logo.webp" width={28} />
-			<span className="ma-mark-name">Machine Attacks</span>
-			<span className="ma-mark-tag">wiki</span>
-		</span>
-	);
-}
-
+// The landing page's bar (components/site-chrome.tsx) carries the logo and the section links,
+// so the wiki's own title is just its name. No theme switch: like the landing page, the wiki
+// follows the device's light or dark setting.
 export function baseOptions(): BaseLayoutProps {
 	return {
-		githubUrl: "https://github.com/TitanTF/Machine-Attacks-Subtitles",
-		links: [
-			{ external: true, icon: <ArrowUpRight />, text: "ma.titan.tf", url: landing },
-			{ external: true, icon: <ArrowUpRight />, text: "Play on titan.tf", url: "https://titan.tf" },
-		],
-		nav: { title: <Wordmark />, url: "/" },
+		nav: { title: <span className="ma-wiki-title">Wiki</span>, url: "/" },
+		themeSwitch: { enabled: false },
 	};
 }
-

@@ -5,7 +5,7 @@ import { source } from "@/lib/source";
 
 export default function Layout({ children }: LayoutProps<"/[[...slug]]">) {
 	return (
-		<DocsLayout tree={source.getPageTree()} {...baseOptions()}>
+		<DocsLayout sidebar={{ collapsible: false }} tree={source.getPageTree()} {...baseOptions()}>
 			{children}
 		</DocsLayout>
 	);
