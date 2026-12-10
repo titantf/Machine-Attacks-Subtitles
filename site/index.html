@@ -5,83 +5,76 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Machine Attacks, a Mann vs. Machine story campaign</title>
 <meta name="description" content="Machine Attacks is redmyclan's Mann vs. Machine campaign for Team Fortress 2: 21 maps, one story, nine Reapers, bonus rooms, jobs and levels, and a long fight to Gray Mann's main base.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#101114">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0e11">
 <meta property="og:title" content="Machine Attacks">
 <meta property="og:description" content="A Mann vs. Machine story campaign by redmyclan. 21 maps, nine Reapers, one long fight to Gray Mann.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://ma.titan.tf/img/ep7.webp">
+<meta property="og:image" content="https://ma.titan.tf/img/shots/ep9-00-1200.webp">
 <link rel="icon" href="img/reaper.webp" type="image/webp">
 <link rel="preload" href="fonts/Tektur-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/PixelifySans-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/HankenGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/shots/ep9-00-1920.webp" imagesrcset="img/shots/ep9-00-640.webp 640w, img/shots/ep9-00-1200.webp 1200w, img/shots/ep9-00-1920.webp 1920w" imagesizes="(max-width: 720px) 300vw, 100vw">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="motion.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+	<filter id="rough" x="-5%" y="-10%" width="110%" height="125%">
+		<feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="11" result="n"/>
+		<feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+	</filter>
+</svg>
 
 <header class="bar">
 	<div class="wrap bar-in">
 		<a class="mark" href="#main"><img src="img/logo.webp" width="330" height="85" alt="Machine Attacks"></a>
 		<nav aria-label="Sections">
-			<a class="nav-wide" href="#story">Story</a>
+			<a href="#story">Story</a>
 			<a href="#reapers">Reapers</a>
-			<a href="#bonuses">Bonuses</a>
-			<a href="#maps">Maps</a>
-			<a href="#watch">Watch</a>
+			<a class="nav-wide" href="#bonuses">Bonuses</a>
+			<a class="nav-wide" href="#maps">Maps</a>
+			<a class="nav-wide" href="#watch">Watch</a>
 			<a href="#play">Play</a>
-			<a href="/wiki/">Wiki</a>
+			<a class="pill" href="/wiki/">Wiki</a>
 		</nav>
 	</div>
 </header>
 
 <main id="main">
-
 <section class="hero" aria-labelledby="hero-title">
-	<div class="wall" aria-hidden="true">
-		<div class="row r1">
-			<div class="strip">
-				<img src="img/ep7.webp" alt="" width="416" height="236"><img src="img/ep13.webp" alt="" width="416" height="236"><img src="img/ep2.webp" alt="" width="416" height="236"><img src="img/ep9.webp" alt="" width="416" height="236"><img src="img/ep4.webp" alt="" width="416" height="236"><img src="img/ep15.webp" alt="" width="416" height="236"><img src="img/ep12.webp" alt="" width="416" height="236">
-				<img src="img/ep7.webp" alt="" width="416" height="236"><img src="img/ep13.webp" alt="" width="416" height="236"><img src="img/ep2.webp" alt="" width="416" height="236"><img src="img/ep9.webp" alt="" width="416" height="236"><img src="img/ep4.webp" alt="" width="416" height="236"><img src="img/ep15.webp" alt="" width="416" height="236"><img src="img/ep12.webp" alt="" width="416" height="236">
-			</div>
-		</div>
-		<div class="row r2">
-			<div class="strip">
-				<img src="img/ep11.webp" alt="" width="416" height="236"><img src="img/ep3.webp" alt="" width="416" height="236"><img src="img/ep16b.webp" alt="" width="416" height="236"><img src="img/ep6.webp" alt="" width="416" height="236"><img src="img/ep14.webp" alt="" width="416" height="236"><img src="img/ep8.webp" alt="" width="416" height="236"><img src="img/ep5.webp" alt="" width="416" height="236">
-				<img src="img/ep11.webp" alt="" width="416" height="236"><img src="img/ep3.webp" alt="" width="416" height="236"><img src="img/ep16b.webp" alt="" width="416" height="236"><img src="img/ep6.webp" alt="" width="416" height="236"><img src="img/ep14.webp" alt="" width="416" height="236"><img src="img/ep8.webp" alt="" width="416" height="236"><img src="img/ep5.webp" alt="" width="416" height="236">
-			</div>
-		</div>
-		<div class="row r3">
-			<div class="strip">
-				<img src="img/ep10.webp" alt="" width="416" height="236"><img src="img/ep12b1.webp" alt="" width="416" height="236"><img src="img/ep16.webp" alt="" width="416" height="236"><img src="img/ep12b3.webp" alt="" width="416" height="236"><img src="img/ep12b2.webp" alt="" width="416" height="236"><img src="img/ep2.webp" alt="" width="416" height="236">
-				<img src="img/ep10.webp" alt="" width="416" height="236"><img src="img/ep12b1.webp" alt="" width="416" height="236"><img src="img/ep16.webp" alt="" width="416" height="236"><img src="img/ep12b3.webp" alt="" width="416" height="236"><img src="img/ep12b2.webp" alt="" width="416" height="236"><img src="img/ep2.webp" alt="" width="416" height="236">
-			</div>
+	<img class="hero-bg" src="img/shots/ep9-00-1920.webp" srcset="img/shots/ep9-00-640.webp 640w, img/shots/ep9-00-1200.webp 1200w, img/shots/ep9-00-1920.webp 1920w" sizes="(max-width: 720px) 300vw, 100vw" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+	<div class="wrap hero-in">
+		<p class="tag">A Mann vs. Machine campaign by redmyclan</p>
+		<h1 id="hero-title" class="logo">
+			<span class="steel">
+				<svg class="volt" viewBox="0 0 700 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+					<g class="v1"><polyline class="glow" points="-10,128 70,96 58,122 150,82 136,112 236,66 220,100 318,58"/><polyline points="-10,128 70,96 58,122 150,82 136,112 236,66 220,100 318,58"/></g>
+					<g class="v2"><polyline class="glow" points="330,150 412,112 398,140 496,96 482,126 590,78 574,108 712,52"/><polyline points="330,150 412,112 398,140 496,96 482,126 590,78 574,108 712,52"/></g>
+					<g class="v3"><polyline class="glow" points="250,196 300,168 292,186 356,154"/><polyline points="250,196 300,168 292,186 356,154"/></g>
+				</svg>
+				<span>Machine</span>
+			</span>
+			<span class="att">Attacks</span>
+		</h1>
+		<p class="lede">Robots overrun BLU's base, then come for RED's. Twenty-one maps later, the mercs are standing in Gray Mann's main base. The co-op mode of Team Fortress 2, played as one long story.</p>
+		<div class="go-row">
+			<a class="btn" href="#story">Read the story</a>
+			<a class="btn ghost" href="#reapers">Meet the Reapers</a>
 		</div>
 	</div>
-	<div class="wrap hero-in">
-		<div class="plate">
-			<span class="rivet tl" aria-hidden="true"></span><span class="rivet tr" aria-hidden="true"></span><span class="rivet bl" aria-hidden="true"></span><span class="rivet br" aria-hidden="true"></span>
-			<p class="kicker">A Mann vs. Machine campaign by redmyclan</p>
-			<h1 id="hero-title"><span class="steel">Machine</span> <span class="att">Attacks</span></h1>
-			<svg class="volt" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-				<polyline class="v1" points="0,150 -28,138 -18,126 -52,114 -42,102 -74,88"/>
-				<polyline class="v2" points="600,62 634,46 624,34 664,18 652,6 688,-12"/>
-				<polyline class="v3" points="600,226 638,240 626,252 668,266 656,278 694,296"/>
-			</svg>
-			<p class="lede">Robots overrun BLU's base, then come for RED's. Twenty-one maps later, the mercs are standing in Gray Mann's main base. The co-op mode of Team Fortress 2, played as one long story.</p>
-			<div class="go-row">
-				<a class="btn" href="#story">Read the story</a>
-				<a class="btn ghost" href="#reapers">Meet the Reapers</a>
-			</div>
-		</div>
-		<div class="hud" aria-hidden="true">
-			<div class="hud-top">
-				<p class="hud-wave">Episode <b data-ep>1</b></p>
-				<p class="hud-cash" data-cash>$2,000</p>
-			</div>
-			<p class="gametext" data-lines>Sniper: Hang on, mate... What's going on? Why are there robots here?</p>
-		</div>
+	<div class="hero-cast" aria-hidden="true">
+		<img class="c-bannai" src="img/cut/bannai.webp" alt="" width="392" height="764" decoding="async">
+		<img class="c-spencer" src="img/cut/spencer.webp" alt="" width="615" height="782" decoding="async">
+		<img class="c-duvada" src="img/cut/duvada.webp" alt="" width="434" height="737" decoding="async">
+		<img class="c-cymanic" src="img/cut/cymanic.webp" alt="" width="531" height="805" decoding="async">
+	</div>
+	<div class="hud" aria-hidden="true">
+		<p class="hud-wave">Episode <b data-ep>1</b></p>
+		<p class="gametext" data-lines>Sniper: Hang on, mate... What's going on? Why are there robots here?</p>
+		<p class="hud-cash" data-cash>$2,000</p>
 	</div>
 </section>
 <div class="hazard" aria-hidden="true"></div>
@@ -94,47 +87,21 @@
 			<p>Each map is a chapter. The robots still come, but the mercs talk while they fight, text on screen tells you what just happened, and the job keeps changing as the story moves.</p>
 			<p>Blast open a vault door. Shoot the missiles off a robot train. Hack the only gate out while wave after wave comes in. Ride an elevator until it crashes. Parachute onto a battleship. Escape a self-destructing base in bumper cars.</p>
 		</div>
-		<dl class="facts">
-			<div><dt><span class="ma-count" style="--c:21"><span>21</span></span></dt><dd>maps, from Episode 1 to Episode 16b</dd></div>
-			<div><dt><span class="ma-count" style="--c:9"><span>9</span></span></dt><dd>Reapers, Gray Mann's elite robots, one for each class</dd></div>
-			<div><dt><span class="ma-count" style="--c:50000"><span>50,000</span></span></dt><dd>health on a Titan Robot, the giants of the later maps</dd></div>
-			<div><dt><span class="ma-count" style="--c:6"><span>6</span></span></dt><dd>players, the same team size as any Mann vs. Machine mission</dd></div>
-		</dl>
+		<div class="collage" aria-hidden="true">
+			<span class="shot s1"><img src="img/shots/ep1-07-1200.webp" srcset="img/shots/ep1-07-640.webp 640w, img/shots/ep1-07-1200.webp 1200w" sizes="(max-width: 900px) 62vw, 420px" alt="" width="1200" height="675" loading="lazy" decoding="async"></span>
+			<span class="shot s2"><img src="img/shots/ep7-09-1200.webp" srcset="img/shots/ep7-09-640.webp 640w, img/shots/ep7-09-1200.webp 1200w" sizes="(max-width: 900px) 62vw, 420px" alt="" width="1200" height="675" loading="lazy" decoding="async"></span>
+			<span class="shot s3"><img src="img/shots/ep13-12-1200.webp" srcset="img/shots/ep13-12-640.webp 640w, img/shots/ep13-12-1200.webp 1200w" sizes="(max-width: 900px) 62vw, 420px" alt="" width="1200" height="675" loading="lazy" decoding="async"></span>
+		</div>
 	</div>
 </section>
 
-<section id="classes" class="classes" aria-labelledby="classes-title">
-	<div class="wrap classes-in">
-		<div class="classes-head">
-			<p class="kicker">Class Enhance Bonus</p>
-			<h2 id="classes-title">Every class gets a perk</h2>
-			<p class="lede">A board in the maps hands out one bonus to each class. You get the one for the class you play. It lasts until you die, then cools down for 4 minutes.</p>
-		</div>
-		<div class="picker" data-picker>
-			<div class="picks" role="tablist" aria-label="Classes">
-				<button type="button" role="tab" id="t-scout" aria-controls="p-scout" aria-selected="true"><img src="img/class-scout.webp" alt="" width="160" height="160"><span>Scout</span></button>
-				<button type="button" role="tab" id="t-soldier" aria-controls="p-soldier" aria-selected="false" tabindex="-1"><img src="img/class-soldier.webp" alt="" width="160" height="160"><span>Soldier</span></button>
-				<button type="button" role="tab" id="t-pyro" aria-controls="p-pyro" aria-selected="false" tabindex="-1"><img src="img/class-pyro.webp" alt="" width="160" height="160"><span>Pyro</span></button>
-				<button type="button" role="tab" id="t-demoman" aria-controls="p-demoman" aria-selected="false" tabindex="-1"><img src="img/class-demoman.webp" alt="" width="160" height="160"><span>Demoman</span></button>
-				<button type="button" role="tab" id="t-heavy" aria-controls="p-heavy" aria-selected="false" tabindex="-1"><img src="img/class-heavy.webp" alt="" width="160" height="160"><span>Heavy</span></button>
-				<button type="button" role="tab" id="t-engineer" aria-controls="p-engineer" aria-selected="false" tabindex="-1"><img src="img/class-engineer.webp" alt="" width="160" height="160"><span>Engineer</span></button>
-				<button type="button" role="tab" id="t-medic" aria-controls="p-medic" aria-selected="false" tabindex="-1"><img src="img/class-medic.webp" alt="" width="160" height="160"><span>Medic</span></button>
-				<button type="button" role="tab" id="t-sniper" aria-controls="p-sniper" aria-selected="false" tabindex="-1"><img src="img/class-sniper.webp" alt="" width="160" height="160"><span>Sniper</span></button>
-				<button type="button" role="tab" id="t-spy" aria-controls="p-spy" aria-selected="false" tabindex="-1"><img src="img/class-spy.webp" alt="" width="160" height="160"><span>Spy</span></button>
-			</div>
-			<div class="perks">
-				<div class="perk" role="tabpanel" id="p-scout" aria-labelledby="t-scout"><img src="img/class-scout.webp" alt="" width="160" height="160"><p class="perk-class">Scout</p><p class="perk-big">+50% clip size</p></div>
-				<div class="perk" role="tabpanel" id="p-soldier" aria-labelledby="t-soldier"><img src="img/class-soldier.webp" alt="" width="160" height="160"><p class="perk-class">Soldier</p><p class="perk-big">+50% firing speed</p></div>
-				<div class="perk" role="tabpanel" id="p-pyro" aria-labelledby="t-pyro"><img src="img/class-pyro.webp" alt="" width="160" height="160"><p class="perk-class">Pyro</p><p class="perk-big">All fire damage becomes health</p></div>
-				<div class="perk" role="tabpanel" id="p-demoman" aria-labelledby="t-demoman"><img src="img/class-demoman.webp" alt="" width="160" height="160"><p class="perk-class">Demoman</p><p class="perk-big">+50% reload speed</p></div>
-				<div class="perk" role="tabpanel" id="p-heavy" aria-labelledby="t-heavy"><img src="img/class-heavy.webp" alt="" width="160" height="160"><p class="perk-class">Heavy</p><p class="perk-big">Double primary ammo</p></div>
-				<div class="perk" role="tabpanel" id="p-engineer" aria-labelledby="t-engineer"><img src="img/class-engineer.webp" alt="" width="160" height="160"><p class="perk-class">Engineer</p><p class="perk-big">Your sentry builds fast</p></div>
-				<div class="perk" role="tabpanel" id="p-medic" aria-labelledby="t-medic"><img src="img/class-medic.webp" alt="" width="160" height="160"><p class="perk-class">Medic</p><p class="perk-big">Canteen power-ups last 10 seconds longer</p></div>
-				<div class="perk" role="tabpanel" id="p-sniper" aria-labelledby="t-sniper"><img src="img/class-sniper.webp" alt="" width="160" height="160"><p class="perk-class">Sniper</p><p class="perk-big">You turn short, so you can't be shot behind cover</p></div>
-				<div class="perk" role="tabpanel" id="p-spy" aria-labelledby="t-spy"><img src="img/class-spy.webp" alt="" width="160" height="160"><p class="perk-class">Spy</p><p class="perk-big">+75% melee resistance</p></div>
-			</div>
-		</div>
-	</div>
+<section class="numbers" aria-label="Machine Attacks in numbers">
+	<dl class="wrap facts">
+		<div><dt><span class="ma-count" style="--c:21"><span>21</span></span></dt><dd>maps, from Episode 1 to Episode 16b</dd></div>
+		<div><dt><span class="ma-count" style="--c:9"><span>9</span></span></dt><dd>Reapers, Gray Mann's elite robots, one for each class</dd></div>
+		<div><dt><span class="ma-count" style="--c:50000"><span>50,000</span></span></dt><dd>health on a Titan Robot, the giants of the later maps</dd></div>
+		<div><dt><span class="ma-count" style="--c:6"><span>6</span></span></dt><dd>players, the same team size as any Mann vs. Machine mission</dd></div>
+	</dl>
 </section>
 
 <section id="story" class="story" aria-labelledby="story-title">
@@ -142,318 +109,331 @@
 		<p class="kicker">The story</p>
 		<h2 id="story-title">The long way to Gray Mann</h2>
 		<p class="lede">Five stretches of road, from a fallen base to the top of Gray's tower. Every line quoted here is said on screen in the maps.</p>
+		<ol class="route">
+			<li><a class="a1" href="#act-1"><img src="img/shots/ep3-00-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="r-no" aria-hidden="true">01</span><b>The escape</b><small>Episodes 1 to 3</small></a></li>
+			<li><a class="a2" href="#act-2"><img src="img/shots/ep4-00-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="r-no" aria-hidden="true">02</span><b>The Reapers</b><small>Episodes 4 to 7</small></a></li>
+			<li><a class="a3" href="#act-3"><img src="img/shots/ep10-00-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="r-no" aria-hidden="true">03</span><b>Gray's war</b><small>Episodes 8 to 10</small></a></li>
+			<li><a class="a4" href="#act-4"><img src="img/shots/ep10-10-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="r-no" aria-hidden="true">04</span><b>Back from the dead</b><small>Episodes 10b to 13</small></a></li>
+			<li><a class="a5" href="#act-5"><img src="img/shots/ep15-00-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="r-no" aria-hidden="true">05</span><b>Mann City</b><small>Episodes 14 to 16b</small></a></li>
+		</ol>
 	</div>
 
-	<nav class="story-nav" aria-label="Story progress">
-		<p class="story-now" aria-hidden="true"><span style="--t:--s1">Machine Attacks</span><span style="--t:--s2">Escape</span><span style="--t:--s3">To a New Place</span><span style="--t:--s4">Reaper</span><span style="--t:--s5">Into the Deep</span><span style="--t:--s6">The Mastermind</span><span style="--t:--s7">The Trial</span><span style="--t:--s8">The Waves</span><span style="--t:--s9">The Battle Ships</span><span style="--t:--s10">Death Ahead</span><span style="--t:--s11">Afterlife</span><span style="--t:--s12">We Are Back!</span><span style="--t:--s13">The Rebel Robot</span><span style="--t:--s14">Out by bumper car</span><span style="--t:--s15">Dust</span><span style="--t:--s16">Welcome to Mann City</span><span style="--t:--s17">The Way to the Main Base</span><span style="--t:--s18">Final Fight!</span><span style="--t:--s19">The Gray Arena</span></p>
-		<ol>
-			<li><a href="#map-1" style="--t:--s1" aria-label="Episode 1: Machine Attacks"><span>1</span></a></li>
-			<li><a href="#map-2" style="--t:--s2" aria-label="Episode 2: Escape"><span>2</span></a></li>
-			<li><a href="#map-3" style="--t:--s3" aria-label="Episode 3: To a New Place"><span>3</span></a></li>
-			<li><a href="#map-4" style="--t:--s4" aria-label="Episode 4: Reaper"><span>4</span></a></li>
-			<li><a href="#map-5" style="--t:--s5" aria-label="Episode 5: Into the Deep"><span>5</span></a></li>
-			<li><a href="#map-6" style="--t:--s6" aria-label="Episode 6: The Mastermind"><span>6</span></a></li>
-			<li><a href="#map-7" style="--t:--s7" aria-label="Episode 7: The Trial"><span>7</span></a></li>
-			<li><a href="#map-8" style="--t:--s8" aria-label="Episode 8: The Waves"><span>8</span></a></li>
-			<li><a href="#map-9" style="--t:--s9" aria-label="Episode 9: The Battle Ships"><span>9</span></a></li>
-			<li><a href="#map-10" style="--t:--s10" aria-label="Episode 10: Death Ahead"><span>10</span></a></li>
-			<li><a href="#map-11" style="--t:--s11" aria-label="Episode 10b: Afterlife"><span>10b</span></a></li>
-			<li><a href="#map-12" style="--t:--s12" aria-label="Episode 11: We Are Back!"><span>11</span></a></li>
-			<li><a href="#map-13" style="--t:--s13" aria-label="Episode 12: The Rebel Robot"><span>12</span></a></li>
-			<li><a href="#map-14" style="--t:--s14;--a:0.0%;--b:33.3%" aria-label="Episode 12, part 1: Out by bumper car"><span>12.1</span></a></li>
-			<li><a href="#map-14" style="--t:--s14;--a:33.3%;--b:66.7%" aria-label="Episode 12, part 2: Out by bumper car"><span>12.2</span></a></li>
-			<li><a href="#map-14" style="--t:--s14;--a:66.7%;--b:100.0%" aria-label="Episode 12, part 3: Out by bumper car"><span>12.3</span></a></li>
-			<li><a href="#map-17" style="--t:--s15" aria-label="Episode 13: Dust"><span>13</span></a></li>
-			<li><a href="#map-18" style="--t:--s16" aria-label="Episode 14: Welcome to Mann City"><span>14</span></a></li>
-			<li><a href="#map-19" style="--t:--s17" aria-label="Episode 15: The Way to the Main Base"><span>15</span></a></li>
-			<li><a href="#map-20" style="--t:--s18" aria-label="Episode 16: Final Fight!"><span>16</span></a></li>
-			<li><a href="#map-21" style="--t:--s19" aria-label="Episode 16b: The Gray Arena"><span>16b</span></a></li>
-		</ol>
-	</nav>
-
-	<article class="act a1" aria-labelledby="act1">
-		<div class="wrap">
-			<header class="act-head">
-				<span class="act-no" aria-hidden="true">01</span>
-				<div>
-					<h3 id="act1">The escape</h3>
-					<p>Episodes 1 to 3</p>
-				</div>
-			</header>
-			<div class="act-stage" aria-hidden="true">
-				<figure class="st st-print" style="--t:--s1"><img src="img/ep1.webp" alt="" width="498" height="384" loading="lazy" decoding="async"><figcaption>Episode <b>1</b></figcaption></figure>
-				<figure class="st" style="--t:--s2"><img src="img/ep2.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>2</b></figcaption></figure>
-				<figure class="st" style="--t:--s3"><img src="img/ep3.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>3</b></figcaption></figure>
+	<article class="act a1" id="act-1" aria-labelledby="act1">
+		<header class="scene">
+			<img class="scene-bg" src="img/shots/ep3-00-1920.webp" srcset="img/shots/ep3-00-640.webp 640w, img/shots/ep3-00-1200.webp 1200w, img/shots/ep3-00-1920.webp 1920w" sizes="(max-width: 720px) 220vw, 100vw" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+			<div class="wrap scene-in">
+				<p class="tag">Stop 1 of 5</p>
+				<h3 id="act1"><span class="act-no" aria-hidden="true">01</span><span class="act-name">The escape</span></h3>
+				<p class="scene-sum"><b>Episodes 1 to 3.</b> RED's base is next to fall. The team blasts through a safe door, wires up a dead train and outruns a robot train loaded with missiles.</p>
 			</div>
+		</header>
+		<div class="wrap">
 			<ol class="eps">
-				<li class="ep lead" id="map-1" style="--t:--s1">
-					<img class="print" src="img/ep1.webp" alt="A RED base yard with fire under the walkways" width="498" height="384" loading="lazy">
+				<li class="ep" id="map-1">
+					<a class="shot ep-shot" href="/wiki/episodes/ep1/" aria-label="Episode 1, Machine Attacks: the walkthrough">
+						<img src="img/shots/ep1-00-1200.webp" srcset="img/shots/ep1-00-640.webp 640w, img/shots/ep1-00-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 640px" alt="A RED base yard on fire, with a clock tower behind the walkways" width="1200" height="675" loading="lazy" decoding="async">
+						<span class="ep-num" aria-hidden="true">1</span>
+					</a>
 					<div class="ep-text">
-						<p class="ep-no">Episode 1 <span>mvm_ma_ep1_3_1</span></p>
+						<p class="ep-no">Episode 1</p>
 						<h4>Machine Attacks</h4>
 						<p>The robots have taken BLU's base, and RED's is next. Spy knows a secret way out. First the team has to survive a robot rush, a giant robot boss and a safe door that will not budge.</p>
 						<q>Demoman: Then let's blast the door down, lads! No door's too strong for my bombs!</q>
-							<p class="ep-watch"><b>Watch it</b> <a href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=191s">Soggy Flaps <span>3:11</span></a> <a href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=74s">Volette1 <span>1:14</span></a></p>
+						<p class="ep-links"><a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=191s">Soggy Flaps <span>3:11</span></a> <a class="yt" href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=74s">Volette1 <span>1:14</span></a> <a class="walk" href="/wiki/episodes/ep1/">Walkthrough</a></p>
 					</div>
 				</li>
-				<li class="ep" id="map-2" style="--t:--s2">
-					<img src="img/ep2.webp" alt="Demoman under red laser beams" width="416" height="236" loading="lazy">
+				<li class="ep" id="map-2">
+					<a class="shot ep-shot" href="/wiki/episodes/ep2/" aria-label="Episode 2, Escape: the walkthrough">
+						<img src="img/shots/ep2-04-1200.webp" srcset="img/shots/ep2-04-640.webp 640w, img/shots/ep2-04-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 640px" alt="A train tunnel lit in teal" width="1200" height="675" loading="lazy" decoding="async">
+						<span class="ep-num" aria-hidden="true">2</span>
+					</a>
 					<div class="ep-text">
-						<p class="ep-no">Episode 2 <span>mvm_ma_ep2_3_1</span></p>
+						<p class="ep-no">Episode 2</p>
 						<h4>Escape</h4>
 						<p>Past a road block, rockfalls and a dark tunnel, the team finds a train with dead controllers. Engineer wires in a generator while everyone holds the robots off.</p>
 						<q>Soldier: A road block? Nothing stops a true patriot! Clear it, NOW!</q>
-							<p class="ep-watch"><b>Watch it</b> <a href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=314s">Soggy Flaps <span>5:14</span></a> <a href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=301s">Volette1 <span>5:01</span></a></p>
+						<p class="ep-links"><a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=314s">Soggy Flaps <span>5:14</span></a> <a class="yt" href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=301s">Volette1 <span>5:01</span></a> <a class="walk" href="/wiki/episodes/ep2/">Walkthrough</a></p>
 					</div>
 				</li>
-				<li class="ep" id="map-3" style="--t:--s3">
-					<img src="img/ep3.webp" alt="The team on top of a train in the desert" width="416" height="236" loading="lazy">
+				<li class="ep" id="map-3">
+					<a class="shot ep-shot" href="/wiki/episodes/ep3/" aria-label="Episode 3, To a New Place: the walkthrough">
+						<img src="img/shots/ep3-03-1200.webp" srcset="img/shots/ep3-03-640.webp 640w, img/shots/ep3-03-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 640px" alt="A train on desert tracks" width="1200" height="675" loading="lazy" decoding="async">
+						<span class="ep-num" aria-hidden="true">3</span>
+					</a>
 					<div class="ep-text">
-						<p class="ep-no">Episode 3 <span>mvm_ma_ep3_3</span></p>
+						<p class="ep-no">Episode 3</p>
 						<h4>To a New Place</h4>
 						<p>A robot train gives chase, loaded with missiles. Shooting the missiles is the only way to stop it.</p>
 						<q>Spy: Indeed. Destroy those missiles, and their train goes with them.</q>
-							<p class="ep-watch"><b>Watch it</b> <a href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=511s">Soggy Flaps <span>8:31</span></a> <a href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=701s">Volette1 <span>11:41</span></a></p>
+						<p class="ep-links"><a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=511s">Soggy Flaps <span>8:31</span></a> <a class="yt" href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=701s">Volette1 <span>11:41</span></a> <a class="walk" href="/wiki/episodes/ep3/">Walkthrough</a></p>
 					</div>
 				</li>
 			</ol>
 		</div>
 	</article>
 
-	<article class="act a2" aria-labelledby="act2">
-		<div class="wrap">
-			<header class="act-head">
-				<span class="act-no" aria-hidden="true">02</span>
-				<div>
-					<h3 id="act2">The Reapers</h3>
-					<p>Episodes 4 to 7</p>
-				</div>
-			</header>
-			<div class="act-stage" aria-hidden="true">
-				<figure class="st" style="--t:--s4"><img src="img/ep4.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>4</b></figcaption></figure>
-				<figure class="st" style="--t:--s5"><img src="img/ep5.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>5</b></figcaption></figure>
-				<figure class="st" style="--t:--s6"><img src="img/ep6.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>6</b></figcaption></figure>
-				<figure class="st" style="--t:--s7"><img src="img/ep7.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>7</b></figcaption></figure>
+	<article class="act a2" id="act-2" aria-labelledby="act2">
+		<header class="scene">
+			<img class="scene-bg" src="img/shots/ep4-00-1920.webp" srcset="img/shots/ep4-00-640.webp 640w, img/shots/ep4-00-1200.webp 1200w, img/shots/ep4-00-1920.webp 1920w" sizes="(max-width: 720px) 220vw, 100vw" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+			<div class="wrap scene-in">
+				<p class="tag">Stop 2 of 5</p>
+				<h3 id="act2"><span class="act-no" aria-hidden="true">02</span><span class="act-name">The Reapers</span></h3>
+				<p class="scene-sum"><b>Episodes 4 to 7.</b> A robot-held town, an elevator that crashes, and Gray Mann's elite robots one at a time: Cymanic, Jakete, Bannai and Duvada.</p>
 			</div>
+		</header>
+		<div class="wrap">
 			<ol class="eps">
-				<li class="ep lead" id="map-4" style="--t:--s4">
-					<img src="img/ep4.webp" alt="Mercs fighting a robot in a hall" width="416" height="236" loading="lazy">
+				<li class="ep" id="map-4">
+					<a class="shot ep-shot" href="/wiki/episodes/ep4/" aria-label="Episode 4, Reaper: the walkthrough">
+						<img src="img/shots/ep4-01-1200.webp" srcset="img/shots/ep4-01-640.webp 640w, img/shots/ep4-01-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 640px" alt="A cargo yard in a brick town" width="1200" height="675" loading="lazy" decoding="async">
+						<span class="ep-num" aria-hidden="true">4</span>
+					</a>
 					<div class="ep-text">
-						<p class="ep-no">Episode 4 <span>mvm_ma_ep4_3_1</span></p>
+						<p class="ep-no">Episode 4</p>
 						<h4>Reaper</h4>
 						<p>In a robot-held town, a Robot Soldier named Cymanic introduces his group, the Reapers. A letter beside a corpse explains the way on: an elevator that needs three controllers, and Jakete wants one switched off.</p>
 						<q>Jakete: It's time to PLAY BALL!</q>
-							<p class="ep-watch"><b>Watch it</b> <a href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=569s">Soggy Flaps <span>9:29</span></a> <a href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=805s">Volette1 <span>13:25</span></a></p>
+						<p class="ep-links"><a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=569s">Soggy Flaps <span>9:29</span></a> <a class="yt" href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=805s">Volette1 <span>13:25</span></a> <a class="walk" href="/wiki/episodes/ep4/">Walkthrough</a></p>
 					</div>
 				</li>
-				<li class="ep" id="map-5" style="--t:--s5">
-					<img src="img/ep5.webp" alt="Mercs at the rail of a dark platform" width="416" height="236" loading="lazy">
+				<li class="ep" id="map-5">
+					<a class="shot ep-shot" href="/wiki/episodes/ep5/" aria-label="Episode 5, Into the Deep: the walkthrough">
+						<img src="img/shots/ep5-11-1200.webp" srcset="img/shots/ep5-11-640.webp 640w, img/shots/ep5-11-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 640px" alt="A stone room lit in yellow, deep underground" width="1200" height="675" loading="lazy" decoding="async">
+						<span class="ep-num" aria-hidden="true">5</span>
+					</a>
 					<div class="ep-text">
-						<p class="ep-no">Episode 5 <span>mvm_ma_ep5_3</span></p>
+						<p class="ep-no">Episode 5</p>
 						<h4>Into the Deep</h4>
 						<p>The elevator runs a gauntlet of giant robots and sentries, then crashes. Medic patches everyone up, and Scout spots something in the dark below.</p>
 						<q>Medic: Ja, I will heal everyone now! So much blood... wunderbar.</q>
-							<p class="ep-watch"><b>Watch it</b> <a href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=757s">Soggy Flaps <span>12:37</span></a> <a href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=1071s">Volette1 <span>17:51</span></a></p>
+						<p class="ep-links"><a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=757s">Soggy Flaps <span>12:37</span></a> <a class="yt" href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=1071s">Volette1 <span>17:51</span></a> <a class="walk" href="/wiki/episodes/ep5/">Walkthrough</a></p>
 					</div>
 				</li>
-				<li class="ep" id="map-6" style="--t:--s6">
-					<img src="img/ep6.webp" alt="Spy and Sniper sitting in a robot base" width="416" height="236" loading="lazy">
+				<li class="ep" id="map-6">
+					<a class="shot ep-shot" href="/wiki/episodes/ep6/" aria-label="Episode 6, The Mastermind: the walkthrough">
+						<img src="img/shots/ep6-01-1200.webp" srcset="img/shots/ep6-01-640.webp 640w, img/shots/ep6-01-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 640px" alt="A red room with pillars in the robot base" width="1200" height="675" loading="lazy" decoding="async">
+						<span class="ep-num" aria-hidden="true">6</span>
+					</a>
 					<div class="ep-text">
-						<p class="ep-no">Episode 6 <span>mvm_ma_ep6_3</span></p>
+						<p class="ep-no">Episode 6</p>
 						<h4>The Mastermind</h4>
 						<p>A Robot Spy greets them underground and sends Bannai to fight them, first as a Demoknight, then as a Samurai. Then a bomb, a timer and a run for it.</p>
 						<q>Bannai: Now I am a SAMURAI!</q>
-							<p class="ep-watch"><b>Watch it</b> <a href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=910s">Soggy Flaps <span>15:10</span></a> <a href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=1397s">Volette1 <span>23:17</span></a></p>
+						<p class="ep-links"><a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=910s">Soggy Flaps <span>15:10</span></a> <a class="yt" href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=1397s">Volette1 <span>23:17</span></a> <a class="walk" href="/wiki/episodes/ep6/">Walkthrough</a></p>
 					</div>
 				</li>
-				<li class="ep" id="map-7" style="--t:--s7">
-					<img src="img/ep7.webp" alt="The whole RED team charging under a blue sky" width="416" height="236" loading="lazy">
+				<li class="ep" id="map-7">
+					<a class="shot ep-shot" href="/wiki/episodes/ep7/" aria-label="Episode 7, The Trial: the walkthrough">
+						<img src="img/shots/ep7-00-1200.webp" srcset="img/shots/ep7-00-640.webp 640w, img/shots/ep7-00-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 640px" alt="A desert road under a blue sky" width="1200" height="675" loading="lazy" decoding="async">
+						<span class="ep-num" aria-hidden="true">7</span>
+					</a>
 					<div class="ep-text">
-						<p class="ep-no">Episode 7 <span>mvm_ma_ep7_3</span></p>
+						<p class="ep-no">Episode 7</p>
 						<h4>The Trial</h4>
 						<p>A six-stage trial ends with 50 giant robots. Duvada waits at the end with the robots' plan: take over the world.</p>
 						<q>Duvada: We will TAKE OVER the world, and it will be ours!</q>
-							<p class="ep-watch"><b>Watch it</b> <a href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=1150s">Soggy Flaps <span>19:10</span></a> <a href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=1668s">Volette1 <span>27:48</span></a></p>
+						<p class="ep-links"><a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=1150s">Soggy Flaps <span>19:10</span></a> <a class="yt" href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=1668s">Volette1 <span>27:48</span></a> <a class="walk" href="/wiki/episodes/ep7/">Walkthrough</a></p>
 					</div>
 				</li>
 			</ol>
 		</div>
 	</article>
 
-	<article class="act a3" aria-labelledby="act3">
-		<div class="wrap">
-			<header class="act-head">
-				<span class="act-no" aria-hidden="true">03</span>
-				<div>
-					<h3 id="act3">Gray's war</h3>
-					<p>Episodes 8 to 10</p>
-				</div>
-			</header>
-			<div class="act-stage" aria-hidden="true">
-				<figure class="st" style="--t:--s8"><img src="img/ep8.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>8</b></figcaption></figure>
-				<figure class="st" style="--t:--s9"><img src="img/ep9.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>9</b></figcaption></figure>
-				<figure class="st" style="--t:--s10"><img src="img/ep10.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>10</b></figcaption></figure>
+	<article class="act a3" id="act-3" aria-labelledby="act3">
+		<header class="scene">
+			<img class="scene-bg" src="img/shots/ep10-00-1920.webp" srcset="img/shots/ep10-00-640.webp 640w, img/shots/ep10-00-1200.webp 1200w, img/shots/ep10-00-1920.webp 1920w" sizes="(max-width: 720px) 220vw, 100vw" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+			<div class="wrap scene-in">
+				<p class="tag">Stop 3 of 5</p>
+				<h3 id="act3"><span class="act-no" aria-hidden="true">03</span><span class="act-name">Gray's war</span></h3>
+				<p class="scene-sum"><b>Episodes 8 to 10.</b> Gray Mann shows himself. Ten waves at the only gate out, a battle at sea, and a jump onto a giant ship full of poison gas.</p>
 			</div>
+		</header>
+		<div class="wrap">
 			<ol class="eps">
-				<li class="ep lead" id="map-8" style="--t:--s8">
-					<img src="img/ep8.webp" alt="Engineer and Heavy in a pipe room" width="416" height="236" loading="lazy">
+				<li class="ep" id="map-8">
+					<a class="shot ep-shot" href="/wiki/episodes/ep8/" aria-label="Episode 8, The Waves: the walkthrough">
+						<img src="img/shots/ep8-10-1200.webp" srcset="img/shots/ep8-10-640.webp 640w, img/shots/ep8-10-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 640px" alt="A hall of stairs lit in red" width="1200" height="675" loading="lazy" decoding="async">
+						<span class="ep-num" aria-hidden="true">8</span>
+					</a>
 					<div class="ep-text">
-						<p class="ep-no">Episode 8 <span>mvm_ma_ep8_3</span></p>
+						<p class="ep-no">Episode 8</p>
 						<h4>The Waves</h4>
 						<p>Gray Mann shows himself, though not in person. Engineer hacks the one gate out while the team holds off ten waves. Then Spencer arrives, claiming to be the real Heavy.</p>
 						<q>Spencer: By the POWER of POOTIS, I will judge you ALL!</q>
-							<p class="ep-watch"><b>Watch it</b> <a href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=1376s">Soggy Flaps <span>22:56</span></a> <a href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=2493s">Volette1 <span>41:33</span></a></p>
+						<p class="ep-links"><a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=1376s">Soggy Flaps <span>22:56</span></a> <a class="yt" href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=2493s">Volette1 <span>41:33</span></a> <a class="walk" href="/wiki/episodes/ep8/">Walkthrough</a></p>
 					</div>
 				</li>
-				<li class="ep" id="map-9" style="--t:--s9">
-					<img src="img/ep9.webp" alt="Mercs on the deck of a ship at night" width="416" height="236" loading="lazy">
+				<li class="ep" id="map-9">
+					<a class="shot ep-shot" href="/wiki/episodes/ep9/" aria-label="Episode 9, The Battle Ships: the walkthrough">
+						<img src="img/shots/ep9-03-1200.webp" srcset="img/shots/ep9-03-640.webp 640w, img/shots/ep9-03-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 640px" alt="The deck of a battleship lit in red" width="1200" height="675" loading="lazy" decoding="async">
+						<span class="ep-num" aria-hidden="true">9</span>
+					</a>
 					<div class="ep-text">
-						<p class="ep-no">Episode 9 <span>mvm_ma_ep9_3</span></p>
+						<p class="ep-no">Episode 9</p>
 						<h4>The Battle Ships</h4>
 						<p>The ship heads for Gray's main base. Enemy ships attack, one and then three, until a giant ship appears and the only way aboard is to jump.</p>
 						<q>Soldier: I have parachutes for everyone! Use them!</q>
-							<p class="ep-watch"><b>Watch it</b> <a href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=1596s">Soggy Flaps <span>26:36</span></a> <a href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=2990s">Volette1 <span>49:50</span></a></p>
+						<p class="ep-links"><a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=1596s">Soggy Flaps <span>26:36</span></a> <a class="yt" href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=2990s">Volette1 <span>49:50</span></a> <a class="walk" href="/wiki/episodes/ep9/">Walkthrough</a></p>
 					</div>
 				</li>
-				<li class="ep" id="map-10" style="--t:--s10">
-					<img src="img/ep10.webp" alt="A Titan Robot in a red room" width="416" height="236" loading="lazy">
+				<li class="ep" id="map-10">
+					<a class="shot ep-shot" href="/wiki/episodes/ep10/" aria-label="Episode 10, Death Ahead: the walkthrough">
+						<img src="img/shots/ep10-06-1200.webp" srcset="img/shots/ep10-06-640.webp 640w, img/shots/ep10-06-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 640px" alt="A red room inside the giant ship" width="1200" height="675" loading="lazy" decoding="async">
+						<span class="ep-num" aria-hidden="true">10</span>
+					</a>
 					<div class="ep-text">
-						<p class="ep-no">Episode 10 <span>mvm_ma_ep10_3</span></p>
+						<p class="ep-no">Episode 10</p>
 						<h4>Death Ahead</h4>
 						<p>Inside the giant ship, KrizaUba sends a Titan Robot. Then comes the poison gas, and Gray calls the Robot Spy by name: Metalgen.</p>
 						<q>KrizaUba: Now come forth, my TITAN ROBOT!</q>
-							<p class="ep-watch"><b>Watch it</b> <a href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=1665s">Soggy Flaps <span>27:45</span></a> <a href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=3199s">Volette1 <span>53:19</span></a></p>
+						<p class="ep-links"><a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=1665s">Soggy Flaps <span>27:45</span></a> <a class="yt" href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=3199s">Volette1 <span>53:19</span></a> <a class="walk" href="/wiki/episodes/ep10/">Walkthrough</a></p>
 					</div>
 				</li>
 			</ol>
 		</div>
 	</article>
 
-	<article class="act a4" aria-labelledby="act4">
-		<div class="wrap">
-			<header class="act-head">
-				<span class="act-no" aria-hidden="true">04</span>
-				<div>
-					<h3 id="act4">Back from the dead</h3>
-					<p>Episodes 10b to 13</p>
-				</div>
-			</header>
-			<div class="act-stage" aria-hidden="true">
-				<figure class="st st-print" style="--t:--s11"><img src="img/ep10b.webp" alt="" width="469" height="474" loading="lazy" decoding="async"><figcaption>Episode <b>10b</b></figcaption></figure>
-				<figure class="st" style="--t:--s12"><img src="img/ep11.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>11</b></figcaption></figure>
-				<figure class="st" style="--t:--s13"><img src="img/ep12.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>12</b></figcaption></figure>
-				<figure class="st" style="--t:--s14"><img src="img/ep12b1.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>12.1 to 12.3</b></figcaption></figure>
-				<figure class="st" style="--t:--s15"><img src="img/ep13.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>13</b></figcaption></figure>
+	<article class="act a4" id="act-4" aria-labelledby="act4">
+		<header class="scene">
+			<img class="scene-bg" src="img/shots/ep10-10-1920.webp" srcset="img/shots/ep10-10-640.webp 640w, img/shots/ep10-10-1200.webp 1200w, img/shots/ep10-10-1920.webp 1920w" sizes="(max-width: 720px) 220vw, 100vw" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+			<div class="wrap scene-in">
+				<p class="tag">Stop 4 of 5</p>
+				<h3 id="act4"><span class="act-no" aria-hidden="true">04</span><span class="act-name">Back from the dead</span></h3>
+				<p class="scene-sum"><b>Episodes 10b to 13.</b> Six trials for Merasmus to get sent back. Then the stolen money, a base that self-destructs, bumper cars and the dust road to Mann City.</p>
 			</div>
+		</header>
+		<div class="wrap">
 			<ol class="eps">
-				<li class="ep lead" id="map-11" style="--t:--s11">
-					<img class="print" src="img/ep10b.webp" alt="Three prints of the underworld: a graveyard over lava and red caves" width="469" height="474" loading="lazy">
+				<li class="ep" id="map-11">
+					<a class="shot ep-shot" href="/wiki/episodes/ep10b/" aria-label="Episode 10b, Afterlife: the walkthrough">
+						<img src="img/shots/ep10-13-1200.webp" srcset="img/shots/ep10-13-640.webp 640w, img/shots/ep10-13-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 640px" alt="Lava under a purple cave in the underworld" width="1200" height="675" loading="lazy" decoding="async">
+						<span class="ep-num" aria-hidden="true">10b</span>
+					</a>
 					<div class="ep-text">
-						<p class="ep-no">Episode 10b <span>mvm_ma_ep10b_4_tera</span></p>
+						<p class="ep-no">Episode 10b</p>
 						<h4>Afterlife</h4>
 						<p>Merasmus is surprised to see them, and short one spellbook that the Robot Spy stole. Clear his six trials and he will send them back.</p>
 						<q>Merasmus: It's not even Halloween! Wait... is it?</q>
-							<p class="ep-watch"><b>Watch it</b> <a href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=1929s">Soggy Flaps <span>32:09</span></a> <a href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=3472s">Volette1 <span>57:52</span></a></p>
+						<p class="ep-links"><a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=1929s">Soggy Flaps <span>32:09</span></a> <a class="yt" href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=3472s">Volette1 <span>57:52</span></a> <a class="walk" href="/wiki/episodes/ep10b/">Walkthrough</a></p>
 					</div>
 				</li>
-				<li class="ep" id="map-12" style="--t:--s12">
-					<img src="img/ep11.webp" alt="Mercs in a dark warehouse" width="416" height="236" loading="lazy">
+				<li class="ep" id="map-12">
+					<a class="shot ep-shot" href="/wiki/episodes/ep11/" aria-label="Episode 11, We Are Back!: the walkthrough">
+						<img src="img/shots/ep11-09-1200.webp" srcset="img/shots/ep11-09-640.webp 640w, img/shots/ep11-09-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 640px" alt="A hall of columns lit in blue" width="1200" height="675" loading="lazy" decoding="async">
+						<span class="ep-num" aria-hidden="true">11</span>
+					</a>
 					<div class="ep-text">
-						<p class="ep-no">Episode 11 <span>mvm_ma_ep11_3</span></p>
+						<p class="ep-no">Episode 11</p>
 						<h4>We Are Back!</h4>
 						<p>Waking up in the garbage, the team fights through Titan Robots and Tinke to corner the Reaper Spy who took their money.</p>
 						<q>Scout: You! THIEF! Give us back all our money!</q>
-							<p class="ep-watch"><b>Watch it</b> <a href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=2084s">Soggy Flaps <span>34:44</span></a> <a href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=3653s">Volette1 <span>1:00:53</span></a></p>
+						<p class="ep-links"><a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=2084s">Soggy Flaps <span>34:44</span></a> <a class="yt" href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=3653s">Volette1 <span>1:00:53</span></a> <a class="walk" href="/wiki/episodes/ep11/">Walkthrough</a></p>
 					</div>
 				</li>
-				<li class="ep" id="map-13" style="--t:--s13">
-					<img src="img/ep12.webp" alt="RED mercs on a floor covered in money" width="416" height="236" loading="lazy">
+				<li class="ep" id="map-13">
+					<a class="shot ep-shot" href="/wiki/episodes/ep12/" aria-label="Episode 12, The Rebel Robot: the walkthrough">
+						<img src="img/shots/ep12-00-1200.webp" srcset="img/shots/ep12-00-640.webp 640w, img/shots/ep12-00-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 640px" alt="A robot standing in a lit doorway" width="1200" height="675" loading="lazy" decoding="async">
+						<span class="ep-num" aria-hidden="true">12</span>
+					</a>
 					<div class="ep-text">
-						<p class="ep-no">Episode 12 <span>mvm_ma_ep12_3</span></p>
+						<p class="ep-no">Episode 12</p>
 						<h4>The Rebel Robot</h4>
 						<p>Metalgen turns RED's stolen money into power for one last fight. When he falls, the base starts to self-destruct.</p>
 						<q>Metalgen: And now I will turn this money... into my POWER!</q>
-							<p class="ep-watch"><b>Watch it</b> <a href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=2242s">Soggy Flaps <span>37:22</span></a> <a href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=3802s">Volette1 <span>1:03:22</span></a></p>
+						<p class="ep-links"><a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=2242s">Soggy Flaps <span>37:22</span></a> <a class="yt" href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=3802s">Volette1 <span>1:03:22</span></a> <a class="walk" href="/wiki/episodes/ep12/">Walkthrough</a></p>
 					</div>
 				</li>
-				<li class="ep" id="map-14" style="--t:--s14">
-					<img src="img/ep12b1.webp" alt="Heavy driving a bumper car" width="416" height="236" loading="lazy">
+				<li class="ep" id="map-14">
+					<a class="shot ep-shot" href="/wiki/episodes/ep12b/" aria-label="Episode 12, parts 1 to 3, Out by bumper car: the walkthrough">
+						<img src="img/shots/ep12-11-1200.webp" srcset="img/shots/ep12-11-640.webp 640w, img/shots/ep12-11-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 640px" alt="Bumper cars on the way out of the base" width="1200" height="675" loading="lazy" decoding="async">
+						<span class="ep-num" aria-hidden="true">12b</span>
+					</a>
 					<div class="ep-text">
-						<p class="ep-no">Episode 12, parts 1 to 3 <span>mvm_ma_ep12b1_3 to b3</span></p>
+						<p class="ep-no">Episode 12, parts 1 to 3</p>
 						<h4>Out by bumper car</h4>
 						<p>A radio taken from Metalgen carries Gray's orders: some robots have betrayed him and must be destroyed at Mann City. The team decides to go and help them.</p>
 						<q>Engineer: Reckon we take these bumper cars to Gray's main base.</q>
-							<p class="ep-watch"><b>Watch it</b> <a href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=2337s">Soggy Flaps <span>38:57</span></a></p>
+						<p class="ep-links"><a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=2337s">Soggy Flaps <span>38:57</span></a> <a class="walk" href="/wiki/episodes/ep12b/">Walkthrough</a></p>
 					</div>
 				</li>
-				<li class="ep" id="map-17" style="--t:--s15">
-					<img src="img/ep13.webp" alt="A Sniper with a grappling hook in a canyon" width="416" height="236" loading="lazy">
+				<li class="ep" id="map-17">
+					<a class="shot ep-shot" href="/wiki/episodes/ep13/" aria-label="Episode 13, Dust: the walkthrough">
+						<img src="img/shots/ep13-00-1200.webp" srcset="img/shots/ep13-00-640.webp 640w, img/shots/ep13-00-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 640px" alt="A gunship over dusty ground" width="1200" height="675" loading="lazy" decoding="async">
+						<span class="ep-num" aria-hidden="true">13</span>
+					</a>
 					<div class="ep-text">
-						<p class="ep-no">Episode 13 <span>mvm_ma_ep13_3</span></p>
+						<p class="ep-no">Episode 13</p>
 						<h4>Dust</h4>
 						<p>Over dusty ground, across a bridge and up on grappling hooks, the team pushes toward Mann City through elite robots and Titans. Maha blocks the last stretch.</p>
 						<q>Maha: MahaMahaMaha!</q>
-							<p class="ep-watch"><b>Watch it</b> <a href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=2462s">Soggy Flaps <span>41:02</span></a> <a href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=4003s">Volette1 <span>1:06:43</span></a></p>
+						<p class="ep-links"><a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=2462s">Soggy Flaps <span>41:02</span></a> <a class="yt" href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=4003s">Volette1 <span>1:06:43</span></a> <a class="walk" href="/wiki/episodes/ep13/">Walkthrough</a></p>
 					</div>
 				</li>
 			</ol>
 		</div>
 	</article>
 
-	<article class="act a5" aria-labelledby="act5">
-		<div class="wrap">
-			<header class="act-head">
-				<span class="act-no" aria-hidden="true">05</span>
-				<div>
-					<h3 id="act5">Mann City</h3>
-					<p>Episodes 14 to 16b</p>
-				</div>
-			</header>
-			<div class="act-stage" aria-hidden="true">
-				<figure class="st" style="--t:--s16"><img src="img/ep14.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>14</b></figcaption></figure>
-				<figure class="st" style="--t:--s17"><img src="img/ep15.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>15</b></figcaption></figure>
-				<figure class="st" style="--t:--s18"><img src="img/ep16.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>16</b></figcaption></figure>
-				<figure class="st" style="--t:--s19"><img src="img/ep16b.webp" alt="" width="416" height="236" loading="lazy" decoding="async"><figcaption>Episode <b>16b</b></figcaption></figure>
+	<article class="act a5" id="act-5" aria-labelledby="act5">
+		<header class="scene">
+			<img class="scene-bg" src="img/shots/ep15-00-1920.webp" srcset="img/shots/ep15-00-640.webp 640w, img/shots/ep15-00-1200.webp 1200w, img/shots/ep15-00-1920.webp 1920w" sizes="(max-width: 720px) 220vw, 100vw" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+			<div class="wrap scene-in">
+				<p class="tag">Stop 5 of 5</p>
+				<h3 id="act5"><span class="act-no" aria-hidden="true">05</span><span class="act-name">Mann City</span></h3>
+				<p class="scene-sum"><b>Episodes 14 to 16b.</b> Three rebel robots, a teleporter that has to work for humans, Gray's own trials and one last arena before the elevator goes up.</p>
 			</div>
+		</header>
+		<div class="wrap">
 			<ol class="eps">
-				<li class="ep lead" id="map-18" style="--t:--s16">
-					<img src="img/ep14.webp" alt="Soldier looking over Mann City at night" width="416" height="236" loading="lazy">
+				<li class="ep" id="map-18">
+					<a class="shot ep-shot" href="/wiki/episodes/ep14/" aria-label="Episode 14, Welcome to Mann City: the walkthrough">
+						<img src="img/shots/ep14-01-1200.webp" srcset="img/shots/ep14-01-640.webp 640w, img/shots/ep14-01-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 640px" alt="Mann City across the harbour at night" width="1200" height="675" loading="lazy" decoding="async">
+						<span class="ep-num" aria-hidden="true">14</span>
+					</a>
 					<div class="ep-text">
-						<p class="ep-no">Episode 14 <span>mvm_ma_ep14_3_fix3</span></p>
+						<p class="ep-no">Episode 14</p>
 						<h4>Welcome to Mann City</h4>
 						<p>Zone C holds the last three rebel robots: a Robot Soldier, a Robot Sniper and a Robot Scout. Their missions run through a battleship, a potion and stolen plans for the gate to Zone B.</p>
 						<q>Heavy: Do not worry! We crushed over 9000 robots. Let us go!</q>
-							<p class="ep-watch"><b>Watch it</b> <a href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=2588s">Soggy Flaps <span>43:08</span></a> <a href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=4157s">Volette1 <span>1:09:17</span></a></p>
+						<p class="ep-links"><a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=2588s">Soggy Flaps <span>43:08</span></a> <a class="yt" href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=4157s">Volette1 <span>1:09:17</span></a> <a class="walk" href="/wiki/episodes/ep14/">Walkthrough</a></p>
 					</div>
 				</li>
-				<li class="ep" id="map-19" style="--t:--s17">
-					<img src="img/ep15.webp" alt="A Robot Spy and a Sniper on a rooftop at dusk" width="416" height="236" loading="lazy">
+				<li class="ep" id="map-19">
+					<a class="shot ep-shot" href="/wiki/episodes/ep15/" aria-label="Episode 15, The Way to the Main Base: the walkthrough">
+						<img src="img/shots/ep15-06-1200.webp" srcset="img/shots/ep15-06-640.webp 640w, img/shots/ep15-06-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 640px" alt="A desert compound at sunset" width="1200" height="675" loading="lazy" decoding="async">
+						<span class="ep-num" aria-hidden="true">15</span>
+					</a>
 					<div class="ep-text">
-						<p class="ep-no">Episode 15 <span>mvm_ma_ep15_3_fix</span></p>
+						<p class="ep-no">Episode 15</p>
 						<h4>The Way to the Main Base</h4>
 						<p>In Zone B, the rebel Robot Soldier needs his teleporter to work for humans. Outposts, a tank convoy, four portals and a prison break later, he stays behind to keep it running.</p>
 						<q>Robot Sniper: HOLY CRAP! TANKS! I SEE TANKS!</q>
-							<p class="ep-watch"><b>Watch it</b> <a href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=2932s">Soggy Flaps <span>48:52</span></a> <a href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=4633s">Volette1 <span>1:17:13</span></a></p>
+						<p class="ep-links"><a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=2932s">Soggy Flaps <span>48:52</span></a> <a class="yt" href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=4633s">Volette1 <span>1:17:13</span></a> <a class="walk" href="/wiki/episodes/ep15/">Walkthrough</a></p>
 					</div>
 				</li>
-				<li class="ep" id="map-20" style="--t:--s18">
-					<img src="img/ep16.webp" alt="The team in a dark hall full of spikes" width="416" height="236" loading="lazy">
+				<li class="ep" id="map-20">
+					<a class="shot ep-shot" href="/wiki/episodes/ep16/" aria-label="Episode 16, Final Fight!: the walkthrough">
+						<img src="img/shots/ep16-10-1200.webp" srcset="img/shots/ep16-10-640.webp 640w, img/shots/ep16-10-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 640px" alt="A glowing doorway at the end of a blue hall" width="1200" height="675" loading="lazy" decoding="async">
+						<span class="ep-num" aria-hidden="true">16</span>
+					</a>
 					<div class="ep-text">
-						<p class="ep-no">Episode 16 <span>mvm_ma_ep16_3</span></p>
+						<p class="ep-no">Episode 16</p>
 						<h4>Final Fight!</h4>
 						<p>Gray's main base, and not a robot in sight. Gray greets the team and sets his trials: jammed doors, locked doors and three controllers held at once.</p>
 						<q>Spy: We are here to defeat you, you moron. Prepare yourself.</q>
-							<p class="ep-watch"><b>Watch it</b> <a href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=3298s">Soggy Flaps <span>54:58</span></a> <a href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=5052s">Volette1 <span>1:24:12</span></a></p>
+						<p class="ep-links"><a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=3298s">Soggy Flaps <span>54:58</span></a> <a class="yt" href="https://www.youtube.com/watch?v=siJf9KcD7KM&amp;t=5052s">Volette1 <span>1:24:12</span></a> <a class="walk" href="/wiki/episodes/ep16/">Walkthrough</a></p>
 					</div>
 				</li>
-				<li class="ep" id="map-21" style="--t:--s19">
-					<img src="img/ep16b.webp" alt="Heavy facing a robot in a lit corridor" width="416" height="236" loading="lazy">
+				<li class="ep" id="map-21">
+					<a class="shot ep-shot" href="/wiki/episodes/ep16b/" aria-label="Episode 16b, The Gray Arena: the walkthrough">
+						<img src="img/shots/ep16-12-1200.webp" srcset="img/shots/ep16-12-640.webp 640w, img/shots/ep16-12-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 640px" alt="The Gray Arena" width="1200" height="675" loading="lazy" decoding="async">
+						<span class="ep-num" aria-hidden="true">16b</span>
+					</a>
 					<div class="ep-text">
-						<p class="ep-no">Episode 16b <span>mvm_ma_ep16b_3</span></p>
+						<p class="ep-no">Episode 16b</p>
 						<h4>The Gray Arena</h4>
 						<p>One last test: rounds of robots against humans, hosted by an Announcer. Win, and the elevator goes up to Gray himself.</p>
 						<q>Gray: I will even add a 10th class to the game! Still not interested?</q>
-							<p class="ep-watch"><b>Watch it</b> <a href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=3446s">Soggy Flaps <span>57:26</span></a></p>
+						<p class="ep-links"><a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=3446s">Soggy Flaps <span>57:26</span></a> <a class="walk" href="/wiki/episodes/ep16b/">Walkthrough</a></p>
 					</div>
 				</li>
 			</ol>
@@ -461,7 +441,6 @@
 	</article>
 </section>
 
-<div class="hazard" aria-hidden="true"></div>
 <section id="reapers" class="reapers" aria-labelledby="reapers-title">
 	<div class="wrap">
 		<div class="reapers-head">
@@ -708,173 +687,122 @@
 		</div>
 		<ul class="giants">
 			<li>
-				<img src="img/reapers/giantsoldier.webp" alt="Giant Soldier Boss" width="480" height="640" loading="lazy">
+				<img src="img/cut/giantsoldier.webp" alt="Giant Soldier Boss" width="453" height="767" loading="lazy" decoding="async">
 				<p class="g-tag"><span>Episode 1</span> <b><span class="ma-count" style="--c:50000"><span>50,000</span></span></b></p>
 				<h4>Giant Soldier Boss</h4>
 				<p>The first boss. It walks at half speed with the Original, saves up a full clip, then fires every rocket at once, all of them crits.</p>
 			</li>
 			<li>
-				<img src="img/reapers/latebackup.webp" alt="Late Backup" width="480" height="640" loading="lazy">
+				<img src="img/cut/latebackup.webp" alt="Late Backup" width="370" height="762" loading="lazy" decoding="async">
 				<p class="g-tag"><span>Episode 5</span> <b><span class="ma-count" style="--c:99999"><span>99,999</span></span></b></p>
 				<h4>Late Backup</h4>
 				<p>An SMG that never stops firing. Its hits bleed, it does 2x damage to buildings, and sentries do a fifth of their damage to it.</p>
 			</li>
 			<li>
-				<img src="img/reapers/tankheavy.webp" alt="Tank Heavy" width="480" height="640" loading="lazy">
+				<img src="img/cut/tankheavy.webp" alt="Tank Heavy" width="481" height="785" loading="lazy" decoding="async">
 				<p class="g-tag"><span>Episode 8</span> <b><span class="ma-count" style="--c:50000"><span>50,000</span></span></b></p>
 				<h4>Tank Heavy</h4>
 				<p>Apoco-Fists only, walking at a third of the speed. Nothing pushes it back, not even airblast.</p>
 			</li>
 			<li>
-				<img src="img/reapers/tank.webp" alt="Tank" width="480" height="640" loading="lazy">
+				<img src="img/reapers/tank.webp" alt="Tank" width="480" height="640" loading="lazy" decoding="async">
 				<p class="g-tag"><span>Episodes 8 and 15</span> <b><span class="ma-count" style="--c:200000"><span>200,000</span></span></b></p>
 				<h4>Tank</h4>
 				<p>Episode 8 sends nineteen Tanks of 25,000 health across its waves, then one with 200,000 in wave 9. Episode 15 sends ten of 40,000, up to four at a time.</p>
 			</li>
 			<li>
-				<img src="img/reapers/keeper.webp" alt="Keeper" width="480" height="640" loading="lazy">
+				<img src="img/cut/keeper.webp" alt="Keeper" width="499" height="781" loading="lazy" decoding="async">
 				<p class="g-tag"><span>Episode 10b</span> <b><span class="ma-count" style="--c:60000"><span>60,000</span></span></b></p>
 				<h4>Keeper</h4>
 				<p>Two and a half times normal size, with the Sharpened Volcano Fragment. Every hit sets you on fire, and its burns do double damage.</p>
 			</li>
 			<li>
-				<img src="img/reapers/titan.webp" alt="Titan Heavy" width="480" height="640" loading="lazy">
+				<img src="img/cut/titan.webp" alt="Titan Heavy" width="615" height="782" loading="lazy" decoding="async">
 				<p class="g-tag"><span>Episodes 10 to 15</span> <b><span class="ma-count" style="--c:50000"><span>50,000</span></span></b></p>
 				<h4>Titan Heavy</h4>
 				<p>Five times normal size. It fires twice as fast with 14x damage, and its bullets go through you. Titan Soldiers and Demomen match its health; Titan Scouts have 30,000.</p>
 			</li>
 		</ul>
-		<!-- /reaper-files -->
+		<p class="more"><a class="btn ghost" href="/wiki/robots/reapers/">Every Reaper on the wiki</a> <a class="btn ghost" href="/wiki/robots/bosses/">Every boss on the wiki</a></p>
 	</div>
 </section>
-<div class="hazard" aria-hidden="true"></div>
 
 <section id="bonuses" class="bonuses" aria-labelledby="bonuses-title">
-	<div class="wrap">
-		<div class="bonuses-head">
-			<p class="kicker">Bonus rooms</p>
-			<h2 id="bonuses-title">More than upgrades</h2>
-			<p class="lede">Standard Mann vs. Machine gives you an upgrade station. Machine Attacks adds rooms of buffs, jobs to pick, levels to earn and a button that hits every robot on the map. Each list below is copied from a sign in the maps.</p>
-		</div>
-
-		<div class="signs">
-			<article class="sign s-room" aria-labelledby="room-title">
-				<h3 id="room-title">Room of Bonus</h3>
-				<p class="sign-rule">Every bonus lasts 3 minutes, with a 60 second cooldown. In Episodes 7, 8, 10b, 11, 14 and 15.</p>
-				<ol>
-					<li>Mini-crits</li>
-					<li>Resistance buff</li>
-					<li>Heal on hit</li>
-					<li>Top speed, Sniper buff and a healing aura</li>
-					<li>Cloaking</li>
-					<li>Become smaller</li>
-					<li>Bullet proof</li>
-					<li>Blast proof</li>
-					<li>Fire proof</li>
-					<li>75% chance to dodge</li>
-				</ol>
-			</article>
-
-			<article class="sign s-job" aria-labelledby="job-title">
-				<h3 id="job-title">Job Bonus</h3>
-				<p class="sign-rule">Pick a job and play it. In Episodes 11, 13, 14 and 15.</p>
-				<dl>
-					<div><dt>Strength</dt><dd>+100% damage</dd></div>
-					<div><dt>Regeneration</dt><dd>Regenerate health and ammo</dd></div>
-					<div><dt>Resistance</dt><dd>+50% to all resistances</dd></div>
-					<div><dt>Haste</dt><dd>Faster at everything in a fight, double clip size and ammo</dd></div>
-					<div><dt>Agility</dt><dd>+50% move speed, +80% jump height, instant weapon switch</dd></div>
-					<div><dt>Precision</dt><dd>Pinpoint aim, fast projectiles, quick sniping</dd></div>
-					<div><dt>Warlock</dt><dd>Reflect 50% of damage taken, +100 max health</dd></div>
-					<div><dt>Vampire</dt><dd>Heal on hit, +80 max health</dd></div>
-					<div><dt>Knockout</dt><dd>+150 max health, melee knockback, 4x building damage, no airblast or knockback</dd></div>
-					<div><dt>King</dt><dd>Faster attacks, more max health, regeneration, and your buff spreads to teammates</dd></div>
-				</dl>
-			</article>
-
-			<article class="sign s-nuke" aria-labelledby="nuke-title">
-				<h3 id="nuke-title">Nuclear Bonus</h3>
-				<p class="sign-rule">One of these hits the whole map, for everyone.</p>
-				<ol>
-					<li>Ubercharge for 30 seconds</li>
-					<li>Overheal for 60 seconds</li>
-					<li>Faster firing, reloading and multi-jumping for 60 seconds</li>
-					<li>Crits for 30 seconds</li>
-					<li>Invisible for 60 seconds</li>
-					<li>Every robot stunned for 30 seconds</li>
-					<li>1,000 damage to every robot</li>
-					<li>Mad Milk and Jarate on every robot for 60 seconds</li>
-				</ol>
-			</article>
-		</div>
-
-		<article class="ladder" aria-labelledby="level-title">
-			<div class="ladder-head">
-				<h3 id="level-title">Leveling Bonus</h3>
-				<p>Kill robots to earn points. Every level gives you an ability, and brings in new enemies too. In Episodes 14 and 15.</p>
-			</div>
-			<p class="rungs-key" aria-hidden="true"><span>Level</span><span>Points needed</span><span>What you get</span></p>
-			<ol class="rungs">
-				<li style="--pt:5.7%"><span class="lv">2</span><span class="pt"><span class="ma-count" style="--c:40"><span>40</span></span></span><span class="ab">Movement speed bonus</span></li>
-				<li style="--pt:8.6%"><span class="lv">3</span><span class="pt"><span class="ma-count" style="--c:60"><span>60</span></span></span><span class="ab">Briefcase bonus cooldowns halved. Chance of attack speed</span></li>
-				<li style="--pt:12.9%"><span class="lv">4</span><span class="pt"><span class="ma-count" style="--c:90"><span>90</span></span></span><span class="ab">Bonus room cooldowns halved. Chance of an ubercharge</span></li>
-				<li style="--pt:18.6%"><span class="lv">5</span><span class="pt"><span class="ma-count" style="--c:130"><span>130</span></span></span><span class="ab">Job room cooldowns halved. Chance of crit damage</span></li>
-				<li style="--pt:25.7%"><span class="lv">6</span><span class="pt"><span class="ma-count" style="--c:180"><span>180</span></span></span><span class="ab">Healing aura. No respawn time</span></li>
-				<li style="--pt:34.3%"><span class="lv">7</span><span class="pt"><span class="ma-count" style="--c:240"><span>240</span></span></span><span class="ab">Attack speed for 15 seconds at the start. Chance of mini-crits for 20 seconds</span></li>
-				<li style="--pt:50%"><span class="lv">8</span><span class="pt"><span class="ma-count" style="--c:350"><span>350</span></span></span><span class="ab">Uber for 15 seconds at the start. Chance of a defense buff for 20 seconds</span></li>
-				<li style="--pt:71.4%"><span class="lv">9</span><span class="pt"><span class="ma-count" style="--c:500"><span>500</span></span></span><span class="ab">Crits for 15 seconds at the start. Chance of heal on hit for 20 seconds</span></li>
-				<li style="--pt:100%"><span class="lv">10</span><span class="pt"><span class="ma-count" style="--c:700"><span>700</span></span></span><span class="ab">Every bonus cooldown cut by 75%. Chance to overheal</span></li>
-			</ol>
-		</article>
-
-		<article class="trade" aria-labelledby="trade-title">
-			<div class="trade-head">
-				<h3 id="trade-title">Attribute Exchange</h3>
-				<p>Hit a choice with your melee weapon to swap one stat for another for 3 minutes. The sign warns that if you already own the matching upgrade, you lose it for good.</p>
-			</div>
-			<ol class="swaps">
-				<li><span class="gain">+75% all resistance</span><span class="cost">-50% move speed</span></li>
-				<li><span class="gain">+200% move speed</span><span class="cost">-100% jump height</span></li>
-				<li><span class="gain">+500 max health</span><span class="cost">Lose 25 health a second</span></li>
-				<li><span class="gain">+25 health regen</span><span class="cost">+100% blast damage taken</span></li>
-				<li><span class="gain">+300% secondary ammo</span><span class="cost">-90% primary ammo</span></li>
-				<li><span class="gain">+200% crit resistance</span><span class="cost">-50% all resistance</span></li>
-				<li><span class="gain">+200% healing from healers</span><span class="cost">No healing from packs</span></li>
-				<li><span class="gain">+200% healing from packs</span><span class="cost">No healing from healers</span></li>
-				<li><span class="gain">+200% buff duration</span><span class="cost">+100% bullet damage taken</span></li>
-				<li><span class="gain">Can't be set on fire</span><span class="cost">+100% fire damage taken</span></li>
-				<li><span class="gain">+75 knockback resistance</span><span class="cost">-50 max health</span></li>
-				<li><span class="gain">+200% jump height</span><span class="cost">No knockback resistance</span></li>
-				<li><span class="gain">+25% ammo regen</span><span class="cost">-75% primary and secondary ammo</span></li>
-			</ol>
-		</article>
+	<div class="wrap bonuses-head">
+		<p class="kicker">Bonus rooms</p>
+		<h2 id="bonuses-title">More than upgrades</h2>
+		<p class="lede">Standard Mann vs. Machine gives you an upgrade station. Machine Attacks adds a perk for every class, rooms of buffs, jobs to pick, levels to earn and a button that hits every robot on the map.</p>
 	</div>
-</section>
-
-<section class="inside" aria-labelledby="inside-title">
 	<div class="wrap">
-		<div class="inside-head">
-			<p class="kicker">Inside the maps</p>
-			<h2 id="inside-title">Notes left on the walls</h2>
-			<p class="lede">The maps carry their own signs, hand-drawn plans and rule boards. Some show you the way, some explain a puzzle, some just tell you how to drive.</p>
+		<div class="classes-in" id="classes">
+			<div class="classes-head">
+				<p class="room-n">Class Enhance Bonus</p>
+				<h3 id="classes-title">Every class gets a perk</h3>
+				<p>A board in the maps hands out one bonus to each class. You get the one for the class you play. It lasts until you die, then cools down for 4 minutes.</p>
+			</div>
+		<div class="picker" data-picker>
+			<div class="picks" role="tablist" aria-label="Classes">
+				<button type="button" role="tab" id="t-scout" aria-controls="p-scout" aria-selected="true"><img src="img/class-scout.webp" alt="" width="160" height="160"><span>Scout</span></button>
+				<button type="button" role="tab" id="t-soldier" aria-controls="p-soldier" aria-selected="false" tabindex="-1"><img src="img/class-soldier.webp" alt="" width="160" height="160"><span>Soldier</span></button>
+				<button type="button" role="tab" id="t-pyro" aria-controls="p-pyro" aria-selected="false" tabindex="-1"><img src="img/class-pyro.webp" alt="" width="160" height="160"><span>Pyro</span></button>
+				<button type="button" role="tab" id="t-demoman" aria-controls="p-demoman" aria-selected="false" tabindex="-1"><img src="img/class-demoman.webp" alt="" width="160" height="160"><span>Demoman</span></button>
+				<button type="button" role="tab" id="t-heavy" aria-controls="p-heavy" aria-selected="false" tabindex="-1"><img src="img/class-heavy.webp" alt="" width="160" height="160"><span>Heavy</span></button>
+				<button type="button" role="tab" id="t-engineer" aria-controls="p-engineer" aria-selected="false" tabindex="-1"><img src="img/class-engineer.webp" alt="" width="160" height="160"><span>Engineer</span></button>
+				<button type="button" role="tab" id="t-medic" aria-controls="p-medic" aria-selected="false" tabindex="-1"><img src="img/class-medic.webp" alt="" width="160" height="160"><span>Medic</span></button>
+				<button type="button" role="tab" id="t-sniper" aria-controls="p-sniper" aria-selected="false" tabindex="-1"><img src="img/class-sniper.webp" alt="" width="160" height="160"><span>Sniper</span></button>
+				<button type="button" role="tab" id="t-spy" aria-controls="p-spy" aria-selected="false" tabindex="-1"><img src="img/class-spy.webp" alt="" width="160" height="160"><span>Spy</span></button>
+			</div>
+			<div class="perks">
+				<div class="perk" role="tabpanel" id="p-scout" aria-labelledby="t-scout"><img src="img/class-scout.webp" alt="" width="160" height="160"><p class="perk-class">Scout</p><p class="perk-big">+50% clip size</p></div>
+				<div class="perk" role="tabpanel" id="p-soldier" aria-labelledby="t-soldier"><img src="img/class-soldier.webp" alt="" width="160" height="160"><p class="perk-class">Soldier</p><p class="perk-big">+50% firing speed</p></div>
+				<div class="perk" role="tabpanel" id="p-pyro" aria-labelledby="t-pyro"><img src="img/class-pyro.webp" alt="" width="160" height="160"><p class="perk-class">Pyro</p><p class="perk-big">All fire damage becomes health</p></div>
+				<div class="perk" role="tabpanel" id="p-demoman" aria-labelledby="t-demoman"><img src="img/class-demoman.webp" alt="" width="160" height="160"><p class="perk-class">Demoman</p><p class="perk-big">+50% reload speed</p></div>
+				<div class="perk" role="tabpanel" id="p-heavy" aria-labelledby="t-heavy"><img src="img/class-heavy.webp" alt="" width="160" height="160"><p class="perk-class">Heavy</p><p class="perk-big">Double primary ammo</p></div>
+				<div class="perk" role="tabpanel" id="p-engineer" aria-labelledby="t-engineer"><img src="img/class-engineer.webp" alt="" width="160" height="160"><p class="perk-class">Engineer</p><p class="perk-big">Your sentry builds fast</p></div>
+				<div class="perk" role="tabpanel" id="p-medic" aria-labelledby="t-medic"><img src="img/class-medic.webp" alt="" width="160" height="160"><p class="perk-class">Medic</p><p class="perk-big">Canteen power-ups last 10 seconds longer</p></div>
+				<div class="perk" role="tabpanel" id="p-sniper" aria-labelledby="t-sniper"><img src="img/class-sniper.webp" alt="" width="160" height="160"><p class="perk-class">Sniper</p><p class="perk-big">You turn short, so you can't be shot behind cover</p></div>
+				<div class="perk" role="tabpanel" id="p-spy" aria-labelledby="t-spy"><img src="img/class-spy.webp" alt="" width="160" height="160"><p class="perk-class">Spy</p><p class="perk-big">+75% melee resistance</p></div>
+			</div>
 		</div>
-		<div class="board">
-			<figure class="note n1"><img src="img/sign-mann-city.webp" alt="Hand-drawn plan of a city zone with Town A, Farm, Castle, Town B and the gate to Zone B" width="512" height="512" loading="lazy"><figcaption>Zone C of Mann City, drawn by hand. Episode 14.</figcaption></figure>
-			<figure class="note n2"><img src="img/sign-enhance.webp" alt="Class Enhance Bonus board listing a bonus for each of the nine classes" width="640" height="640" loading="lazy"><figcaption>The Class Enhance Bonus board.</figcaption></figure>
-			<figure class="note n3"><img src="img/sign-bumper.webp" alt="Two bumper cars, red and blue, with To drive and To stop" width="640" height="396" loading="lazy"><figcaption>How to drive a bumper car.</figcaption></figure>
-			<figure class="note n4"><img src="img/sign-zone-b.webp" alt="Hand-drawn plan of Zone B with Town A, Town B, Base, Park, Church and Prison" width="512" height="512" loading="lazy"><figcaption>Zone B, with the prison. Episode 15.</figcaption></figure>
-			<figure class="note n5"><img src="img/sign-restart.webp" alt="Sign reading Come here for 6 peoples to restart the mission" width="512" height="512" loading="lazy"><figcaption>The restart room.</figcaption></figure>
-			<figure class="note n6"><img src="img/sign-elevator.webp" alt="Elevator Serial sign with a code of slashes and crosses" width="512" height="512" loading="lazy"><figcaption>An elevator serial. Episode 16.</figcaption></figure>
-			<figure class="note n7"><img src="img/sign-protect.webp" alt="Sign reading Protect This!" width="512" height="512" loading="lazy"><figcaption>Protect this! Episode 15.</figcaption></figure>
-			<figure class="note n8"><img src="img/sign-room.webp" alt="Room of Bonus sign listing ten bonuses, each 3 minutes long with a 60 second cooldown" width="640" height="640" loading="lazy"><figcaption>The Room of Bonus sign.</figcaption></figure>
-			<figure class="note n9"><img src="img/sign-premium.webp" alt="Sign reading Don't have a premium upgrade? with steps to download the HUD into tf/custom" width="512" height="512" loading="lazy"><figcaption>Get the premium upgrade HUD first.</figcaption></figure>
 		</div>
-		<ul class="pickups" aria-label="Bonus lines from Episode 1">
-			<li>You are a giant for 180 seconds</li>
-			<li>You found a pile of money!</li>
-			<li>You got a 75% dodge chance and became a spawn point</li>
-			<li>You got every Soldier banner buff</li>
+		<ul class="rooms">
+			<li class="room r1">
+				<p class="room-n"><b>10</b> buffs</p>
+				<h3>Room of Bonus</h3>
+				<p>Every bonus lasts 3 minutes, with a 60 second cooldown. In Episodes 7, 8, 10b, 11, 14 and 15.</p>
+				<p class="eg-key">For example</p>
+				<ul class="eg"><li>Mini-crits</li><li>Bullet proof</li><li>75% chance to dodge</li></ul>
+			</li>
+			<li class="room r2">
+				<p class="room-n"><b>10</b> jobs</p>
+				<h3>Job Bonus</h3>
+				<p>Pick a job and play it. In Episodes 11, 13, 14 and 15.</p>
+				<p class="eg-key">For example</p>
+				<ul class="eg"><li>Strength: +100% damage</li><li>Vampire: heal on hit, +80 max health</li><li>Warlock: reflect 50% of damage taken, +100 max health</li></ul>
+			</li>
+			<li class="room r3">
+				<p class="room-n"><b>8</b> effects</p>
+				<h3>Nuclear Bonus</h3>
+				<p>One of these hits the whole map, for everyone.</p>
+				<p class="eg-key">For example</p>
+				<ul class="eg"><li>Ubercharge for 30 seconds</li><li>Every robot stunned for 30 seconds</li><li>1,000 damage to every robot</li></ul>
+			</li>
+			<li class="room r4">
+				<p class="room-n"><b>9</b> levels</p>
+				<h3>Leveling Bonus</h3>
+				<p>Kill robots to earn points. Every level gives you an ability, and brings in new enemies too. In Episodes 14 and 15.</p>
+				<p class="eg-key">For example</p>
+				<ul class="eg"><li>Level 2, at 40 points: movement speed bonus</li><li>Level 6, at 180 points: healing aura, no respawn time</li><li>Level 10, at 700 points: every bonus cooldown cut by 75%</li></ul>
+			</li>
+			<li class="room r5">
+				<p class="room-n"><b>13</b> swaps</p>
+				<h3>Attribute Exchange</h3>
+				<p>Hit a choice with your melee weapon to swap one stat for another for 3 minutes. The sign warns that if you already own the matching upgrade, you lose it for good.</p>
+				<p class="eg-key">For example</p>
+				<ul class="eg"><li>+500 max health, but you lose 25 health a second</li><li>+200% move speed, but -100% jump height</li><li>Can't be set on fire, but +100% fire damage taken</li></ul>
+			</li>
 		</ul>
+		<p class="more"><a class="btn" href="/wiki/guide/bonuses/">Every bonus on the wiki</a></p>
 	</div>
 </section>
 
@@ -882,8 +810,8 @@
 	<div class="wrap">
 		<div class="maps-head">
 			<p class="kicker">The maps</p>
-			<h2 id="maps-title">All 21, in order</h2>
-			<p class="lede">Most maps are one long wave that the story plays out in. Episode 8 is the exception, with ten. Numbers come from each map's mission file. The bumper car run and the Gray Arena have no title card in the game, so they are named here by what happens.</p>
+			<h2 id="maps-title">21 maps, and the robots keep coming</h2>
+			<p class="lede">Most maps are one long wave that the story plays out in. Episode 8 is the exception, with ten. The numbers come from each map's mission file.</p>
 		</div>
 
 		<figure class="army">
@@ -912,33 +840,7 @@
 				<li style="--n:89;--g:44;--j:20"><span class="bn"><span class="ma-count" style="--c:89"><span>89</span></span></span><span class="bl">16b</span></li>
 			</ol>
 		</figure>
-
-		<table class="maplist">
-			<thead><tr><th scope="col">Episode</th><th scope="col">Title</th><th scope="col">Map</th><th scope="col">Waves</th><th scope="col">Robot types</th><th scope="col">Starting cash</th></tr></thead>
-			<tbody>
-				<tr><td>1</td><th scope="row">Machine Attacks</th><td>mvm_ma_ep1_3_1</td><td>1</td><td><span class="ma-count" style="--c:8"><span>8</span></span></td><td>$<span class="ma-count" style="--c:2000"><span>2,000</span></span></td></tr>
-				<tr><td>2</td><th scope="row">Escape</th><td>mvm_ma_ep2_3_1</td><td>1</td><td><span class="ma-count" style="--c:9"><span>9</span></span></td><td>$<span class="ma-count" style="--c:2500"><span>2,500</span></span></td></tr>
-				<tr><td>3</td><th scope="row">To a New Place</th><td>mvm_ma_ep3_3</td><td>1</td><td><span class="ma-count" style="--c:10"><span>10</span></span></td><td>$<span class="ma-count" style="--c:2500"><span>2,500</span></span></td></tr>
-				<tr><td>4</td><th scope="row">Reaper</th><td>mvm_ma_ep4_3_1</td><td>1</td><td><span class="ma-count" style="--c:15"><span>15</span></span></td><td>$<span class="ma-count" style="--c:2500"><span>2,500</span></span></td></tr>
-				<tr><td>5</td><th scope="row">Into the Deep</th><td>mvm_ma_ep5_3</td><td>1</td><td><span class="ma-count" style="--c:13"><span>13</span></span></td><td>$<span class="ma-count" style="--c:3000"><span>3,000</span></span></td></tr>
-				<tr><td>6</td><th scope="row">The Mastermind</th><td>mvm_ma_ep6_3</td><td>1</td><td><span class="ma-count" style="--c:21"><span>21</span></span></td><td>$<span class="ma-count" style="--c:3000"><span>3,000</span></span></td></tr>
-				<tr><td>7</td><th scope="row">The Trial</th><td>mvm_ma_ep7_3</td><td>1</td><td><span class="ma-count" style="--c:28"><span>28</span></span></td><td>$<span class="ma-count" style="--c:3500"><span>3,500</span></span></td></tr>
-				<tr><td>8</td><th scope="row">The Waves</th><td>mvm_ma_ep8_3</td><td>10</td><td><span class="ma-count" style="--c:60"><span>60</span></span></td><td>$<span class="ma-count" style="--c:4000"><span>4,000</span></span></td></tr>
-				<tr><td>9</td><th scope="row">The Battle Ships</th><td>mvm_ma_ep9_3</td><td>1</td><td><span class="ma-count" style="--c:23"><span>23</span></span></td><td>$<span class="ma-count" style="--c:4500"><span>4,500</span></span></td></tr>
-				<tr><td>10</td><th scope="row">Death Ahead</th><td>mvm_ma_ep10_3</td><td>1</td><td><span class="ma-count" style="--c:24"><span>24</span></span></td><td>$<span class="ma-count" style="--c:4500"><span>4,500</span></span></td></tr>
-				<tr><td>10b</td><th scope="row">Afterlife</th><td>mvm_ma_ep10b_4_tera</td><td>1</td><td><span class="ma-count" style="--c:19"><span>19</span></span></td><td>$<span class="ma-count" style="--c:4000"><span>4,000</span></span></td></tr>
-				<tr><td>11</td><th scope="row">We Are Back!</th><td>mvm_ma_ep11_3</td><td>1</td><td><span class="ma-count" style="--c:40"><span>40</span></span></td><td>$<span class="ma-count" style="--c:2500"><span>2,500</span></span></td></tr>
-				<tr><td>12</td><th scope="row">The Rebel Robot</th><td>mvm_ma_ep12_3</td><td>1</td><td><span class="ma-count" style="--c:1"><span>1</span></span></td><td>$<span class="ma-count" style="--c:8000"><span>8,000</span></span></td></tr>
-				<tr><td>12.1</td><th scope="row">Out by bumper car, part 1</th><td>mvm_ma_ep12b1_3</td><td>1</td><td><span class="ma-count" style="--c:5"><span>5</span></span></td><td>$<span class="ma-count" style="--c:3000"><span>3,000</span></span></td></tr>
-				<tr><td>12.2</td><th scope="row">Out by bumper car, part 2</th><td>mvm_ma_ep12b2_3</td><td>1</td><td><span class="ma-count" style="--c:6"><span>6</span></span></td><td>$<span class="ma-count" style="--c:3000"><span>3,000</span></span></td></tr>
-				<tr><td>12.3</td><th scope="row">Out by bumper car, part 3</th><td>mvm_ma_ep12b3_3</td><td>1</td><td><span class="ma-count" style="--c:1"><span>1</span></span></td><td>$<span class="ma-count" style="--c:3000"><span>3,000</span></span></td></tr>
-				<tr><td>13</td><th scope="row">Dust</th><td>mvm_ma_ep13_3</td><td>1</td><td><span class="ma-count" style="--c:62"><span>62</span></span></td><td>$<span class="ma-count" style="--c:5000"><span>5,000</span></span></td></tr>
-				<tr><td>14</td><th scope="row">Welcome to Mann City</th><td>mvm_ma_ep14_3_fix3</td><td>1</td><td><span class="ma-count" style="--c:74"><span>74</span></span></td><td>$<span class="ma-count" style="--c:5000"><span>5,000</span></span></td></tr>
-				<tr><td>15</td><th scope="row">The Way to the Main Base</th><td>mvm_ma_ep15_3_fix</td><td>1</td><td><span class="ma-count" style="--c:85"><span>85</span></span></td><td>$<span class="ma-count" style="--c:5000"><span>5,000</span></span></td></tr>
-				<tr><td>16</td><th scope="row">Final Fight!</th><td>mvm_ma_ep16_3</td><td>1</td><td><span class="ma-count" style="--c:3"><span>3</span></span></td><td>$<span class="ma-count" style="--c:5000"><span>5,000</span></span></td></tr>
-				<tr><td>16b</td><th scope="row">The Gray Arena</th><td>mvm_ma_ep16b_3</td><td>1</td><td><span class="ma-count" style="--c:89"><span>89</span></span></td><td>$<span class="ma-count" style="--c:5000"><span>5,000</span></span></td></tr>
-			</tbody>
-		</table>
+		<p class="more"><a class="btn" href="/wiki/episodes/">All 21 maps on the wiki</a></p>
 	</div>
 </section>
 
@@ -1017,8 +919,8 @@
 </section>
 
 <section id="play" class="play" aria-labelledby="play-title">
-	<div class="wrap play-in">
-		<div>
+	<div class="wrap">
+		<div class="play-head">
 			<p class="kicker">How to play</p>
 			<h2 id="play-title">Bring five friends</h2>
 		</div>
@@ -1048,7 +950,8 @@
 			<li><b>redmyclan</b> made Machine Attacks.</li>
 			<li><b>Soggy Flaps</b> and <b>Volette1</b> made the playthrough videos linked from each episode.</li>
 			<li><b>Teratorn</b> modified Episode 10b.</li>
-			<li>Screenshots, signs, class portraits and the logo on this page come from the map files. The robot models and hats are Team Fortress 2's own, dressed as each mission file dresses them. Robot counts and boss stats come from the mission files. The 3D stage runs on three.js.</li>
+			<li>The map screenshots are from <b>hamn</b>'s new versions of the maps <a href="https://gamebanana.com/mods/342972">on GameBanana</a>.</li>
+			<li>Signs, class portraits and the logo come from the map files. The robot models and hats are Team Fortress 2's own, dressed as each mission file dresses them. Robot counts and boss stats come from the mission files. The 3D stage runs on three.js.</li>
 			<li>Subtitle rewrite by the titan.tf team, fk456, Ah_Roon, Realswitzer and everyone who sent a pull request.</li>
 		</ul>
 	</div>
