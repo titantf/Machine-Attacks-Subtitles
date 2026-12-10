@@ -1,0 +1,6 @@
+{
+  "title": "Robots",
+  "icon": "Bot",
+  "defaultOpen": true,
+  "pages": ["reapers", "bosses", "common-robots"]
+}
