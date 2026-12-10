@@ -220,6 +220,166 @@ h1 {
 	background: color-mix(in srgb, var(--color-fd-primary) 22%, transparent);
 }
 
+/* GameBanana download on each episode */
+.ma-dl {
+	margin: 0 0 1.75rem;
+	padding: 14px;
+	border-radius: 14px;
+	background: var(--color-fd-card);
+}
+.ma-dl-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+.ma-dl-row a {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 44px;
+	padding: 0 16px;
+	border-radius: 10px;
+	font-weight: 700;
+	text-decoration: none;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+.ma-dl-main {
+	background: var(--color-fd-primary);
+	color: var(--color-fd-primary-foreground);
+	font-family: var(--font-display);
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+}
+.ma-dl-main::before {
+	content: "";
+	width: 12px;
+	height: 12px;
+	background: currentColor;
+	clip-path: polygon(35% 0, 65% 0, 65% 45%, 90% 45%, 50% 85%, 10% 45%, 35% 45%);
+}
+.ma-dl-main span {
+	font-family: var(--font-sans);
+	font-weight: 600;
+	text-transform: none;
+	letter-spacing: 0;
+	opacity: 0.8;
+}
+.ma-dl-main:hover {
+	background: var(--color-fd-foreground);
+	color: var(--color-fd-background);
+}
+.ma-dl-alt {
+	background: var(--color-fd-accent);
+	color: var(--color-fd-foreground);
+	font-size: 14px;
+}
+.ma-dl-alt:hover {
+	background: color-mix(in srgb, var(--color-fd-primary) 22%, transparent);
+}
+.ma-dl-maps {
+	margin: 10px 2px 0;
+	font-size: 14px;
+	line-height: 1.5;
+	color: var(--color-fd-muted-foreground);
+	overflow-wrap: anywhere;
+}
+.ma-dl-maps b {
+	color: var(--color-fd-foreground);
+	font-weight: 600;
+}
+.ma-dl-maps a {
+	color: var(--color-fd-primary);
+	font-weight: 600;
+	text-underline-offset: 3px;
+}
+
+/* Every download, on the getting started page */
+.ma-dl-list {
+	display: grid;
+	gap: 6px;
+	margin: 1rem 0 1.5rem;
+	padding: 0;
+	list-style: none;
+}
+.ma-dl-list li {
+	display: grid;
+	grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.2fr) auto auto;
+	align-items: center;
+	gap: 6px 14px;
+	padding: 10px 10px 10px 14px;
+	border-radius: 10px;
+	background: var(--color-fd-card);
+	font-size: 14px;
+}
+.ma-dl-ep {
+	display: grid;
+	color: var(--color-fd-foreground);
+	font-weight: 700;
+	text-decoration: none;
+}
+.ma-dl-ep span {
+	font-family: var(--font-pixel);
+	font-weight: 400;
+	font-size: 13px;
+	color: var(--color-fd-primary);
+}
+.ma-dl-ep:hover {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.ma-dl-map {
+	color: var(--color-fd-muted-foreground);
+	overflow-wrap: anywhere;
+}
+.ma-dl-size {
+	font-family: var(--font-pixel);
+	color: var(--color-fd-muted-foreground);
+	white-space: nowrap;
+}
+.ma-dl-go {
+	display: flex;
+	gap: 6px;
+}
+.ma-dl-go a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 40px;
+	padding: 0 12px;
+	border-radius: 8px;
+	background: var(--color-fd-accent);
+	color: var(--color-fd-foreground);
+	font-weight: 700;
+	font-size: 13px;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+.ma-dl-go a:first-child {
+	background: var(--color-fd-primary);
+	color: var(--color-fd-primary-foreground);
+}
+.ma-dl-go a:hover {
+	background: var(--color-fd-foreground);
+	color: var(--color-fd-background);
+}
+@media (max-width: 640px) {
+	.ma-dl-list li {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+	.ma-dl-map {
+		grid-column: 1 / -1;
+		grid-row: 2;
+	}
+	.ma-dl-go {
+		grid-column: 1 / -1;
+	}
+	.ma-dl-go a {
+		flex: 1;
+		justify-content: center;
+	}
+}
+
 /* Hand-written margin note */
 .ma-note {
 	margin: 1.25rem 0;
