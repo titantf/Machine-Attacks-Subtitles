@@ -464,7 +464,7 @@ h2 {
 		linear-gradient(180deg, #1b1f27 0%, #121318 70%, #0c0d10 100%);
 }
 .stage::after { content: ""; position: absolute; inset: auto 0 0; height: 12px; background: var(--hazard); opacity: .85; z-index: 3; }
-.ghost {
+.stage .ghost {
 	position: absolute;
 	inset: 22% 0 auto;
 	text-align: center;
