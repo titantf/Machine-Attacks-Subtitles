@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Machine Attacks, a Mann vs. Machine story campaign</title>
-<meta name="description" content="Machine Attacks is redmyclan's Mann vs. Machine campaign for Team Fortress 2: 21 maps, one story, nine Reapers and a long fight to Gray Mann's main base.">
+<meta name="description" content="Machine Attacks is redmyclan's Mann vs. Machine campaign for Team Fortress 2: 21 maps, one story, nine Reapers, bonus rooms, jobs and levels, and a long fight to Gray Mann's main base.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#111214">
+<meta name="theme-color" content="#101114">
 <meta property="og:title" content="Machine Attacks">
 <meta property="og:description" content="A Mann vs. Machine story campaign by redmyclan. 21 maps, nine Reapers, one long fight to Gray Mann.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ma.titan.tf/img/ep7.webp">
 <link rel="icon" href="img/reaper.webp" type="image/webp">
-<link rel="preload" href="fonts/MonaSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Tektur-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PixelifySans-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/HankenGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -25,6 +26,7 @@
 		<nav aria-label="Sections">
 			<a href="#story">Story</a>
 			<a href="#reapers">Reapers</a>
+			<a href="#bonuses">Bonuses</a>
 			<a href="#maps">Maps</a>
 			<a href="#play">Play</a>
 		</nav>
@@ -56,17 +58,30 @@
 	</div>
 	<div class="wrap hero-in">
 		<div class="plate">
+			<span class="rivet tl" aria-hidden="true"></span><span class="rivet tr" aria-hidden="true"></span><span class="rivet bl" aria-hidden="true"></span><span class="rivet br" aria-hidden="true"></span>
 			<p class="kicker">A Mann vs. Machine campaign by redmyclan</p>
-			<h1 id="hero-title">Machine<br>Attacks</h1>
+			<h1 id="hero-title"><span class="steel">Machine</span> <span class="att">Attacks</span></h1>
+			<svg class="volt" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+				<polyline class="v1" points="0,150 -28,138 -18,126 -52,114 -42,102 -74,88"/>
+				<polyline class="v2" points="600,62 634,46 624,34 664,18 652,6 688,-12"/>
+				<polyline class="v3" points="600,226 638,240 626,252 668,266 656,278 694,296"/>
+			</svg>
 			<p class="lede">Robots overrun BLU's base, then come for RED's. Twenty-one maps later, the mercs are standing in Gray Mann's main base. The co-op mode of Team Fortress 2, played as one long story.</p>
 			<div class="go-row">
 				<a class="btn" href="#story">Read the story</a>
 				<a class="btn ghost" href="#reapers">Meet the Reapers</a>
 			</div>
 		</div>
-		<p class="gametext" data-lines aria-hidden="true">Sniper: Hang on, mate... What's going on? Why are there robots here?</p>
+		<div class="hud" aria-hidden="true">
+			<div class="hud-top">
+				<p class="hud-wave">Episode <b data-ep>1</b></p>
+				<p class="hud-cash" data-cash>$2,000</p>
+			</div>
+			<p class="gametext" data-lines>Sniper: Hang on, mate... What's going on? Why are there robots here?</p>
+		</div>
 	</div>
 </section>
+<div class="hazard" aria-hidden="true"></div>
 
 <section class="about" aria-labelledby="about-title">
 	<div class="wrap about-in">
@@ -82,6 +97,40 @@
 			<div><dt>50,000</dt><dd>health on a Titan Robot, the giants of the later maps</dd></div>
 			<div><dt>6</dt><dd>players, the same team size as any Mann vs. Machine mission</dd></div>
 		</dl>
+	</div>
+</section>
+
+<section id="classes" class="classes" aria-labelledby="classes-title">
+	<div class="wrap classes-in">
+		<div class="classes-head">
+			<p class="kicker">Class Enhance Bonus</p>
+			<h2 id="classes-title">Every class gets a perk</h2>
+			<p class="lede">A board in the maps hands out one bonus to each class. You get the one for the class you play. It lasts until you die, then cools down for 4 minutes.</p>
+		</div>
+		<div class="picker" data-picker>
+			<div class="picks" role="tablist" aria-label="Classes">
+				<button type="button" role="tab" id="t-scout" aria-controls="p-scout" aria-selected="true"><img src="img/class-scout.webp" alt="" width="160" height="160"><span>Scout</span></button>
+				<button type="button" role="tab" id="t-soldier" aria-controls="p-soldier" aria-selected="false" tabindex="-1"><img src="img/class-soldier.webp" alt="" width="160" height="160"><span>Soldier</span></button>
+				<button type="button" role="tab" id="t-pyro" aria-controls="p-pyro" aria-selected="false" tabindex="-1"><img src="img/class-pyro.webp" alt="" width="160" height="160"><span>Pyro</span></button>
+				<button type="button" role="tab" id="t-demoman" aria-controls="p-demoman" aria-selected="false" tabindex="-1"><img src="img/class-demoman.webp" alt="" width="160" height="160"><span>Demoman</span></button>
+				<button type="button" role="tab" id="t-heavy" aria-controls="p-heavy" aria-selected="false" tabindex="-1"><img src="img/class-heavy.webp" alt="" width="160" height="160"><span>Heavy</span></button>
+				<button type="button" role="tab" id="t-engineer" aria-controls="p-engineer" aria-selected="false" tabindex="-1"><img src="img/class-engineer.webp" alt="" width="160" height="160"><span>Engineer</span></button>
+				<button type="button" role="tab" id="t-medic" aria-controls="p-medic" aria-selected="false" tabindex="-1"><img src="img/class-medic.webp" alt="" width="160" height="160"><span>Medic</span></button>
+				<button type="button" role="tab" id="t-sniper" aria-controls="p-sniper" aria-selected="false" tabindex="-1"><img src="img/class-sniper.webp" alt="" width="160" height="160"><span>Sniper</span></button>
+				<button type="button" role="tab" id="t-spy" aria-controls="p-spy" aria-selected="false" tabindex="-1"><img src="img/class-spy.webp" alt="" width="160" height="160"><span>Spy</span></button>
+			</div>
+			<div class="perks">
+				<div class="perk" role="tabpanel" id="p-scout" aria-labelledby="t-scout"><img src="img/class-scout.webp" alt="" width="160" height="160"><p class="perk-class">Scout</p><p class="perk-big">+50% clip size</p></div>
+				<div class="perk" role="tabpanel" id="p-soldier" aria-labelledby="t-soldier"><img src="img/class-soldier.webp" alt="" width="160" height="160"><p class="perk-class">Soldier</p><p class="perk-big">+50% firing speed</p></div>
+				<div class="perk" role="tabpanel" id="p-pyro" aria-labelledby="t-pyro"><img src="img/class-pyro.webp" alt="" width="160" height="160"><p class="perk-class">Pyro</p><p class="perk-big">All fire damage becomes health</p></div>
+				<div class="perk" role="tabpanel" id="p-demoman" aria-labelledby="t-demoman"><img src="img/class-demoman.webp" alt="" width="160" height="160"><p class="perk-class">Demoman</p><p class="perk-big">+50% reload speed</p></div>
+				<div class="perk" role="tabpanel" id="p-heavy" aria-labelledby="t-heavy"><img src="img/class-heavy.webp" alt="" width="160" height="160"><p class="perk-class">Heavy</p><p class="perk-big">Double primary ammo</p></div>
+				<div class="perk" role="tabpanel" id="p-engineer" aria-labelledby="t-engineer"><img src="img/class-engineer.webp" alt="" width="160" height="160"><p class="perk-class">Engineer</p><p class="perk-big">Your sentry builds fast</p></div>
+				<div class="perk" role="tabpanel" id="p-medic" aria-labelledby="t-medic"><img src="img/class-medic.webp" alt="" width="160" height="160"><p class="perk-class">Medic</p><p class="perk-big">Canteen power-ups last 10 seconds longer</p></div>
+				<div class="perk" role="tabpanel" id="p-sniper" aria-labelledby="t-sniper"><img src="img/class-sniper.webp" alt="" width="160" height="160"><p class="perk-class">Sniper</p><p class="perk-big">You turn short, so you can't be shot behind cover</p></div>
+				<div class="perk" role="tabpanel" id="p-spy" aria-labelledby="t-spy"><img src="img/class-spy.webp" alt="" width="160" height="160"><p class="perk-class">Spy</p><p class="perk-big">+75% melee resistance</p></div>
+			</div>
+		</div>
 	</div>
 </section>
 
@@ -334,6 +383,7 @@
 	</article>
 </section>
 
+<div class="hazard" aria-hidden="true"></div>
 <section id="reapers" class="reapers" aria-labelledby="reapers-title">
 	<div class="wrap">
 		<div class="reapers-head">
@@ -341,25 +391,128 @@
 			<div>
 				<p class="kicker">The robots</p>
 				<h2 id="reapers-title">The Reapers</h2>
-				<p class="lede">Gray Mann's elite. Each one is a giant with its own name, its own weapons and a boss fight of its own.</p>
+				<p class="lede">Gray Mann's elite. Each one is a giant with its own name, its own weapons and a boss fight of its own. Bars show health against Spencer, the biggest of the nine.</p>
 				<q class="said">Robot Sniper: In the Gray Arena... where robots fight... each Reaper is the champion of its class...</q>
 			</div>
 		</div>
 		<ol class="roster">
-			<li style="--hp:25%"><span class="r-name">Cymanic</span><span class="r-meta"><b>Soldier</b> 10,000 health <i>Episode 4</i></span><span class="r-bar" aria-hidden="true"></span><q>My name is Cymanic, and I will destroy you all!</q></li>
-			<li style="--hp:25%"><span class="r-name">Jakete</span><span class="r-meta"><b>Scout</b> 10,000 health <i>Episode 4</i></span><span class="r-bar" aria-hidden="true"></span><q>I am Jakete, a member of Reaper. And I will be the one to stop you!</q></li>
-			<li style="--hp:50%"><span class="r-name">Bannai</span><span class="r-meta"><b>Demoman</b> 20,000 health <i>Episode 6</i></span><span class="r-bar" aria-hidden="true"></span><q>Hahahaha! Come on, humans! Let's have some fun!</q></li>
-			<li style="--hp:62.5%"><span class="r-name">Duvada</span><span class="r-meta"><b>Sniper</b> 25,000 health <i>Episode 7</i></span><span class="r-bar" aria-hidden="true"></span><q>Have fun with my pets, AND my jars of piss!</q></li>
-			<li style="--hp:100%"><span class="r-name">Spencer</span><span class="r-meta"><b>Heavy</b> 40,000 health <i>Episode 8</i></span><span class="r-bar" aria-hidden="true"></span><q>Shut up, fake Heavy! I am the real Heavy!</q></li>
-			<li style="--hp:62.5%"><span class="r-name">KrizaUba</span><span class="r-meta"><b>Medic</b> 25,000 health <i>Episode 10</i></span><span class="r-bar" aria-hidden="true"></span><q>You killed Spencer, my best friend. You will pay for that!</q></li>
-			<li style="--hp:75%"><span class="r-name">Tinke</span><span class="r-meta"><b>Engineer</b> 30,000 health <i>Episode 11</i></span><span class="r-bar" aria-hidden="true"></span><q>Noobs! You will never get past me!</q></li>
-			<li style="--hp:75%"><span class="r-name">Metalgen</span><span class="r-meta"><b>Spy</b> 30,000 health <i>Episode 12</i></span><span class="r-bar" aria-hidden="true"></span><q>WHAT? How is this possible? I was sure I killed you all!</q></li>
-			<li style="--hp:75%"><span class="r-name">Maha</span><span class="r-meta"><b>Pyro</b> 30,000 health <i>Episode 13</i></span><span class="r-bar" aria-hidden="true"></span><q>Maaaahaaaa!</q></li>
+			<li style="--hp:25%"><span class="r-name">Cymanic</span><span class="r-meta"><b>Soldier</b> <em>10,000</em> health <i>Episode 4</i></span><span class="r-bar" aria-hidden="true"></span><q>My name is Cymanic, and I will destroy you all!</q></li>
+			<li style="--hp:25%"><span class="r-name">Jakete</span><span class="r-meta"><b>Scout</b> <em>10,000</em> health <i>Episode 4</i></span><span class="r-bar" aria-hidden="true"></span><q>I am Jakete, a member of Reaper. And I will be the one to stop you!</q></li>
+			<li style="--hp:50%"><span class="r-name">Bannai</span><span class="r-meta"><b>Demoman</b> <em>20,000</em> health <i>Episode 6</i></span><span class="r-bar" aria-hidden="true"></span><q>Hahahaha! Come on, humans! Let's have some fun!</q></li>
+			<li style="--hp:62.5%"><span class="r-name">Duvada</span><span class="r-meta"><b>Sniper</b> <em>25,000</em> health <i>Episode 7</i></span><span class="r-bar" aria-hidden="true"></span><q>Have fun with my pets, AND my jars of piss!</q></li>
+			<li style="--hp:100%"><span class="r-name">Spencer</span><span class="r-meta"><b>Heavy</b> <em>40,000</em> health <i>Episode 8</i></span><span class="r-bar" aria-hidden="true"></span><q>Shut up, fake Heavy! I am the real Heavy!</q></li>
+			<li style="--hp:62.5%"><span class="r-name">KrizaUba</span><span class="r-meta"><b>Medic</b> <em>25,000</em> health <i>Episode 10</i></span><span class="r-bar" aria-hidden="true"></span><q>You killed Spencer, my best friend. You will pay for that!</q></li>
+			<li style="--hp:75%"><span class="r-name">Tinke</span><span class="r-meta"><b>Engineer</b> <em>30,000</em> health <i>Episode 11</i></span><span class="r-bar" aria-hidden="true"></span><q>Noobs! You will never get past me!</q></li>
+			<li style="--hp:75%"><span class="r-name">Metalgen</span><span class="r-meta"><b>Spy</b> <em>30,000</em> health <i>Episode 12</i></span><span class="r-bar" aria-hidden="true"></span><q>WHAT? How is this possible? I was sure I killed you all!</q></li>
+			<li style="--hp:75%"><span class="r-name">Maha</span><span class="r-meta"><b>Pyro</b> <em>30,000</em> health <i>Episode 13</i></span><span class="r-bar" aria-hidden="true"></span><q>Maaaahaaaa!</q></li>
 		</ol>
 		<div class="after">
 			<p><b>And after them.</b> Episode 15 sends eight more Reaper Robots. The strongest is the Champion, a Heavy with 200,000 health. When a Reaper dies, Gray chooses the strongest robot to take its place.</p>
 			<p><b>Titan Robots.</b> From Episode 10 on, Titans walk in with 50,000 health as a Soldier, Demoman, Heavy or Pyro, and 30,000 as a Scout, Sniper or Medic.</p>
 		</div>
+	</div>
+</section>
+<div class="hazard" aria-hidden="true"></div>
+
+<section id="bonuses" class="bonuses" aria-labelledby="bonuses-title">
+	<div class="wrap">
+		<div class="bonuses-head">
+			<p class="kicker">Bonus rooms</p>
+			<h2 id="bonuses-title">More than upgrades</h2>
+			<p class="lede">Standard Mann vs. Machine gives you an upgrade station. Machine Attacks adds rooms of buffs, jobs to pick, levels to earn and a button that hits every robot on the map. Each list below is copied from a sign in the maps.</p>
+		</div>
+
+		<div class="signs">
+			<article class="sign s-room" aria-labelledby="room-title">
+				<h3 id="room-title">Room of Bonus</h3>
+				<p class="sign-rule">Every bonus lasts 3 minutes, with a 60 second cooldown. In Episodes 7, 8, 10b, 11, 14 and 15.</p>
+				<ol>
+					<li>Mini-crits</li>
+					<li>Resistance buff</li>
+					<li>Heal on hit</li>
+					<li>Top speed, Sniper buff and a healing aura</li>
+					<li>Cloaking</li>
+					<li>Become smaller</li>
+					<li>Bullet proof</li>
+					<li>Blast proof</li>
+					<li>Fire proof</li>
+					<li>75% chance to dodge</li>
+				</ol>
+			</article>
+
+			<article class="sign s-job" aria-labelledby="job-title">
+				<h3 id="job-title">Job Bonus</h3>
+				<p class="sign-rule">Pick a job and play it. In Episodes 11, 13, 14 and 15.</p>
+				<dl>
+					<div><dt>Strength</dt><dd>+100% damage</dd></div>
+					<div><dt>Regeneration</dt><dd>Regenerate health and ammo</dd></div>
+					<div><dt>Resistance</dt><dd>+50% to all resistances</dd></div>
+					<div><dt>Haste</dt><dd>Faster at everything in a fight, double clip size and ammo</dd></div>
+					<div><dt>Agility</dt><dd>+50% move speed, +80% jump height, instant weapon switch</dd></div>
+					<div><dt>Precision</dt><dd>Pinpoint aim, fast projectiles, quick sniping</dd></div>
+					<div><dt>Warlock</dt><dd>Reflect 50% of damage taken, +100 max health</dd></div>
+					<div><dt>Vampire</dt><dd>Heal on hit, +80 max health</dd></div>
+					<div><dt>Knockout</dt><dd>+150 max health, melee knockback, 4x building damage, no airblast or knockback</dd></div>
+					<div><dt>King</dt><dd>Faster attacks, more max health, regeneration, and your buff spreads to teammates</dd></div>
+				</dl>
+			</article>
+
+			<article class="sign s-nuke" aria-labelledby="nuke-title">
+				<h3 id="nuke-title">Nuclear Bonus</h3>
+				<p class="sign-rule">One of these hits the whole map, for everyone.</p>
+				<ol>
+					<li>Ubercharge for 30 seconds</li>
+					<li>Overheal for 60 seconds</li>
+					<li>Faster firing, reloading and multi-jumping for 60 seconds</li>
+					<li>Crits for 30 seconds</li>
+					<li>Invisible for 60 seconds</li>
+					<li>Every robot stunned for 30 seconds</li>
+					<li>1,000 damage to every robot</li>
+					<li>Mad Milk and Jarate on every robot for 60 seconds</li>
+				</ol>
+			</article>
+		</div>
+
+		<article class="ladder" aria-labelledby="level-title">
+			<div class="ladder-head">
+				<h3 id="level-title">Leveling Bonus</h3>
+				<p>Kill robots to earn points. Every level gives you an ability, and brings in new enemies too. In Episodes 8 and 15.</p>
+			</div>
+			<p class="rungs-key" aria-hidden="true"><span>Level</span><span>Points needed</span><span>What you get</span></p>
+			<ol class="rungs">
+				<li style="--pt:5.7%"><span class="lv">2</span><span class="pt">40</span><span class="ab">Movement speed bonus</span></li>
+				<li style="--pt:8.6%"><span class="lv">3</span><span class="pt">60</span><span class="ab">Briefcase bonus cooldowns halved. Chance of attack speed</span></li>
+				<li style="--pt:12.9%"><span class="lv">4</span><span class="pt">90</span><span class="ab">Bonus room cooldowns halved. Chance of an ubercharge</span></li>
+				<li style="--pt:18.6%"><span class="lv">5</span><span class="pt">130</span><span class="ab">Job room cooldowns halved. Chance of crit damage</span></li>
+				<li style="--pt:25.7%"><span class="lv">6</span><span class="pt">180</span><span class="ab">Healing aura. No respawn time</span></li>
+				<li style="--pt:34.3%"><span class="lv">7</span><span class="pt">240</span><span class="ab">Attack speed for 15 seconds at the start. Chance of mini-crits for 20 seconds</span></li>
+				<li style="--pt:50%"><span class="lv">8</span><span class="pt">350</span><span class="ab">Uber for 15 seconds at the start. Chance of a defense buff for 20 seconds</span></li>
+				<li style="--pt:71.4%"><span class="lv">9</span><span class="pt">500</span><span class="ab">Crits for 15 seconds at the start. Chance of heal on hit for 20 seconds</span></li>
+				<li style="--pt:100%"><span class="lv">10</span><span class="pt">700</span><span class="ab">Every bonus cooldown cut by 75%. Chance to overheal</span></li>
+			</ol>
+		</article>
+
+		<article class="trade" aria-labelledby="trade-title">
+			<div class="trade-head">
+				<h3 id="trade-title">Attribute Exchange</h3>
+				<p>Hit a choice with your melee weapon to swap one stat for another for 3 minutes. The sign warns that if you already own the matching upgrade, you lose it for good.</p>
+			</div>
+			<ol class="swaps">
+				<li><span class="gain">+75% all resistance</span><span class="cost">-50% move speed</span></li>
+				<li><span class="gain">+200% move speed</span><span class="cost">-100% jump height</span></li>
+				<li><span class="gain">+500 max health</span><span class="cost">Lose 25 health a second</span></li>
+				<li><span class="gain">+25 health regen</span><span class="cost">+100% blast damage taken</span></li>
+				<li><span class="gain">+300% secondary ammo</span><span class="cost">-90% primary ammo</span></li>
+				<li><span class="gain">+200% crit resistance</span><span class="cost">-50% all resistance</span></li>
+				<li><span class="gain">+200% healing from healers</span><span class="cost">No healing from packs</span></li>
+				<li><span class="gain">+200% healing from packs</span><span class="cost">No healing from healers</span></li>
+				<li><span class="gain">+200% buff duration</span><span class="cost">+100% bullet damage taken</span></li>
+				<li><span class="gain">Can't be set on fire</span><span class="cost">+100% fire damage taken</span></li>
+				<li><span class="gain">+75 knockback resistance</span><span class="cost">-50 max health</span></li>
+				<li><span class="gain">+200% jump height</span><span class="cost">No knockback resistance</span></li>
+				<li><span class="gain">+25% ammo regen</span><span class="cost">-75% primary and secondary ammo</span></li>
+			</ol>
+		</article>
 	</div>
 </section>
 
@@ -368,16 +521,18 @@
 		<div class="inside-head">
 			<p class="kicker">Inside the maps</p>
 			<h2 id="inside-title">Notes left on the walls</h2>
-			<p class="lede">The maps carry their own signs, hand-drawn plans and rule boards. On top of the robots, Machine Attacks builds bonus rooms, class bonuses, job and level bonuses and a nuclear bonus into its maps, plus premium upgrades.</p>
+			<p class="lede">The maps carry their own signs, hand-drawn plans and rule boards. Some show you the way, some explain a puzzle, some just tell you how to drive.</p>
 		</div>
 		<div class="board">
 			<figure class="note n1"><img src="img/sign-mann-city.webp" alt="Hand-drawn plan of a city zone with Town A, Farm, Castle, Town B and the gate to Zone B" width="512" height="512" loading="lazy"><figcaption>Zone C of Mann City, drawn by hand. Episode 14.</figcaption></figure>
-			<figure class="note n2"><img src="img/sign-enhance.webp" alt="Class Enhance Bonus board listing a bonus for each of the nine classes" width="640" height="640" loading="lazy"><figcaption>The Class Enhance Bonus board, one perk per class.</figcaption></figure>
+			<figure class="note n2"><img src="img/sign-enhance.webp" alt="Class Enhance Bonus board listing a bonus for each of the nine classes" width="640" height="640" loading="lazy"><figcaption>The Class Enhance Bonus board.</figcaption></figure>
 			<figure class="note n3"><img src="img/sign-bumper.webp" alt="Two bumper cars, red and blue, with To drive and To stop" width="640" height="396" loading="lazy"><figcaption>How to drive a bumper car.</figcaption></figure>
 			<figure class="note n4"><img src="img/sign-zone-b.webp" alt="Hand-drawn plan of Zone B with Town A, Town B, Base, Park, Church and Prison" width="512" height="512" loading="lazy"><figcaption>Zone B, with the prison. Episode 15.</figcaption></figure>
-			<figure class="note n5"><img src="img/sign-restart.webp" alt="Sign reading Come here for 6 peoples to restart the mission" width="512" height="512" loading="lazy"><figcaption>The restart room in the later maps.</figcaption></figure>
+			<figure class="note n5"><img src="img/sign-restart.webp" alt="Sign reading Come here for 6 peoples to restart the mission" width="512" height="512" loading="lazy"><figcaption>The restart room.</figcaption></figure>
 			<figure class="note n6"><img src="img/sign-elevator.webp" alt="Elevator Serial sign with a code of slashes and crosses" width="512" height="512" loading="lazy"><figcaption>An elevator serial. Episode 16.</figcaption></figure>
-			<figure class="note n7"><img src="img/sign-protect.webp" alt="Sign reading Protect This!" width="512" height="512" loading="lazy"><figcaption>Episode 15.</figcaption></figure>
+			<figure class="note n7"><img src="img/sign-protect.webp" alt="Sign reading Protect This!" width="512" height="512" loading="lazy"><figcaption>Protect this! Episode 15.</figcaption></figure>
+			<figure class="note n8"><img src="img/sign-room.webp" alt="Room of Bonus sign listing ten bonuses, each 3 minutes long with a 60 second cooldown" width="640" height="640" loading="lazy"><figcaption>The Room of Bonus sign.</figcaption></figure>
+			<figure class="note n9"><img src="img/sign-premium.webp" alt="Sign reading Don't have a premium upgrade? with steps to download the HUD into tf/custom" width="512" height="512" loading="lazy"><figcaption>Get the premium upgrade HUD first.</figcaption></figure>
 		</div>
 		<ul class="pickups" aria-label="Bonus lines from Episode 1">
 			<li>You are a giant for 180 seconds</li>
@@ -395,30 +550,58 @@
 			<h2 id="maps-title">All 21, in order</h2>
 			<p class="lede">Most maps are one long wave that the story plays out in. Episode 8 is the exception, with ten. Numbers come from each map's mission file. The bumper car run and the Gray Arena have no title card in the game, so they are named here by what happens.</p>
 		</div>
+
+		<figure class="army">
+			<figcaption><b>The army grows.</b> Robot types in each map's mission file, with the giants in red.</figcaption>
+			<ol class="bars">
+				<li style="--n:8;--g:1"><span class="bn">8</span><span class="bl">1</span></li>
+				<li style="--n:9;--g:0"><span class="bn">9</span><span class="bl">2</span></li>
+				<li style="--n:10;--g:4"><span class="bn">10</span><span class="bl">3</span></li>
+				<li style="--n:15;--g:6"><span class="bn">15</span><span class="bl">4</span></li>
+				<li style="--n:13;--g:2"><span class="bn">13</span><span class="bl">5</span></li>
+				<li style="--n:21;--g:9"><span class="bn">21</span><span class="bl">6</span></li>
+				<li style="--n:28;--g:13"><span class="bn">28</span><span class="bl">7</span></li>
+				<li style="--n:60;--g:14"><span class="bn">60</span><span class="bl">8</span></li>
+				<li style="--n:23;--g:5"><span class="bn">23</span><span class="bl">9</span></li>
+				<li style="--n:24;--g:5"><span class="bn">24</span><span class="bl">10</span></li>
+				<li style="--n:19;--g:1"><span class="bn">19</span><span class="bl">10b</span></li>
+				<li style="--n:40;--g:17"><span class="bn">40</span><span class="bl">11</span></li>
+				<li style="--n:1;--g:1"><span class="bn">1</span><span class="bl">12</span></li>
+				<li style="--n:5;--g:2"><span class="bn">5</span><span class="bl">12.1</span></li>
+				<li style="--n:6;--g:3"><span class="bn">6</span><span class="bl">12.2</span></li>
+				<li style="--n:1;--g:0"><span class="bn">1</span><span class="bl">12.3</span></li>
+				<li style="--n:62;--g:22"><span class="bn">62</span><span class="bl">13</span></li>
+				<li style="--n:74;--g:26"><span class="bn">74</span><span class="bl">14</span></li>
+				<li style="--n:85;--g:35"><span class="bn">85</span><span class="bl">15</span></li>
+				<li style="--n:3;--g:1"><span class="bn">3</span><span class="bl">16</span></li>
+				<li style="--n:89;--g:44"><span class="bn">89</span><span class="bl">16b</span></li>
+			</ol>
+		</figure>
+
 		<table class="maplist">
-			<thead><tr><th scope="col">Episode</th><th scope="col">Title</th><th scope="col">Map</th><th scope="col">Waves</th><th scope="col">Starting cash</th></tr></thead>
+			<thead><tr><th scope="col">Episode</th><th scope="col">Title</th><th scope="col">Map</th><th scope="col">Waves</th><th scope="col">Robot types</th><th scope="col">Starting cash</th></tr></thead>
 			<tbody>
-				<tr><td>1</td><th scope="row">Machine Attacks</th><td>mvm_ma_ep1_3_1</td><td>1</td><td>$2,000</td></tr>
-				<tr><td>2</td><th scope="row">Escape</th><td>mvm_ma_ep2_3_1</td><td>1</td><td>$2,500</td></tr>
-				<tr><td>3</td><th scope="row">To a New Place</th><td>mvm_ma_ep3_3</td><td>1</td><td>$2,500</td></tr>
-				<tr><td>4</td><th scope="row">Reaper</th><td>mvm_ma_ep4_3_1</td><td>1</td><td>$2,500</td></tr>
-				<tr><td>5</td><th scope="row">Into the Deep</th><td>mvm_ma_ep5_3</td><td>1</td><td>$3,000</td></tr>
-				<tr><td>6</td><th scope="row">The Mastermind</th><td>mvm_ma_ep6_3</td><td>1</td><td>$3,000</td></tr>
-				<tr><td>7</td><th scope="row">The Trial</th><td>mvm_ma_ep7_3</td><td>1</td><td>$3,500</td></tr>
-				<tr><td>8</td><th scope="row">The Waves</th><td>mvm_ma_ep8_3</td><td>10</td><td>$4,000</td></tr>
-				<tr><td>9</td><th scope="row">The Battle Ships</th><td>mvm_ma_ep9_3</td><td>1</td><td>$4,500</td></tr>
-				<tr><td>10</td><th scope="row">Death Ahead</th><td>mvm_ma_ep10_3</td><td>1</td><td>$4,500</td></tr>
-				<tr><td>10b</td><th scope="row">Afterlife</th><td>mvm_ma_ep10b_4_tera</td><td>1</td><td>$4,000</td></tr>
-				<tr><td>11</td><th scope="row">We Are Back!</th><td>mvm_ma_ep11_3</td><td>1</td><td>$2,500</td></tr>
-				<tr><td>12</td><th scope="row">The Rebel Robot</th><td>mvm_ma_ep12_3</td><td>1</td><td>$8,000</td></tr>
-				<tr><td>12, part 1</td><th scope="row">Out by bumper car</th><td>mvm_ma_ep12b1_3</td><td>1</td><td>$3,000</td></tr>
-				<tr><td>12, part 2</td><th scope="row">Out by bumper car</th><td>mvm_ma_ep12b2_3</td><td>1</td><td>$3,000</td></tr>
-				<tr><td>12, part 3</td><th scope="row">Out by bumper car</th><td>mvm_ma_ep12b3_3</td><td>1</td><td>$3,000</td></tr>
-				<tr><td>13</td><th scope="row">Dust</th><td>mvm_ma_ep13_3</td><td>1</td><td>$5,000</td></tr>
-				<tr><td>14</td><th scope="row">Welcome to Mann City</th><td>mvm_ma_ep14_3_fix3</td><td>1</td><td>$5,000</td></tr>
-				<tr><td>15</td><th scope="row">The Way to the Main Base</th><td>mvm_ma_ep15_3_fix</td><td>1</td><td>$5,000</td></tr>
-				<tr><td>16</td><th scope="row">Final Fight!</th><td>mvm_ma_ep16_3</td><td>1</td><td>$5,000</td></tr>
-				<tr><td>16b</td><th scope="row">The Gray Arena</th><td>mvm_ma_ep16b_3</td><td>1</td><td>$5,000</td></tr>
+				<tr><td>1</td><th scope="row">Machine Attacks</th><td>mvm_ma_ep1_3_1</td><td>1</td><td>8</td><td>$2,000</td></tr>
+				<tr><td>2</td><th scope="row">Escape</th><td>mvm_ma_ep2_3_1</td><td>1</td><td>9</td><td>$2,500</td></tr>
+				<tr><td>3</td><th scope="row">To a New Place</th><td>mvm_ma_ep3_3</td><td>1</td><td>10</td><td>$2,500</td></tr>
+				<tr><td>4</td><th scope="row">Reaper</th><td>mvm_ma_ep4_3_1</td><td>1</td><td>15</td><td>$2,500</td></tr>
+				<tr><td>5</td><th scope="row">Into the Deep</th><td>mvm_ma_ep5_3</td><td>1</td><td>13</td><td>$3,000</td></tr>
+				<tr><td>6</td><th scope="row">The Mastermind</th><td>mvm_ma_ep6_3</td><td>1</td><td>21</td><td>$3,000</td></tr>
+				<tr><td>7</td><th scope="row">The Trial</th><td>mvm_ma_ep7_3</td><td>1</td><td>28</td><td>$3,500</td></tr>
+				<tr><td>8</td><th scope="row">The Waves</th><td>mvm_ma_ep8_3</td><td>10</td><td>60</td><td>$4,000</td></tr>
+				<tr><td>9</td><th scope="row">The Battle Ships</th><td>mvm_ma_ep9_3</td><td>1</td><td>23</td><td>$4,500</td></tr>
+				<tr><td>10</td><th scope="row">Death Ahead</th><td>mvm_ma_ep10_3</td><td>1</td><td>24</td><td>$4,500</td></tr>
+				<tr><td>10b</td><th scope="row">Afterlife</th><td>mvm_ma_ep10b_4_tera</td><td>1</td><td>19</td><td>$4,000</td></tr>
+				<tr><td>11</td><th scope="row">We Are Back!</th><td>mvm_ma_ep11_3</td><td>1</td><td>40</td><td>$2,500</td></tr>
+				<tr><td>12</td><th scope="row">The Rebel Robot</th><td>mvm_ma_ep12_3</td><td>1</td><td>1</td><td>$8,000</td></tr>
+				<tr><td>12, part 1</td><th scope="row">Out by bumper car</th><td>mvm_ma_ep12b1_3</td><td>1</td><td>5</td><td>$3,000</td></tr>
+				<tr><td>12, part 2</td><th scope="row">Out by bumper car</th><td>mvm_ma_ep12b2_3</td><td>1</td><td>6</td><td>$3,000</td></tr>
+				<tr><td>12, part 3</td><th scope="row">Out by bumper car</th><td>mvm_ma_ep12b3_3</td><td>1</td><td>1</td><td>$3,000</td></tr>
+				<tr><td>13</td><th scope="row">Dust</th><td>mvm_ma_ep13_3</td><td>1</td><td>62</td><td>$5,000</td></tr>
+				<tr><td>14</td><th scope="row">Welcome to Mann City</th><td>mvm_ma_ep14_3_fix3</td><td>1</td><td>74</td><td>$5,000</td></tr>
+				<tr><td>15</td><th scope="row">The Way to the Main Base</th><td>mvm_ma_ep15_3_fix</td><td>1</td><td>85</td><td>$5,000</td></tr>
+				<tr><td>16</td><th scope="row">Final Fight!</th><td>mvm_ma_ep16_3</td><td>1</td><td>3</td><td>$5,000</td></tr>
+				<tr><td>16b</td><th scope="row">The Gray Arena</th><td>mvm_ma_ep16b_3</td><td>1</td><td>89</td><td>$5,000</td></tr>
 			</tbody>
 		</table>
 	</div>
@@ -435,6 +618,7 @@
 			<li><h3>Get the upgrade HUD</h3><p>The maps sell premium upgrades, and a sign in the maps tells you to install the Premium Upgrade HUD into your tf/custom folder first. The Enhanced MvM Upgrade HUD is a newer option made to work with Machine Attacks.</p>
 				<p class="links"><a href="https://gamebanana.com/guis/31376">Premium Upgrade HUD for MA</a> <a href="https://gamebanana.com/mods/425789">Enhanced MvM Upgrade HUD</a></p></li>
 			<li><h3>Play it in order</h3><p>Start at Episode 1. The story only makes sense front to back, and each map picks up where the last one ended.</p></li>
+			<li><h3>Six to restart</h3><p>Wiped out? The later maps have a restart room. All six players have to stand in it to start the mission again.</p></li>
 		</ol>
 	</div>
 </section>
@@ -453,7 +637,7 @@
 		<ul>
 			<li><b>redmyclan</b> made Machine Attacks.</li>
 			<li><b>Teratorn</b> modified Episode 10b.</li>
-			<li>Screenshots, signs and the logo on this page come from the map files.</li>
+			<li>Screenshots, signs, class portraits and the logo on this page come from the map files. Robot counts come from the mission files.</li>
 			<li>Subtitle rewrite by the titan.tf team, fk456, Ah_Roon, Realswitzer and everyone who sent a pull request.</li>
 		</ul>
 	</div>
@@ -461,6 +645,7 @@
 
 </main>
 
+<div class="hazard" aria-hidden="true"></div>
 <footer class="foot">
 	<div class="wrap foot-in">
 		<p>A titan.tf community page. Team Fortress 2 is a trademark of Valve Corporation.</p>
