@@ -614,6 +614,34 @@ h2 {
 .maplist tbody td:nth-child(3) { color: var(--ink-2); font-size: 15px; overflow-wrap: anywhere; }
 .maplist tbody td:nth-child(4), .maplist tbody td:nth-child(5) { font-weight: 700; }
 
+/* Watch it played */
+.watch { background: var(--night); color: var(--paper); padding: clamp(72px, 10vw, 140px) 0; }
+.watch .lede { color: var(--paper-2); }
+.watch-head { margin-bottom: clamp(28px, 4vw, 48px); }
+.reels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); }
+.reel { background: var(--night-2); border-radius: 4px; overflow: clip; display: grid; grid-template-rows: auto auto 1fr; }
+.reel-shot { position: relative; display: block; background: #000; }
+.reel-shot img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: scale .4s ease, filter .4s ease; }
+.reel-shot::after { content: ""; position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; translate: -50% -50%; border-radius: 50%; background: var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%23fff'/%3E%3C/svg%3E") 56% 50% / 34px no-repeat; box-shadow: 0 10px 30px rgba(0, 0, 0, .5); transition: scale .25s cubic-bezier(.3, 1.6, .5, 1); }
+.reel-shot:hover img { scale: 1.03; filter: brightness(1.08); }
+.reel-shot:hover::after { scale: 1.12; }
+.reel-len { position: absolute; right: 12px; bottom: 12px; background: rgba(16, 17, 20, .86); color: var(--paper); font: 700 14px/1 var(--display); padding: 6px 8px; border-radius: 3px; }
+.reel-text { padding: clamp(18px, 2.4vw, 28px) clamp(18px, 2.4vw, 28px) 0; }
+.reel-by { font: 600 14px/1.3 var(--pixel); color: var(--amber); margin-bottom: 8px; }
+.reel h3 { font-weight: 700; font-size: clamp(20px, 2vw, 26px); line-height: 1.1; margin-bottom: 10px; }
+.reel h3 a { text-decoration: none; }
+.reel h3 a:hover { color: var(--amber); }
+.reel-text > p:last-child { color: var(--paper-2); font-size: 16px; }
+.reel-eps { list-style: none; margin: 0; padding: 18px clamp(18px, 2.4vw, 28px) clamp(18px, 2.4vw, 28px); display: flex; flex-wrap: wrap; gap: 6px; align-content: start; }
+.reel-eps a { display: block; min-width: 44px; text-align: center; padding: 10px 10px 9px; background: var(--night-3); border-radius: 3px; font: 700 15px/1 var(--display); color: var(--paper); text-decoration: none; transition: background .15s, color .15s; }
+.reel-eps a:hover, .reel-eps a:focus-visible { background: var(--red); color: #fff; }
+.ep-watch { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 14px; font-size: 14px; }
+.ep-watch b { font: 600 13px/1 var(--pixel); color: var(--paper-2); margin-right: 2px; }
+.ep-watch a { display: inline-flex; gap: 6px; align-items: baseline; background: rgba(255, 255, 255, .08); color: var(--paper); text-decoration: none; font-weight: 700; padding: 7px 10px; border-radius: 3px; transition: background .15s; }
+.ep-watch a span { font: 600 13px/1 var(--display); color: var(--amber); }
+.ep-watch a:hover { background: var(--red); }
+.ep-watch a:hover span { color: #fff; }
+
 /* Play */
 .play { background: var(--bg-2); padding: clamp(72px, 10vw, 140px) 0; }
 .play-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
@@ -660,6 +688,7 @@ h2 {
 	.signs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.s-nuke { grid-column: 1 / -1; }
 	.swaps { grid-template-columns: minmax(0, 1fr); }
+	.reels { grid-template-columns: minmax(0, 1fr); }
 	.bars { gap: 3px; }
 	.bl { font-size: 10px; }
 }
@@ -736,6 +765,8 @@ h2 {
 	.mark { display: none; }
 	.bar nav { width: 100%; justify-content: space-between; }
 	.bar nav a { padding: 8px 5px; font-size: 14px; }
+	/* Seven links do not fit at phone width; the hero's "Read the story" button already goes there. */
+	.bar nav .nav-wide { display: none; }
 	.plate .lede { font-size: 16px; }
 }
 
@@ -747,4 +778,6 @@ h2 {
 	.roll button, .roll button img, .boss-fill, .stage-gl, .stage-still, .giants img { transition: none; }
 	.arena.js .file.on { animation: none; }
 	.roll button:hover img, .giants li:hover img { transform: none; }
+	.reel-shot img, .reel-shot::after, .ep-watch a { transition: none; }
+	.reel-shot:hover img, .reel-shot:hover::after { scale: none; }
 }
