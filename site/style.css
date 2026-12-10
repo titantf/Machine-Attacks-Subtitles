@@ -289,7 +289,9 @@ h2 {
 .facts dt { font: 900 clamp(56px, 8vw, 124px)/.84 var(--display); letter-spacing: -.03em; }
 .facts dd { margin: 12px 0 0; font: 600 16px/1.4 var(--sans); color: #33290f; max-width: 23ch; }
 .played-head { margin-top: clamp(40px, 5vw, 64px); margin-bottom: 18px; font: 700 15px/1.3 var(--pixel); color: #33290f; }
-.played dt { font-size: clamp(44px, 5.8vw, 92px); }
+.played { justify-content: flex-start; gap: clamp(32px, 7vw, 112px); }
+.played dt { font-size: clamp(44px, 5.4vw, 84px); }
+.played dd { max-width: 27ch; }
 
 /* Story */
 .story { background: var(--night); }
