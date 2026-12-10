@@ -8,7 +8,14 @@ import "./global.css";
 export const metadata: Metadata = {
 	description:
 		"The Machine Attacks wiki: how to beat all 21 maps of the Mann vs Machine story campaign, every episode's walkthrough, bosses, waves and secrets.",
-	icons: { icon: "/img/reaper.webp" },
+	// Same square skull tile as the landing page (site/favicon.*), served from the site root.
+	icons: {
+		apple: "/apple-touch-icon.png",
+		icon: [
+			{ sizes: "32x32", url: "/favicon.ico" },
+			{ type: "image/svg+xml", url: "/favicon.svg" },
+		],
+	},
 	metadataBase: new URL("https://ma.titan.tf/wiki/"),
 	title: { default: "Machine Attacks Wiki", template: "%s · Machine Attacks Wiki" },
 };
