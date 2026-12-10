@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Machine Attacks · the story, rewritten line by line</title>
-<meta name="description" content="Machine Attacks is redmyclan's 21-map Mann vs Machine story campaign. Every on-screen line has been rewritten so the story reads clearly and each class sounds like themselves.">
-<meta name="theme-color" content="#0b1220">
-<meta property="og:title" content="Machine Attacks · the story, rewritten line by line">
-<meta property="og:description" content="21 maps, 1,027 lines, one long fight to Gray Mann's front door.">
+<title>Machine Attacks, a Mann vs. Machine story campaign</title>
+<meta name="description" content="Machine Attacks is redmyclan's Mann vs. Machine campaign for Team Fortress 2: 21 maps, one story, nine Reapers and a long fight to Gray Mann's main base.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#111214">
+<meta property="og:title" content="Machine Attacks">
+<meta property="og:description" content="A Mann vs. Machine story campaign by redmyclan. 21 maps, nine Reapers, one long fight to Gray Mann.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1220'/%3E%3Crect x='6' y='8' width='20' height='16' rx='4' fill='%2322324f'/%3E%3Crect x='10' y='14' width='12' height='4' rx='2' fill='%23ffb43a'/%3E%3Crect x='15' y='3' width='2' height='5' fill='%2322324f'/%3E%3C/svg%3E">
+<meta property="og:image" content="https://ma.titan.tf/img/ep7.webp">
+<link rel="icon" href="img/reaper.webp" type="image/webp">
 <link rel="preload" href="fonts/MonaSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/HankenGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -17,61 +19,14 @@
 <body>
 <a class="skip" href="#main">Skip to the page</a>
 
-<!-- Shared drawings: a small robot, a giant robot, a parachute. Original art. -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-	<defs>
-		<symbol id="bot" viewBox="0 0 60 100">
-			<rect x="29" y="0" width="2" height="7"/>
-			<rect x="17" y="5" width="26" height="20" rx="5"/>
-			<rect x="23" y="12" width="14" height="5" rx="2.5" style="fill:var(--eye,#ffb43a)"/>
-			<rect x="26" y="24" width="8" height="5"/>
-			<path d="M9 29h42l-5 34H14z"/>
-			<rect x="1" y="31" width="9" height="30" rx="4.5"/>
-			<rect x="50" y="31" width="9" height="30" rx="4.5"/>
-			<rect x="15" y="62" width="11" height="38" rx="3"/>
-			<rect x="34" y="62" width="11" height="38" rx="3"/>
-		</symbol>
-		<symbol id="giant" viewBox="0 0 300 520">
-			<rect x="146" y="0" width="8" height="34"/>
-			<circle cx="150" cy="6" r="9" style="fill:var(--eye,#ffb43a)"/>
-			<rect x="92" y="28" width="116" height="92" rx="20"/>
-			<rect x="112" y="60" width="76" height="20" rx="10" style="fill:var(--eye,#ffb43a)"/>
-			<rect x="126" y="118" width="48" height="20"/>
-			<path d="M34 136h232l-26 170H60z"/>
-			<rect x="0" y="128" width="72" height="56" rx="20"/>
-			<rect x="228" y="128" width="72" height="56" rx="20"/>
-			<rect x="10" y="172" width="44" height="160" rx="18"/>
-			<rect x="246" y="172" width="44" height="160" rx="18"/>
-			<rect x="0" y="318" width="64" height="40" rx="12"/>
-			<rect x="236" y="318" width="64" height="40" rx="12"/>
-			<rect x="70" y="300" width="160" height="34" rx="8"/>
-			<rect x="78" y="330" width="58" height="190" rx="14"/>
-			<rect x="164" y="330" width="58" height="190" rx="14"/>
-			<rect x="66" y="488" width="82" height="32" rx="10"/>
-			<rect x="152" y="488" width="82" height="32" rx="10"/>
-		</symbol>
-		<symbol id="chute" viewBox="0 0 80 110">
-			<path d="M4 34C4 14 22 2 40 2s36 12 36 32c-6-5-12-5-18 0-6-5-12-5-18 0-6-5-12-5-18 0-6-5-12-5-18 0z"/>
-			<path d="M6 34l30 52M74 34L44 86M22 34l16 52M58 34L42 86" fill="none" stroke-width="1.6" style="stroke:var(--line,#0b1220)"/>
-			<rect x="34" y="84" width="12" height="24" rx="5"/>
-		</symbol>
-		<radialGradient id="glow" cx="50%" cy="50%" r="50%">
-			<stop offset="0" stop-color="#ffb43a" stop-opacity=".55"/>
-			<stop offset="1" stop-color="#ffb43a" stop-opacity="0"/>
-		</radialGradient>
-	</defs>
-</svg>
-
-<header class="top">
-	<div class="wrap">
-		<a class="brand" href="#main" aria-label="Machine Attacks, back to the top">
-			<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="8" width="22" height="17" rx="5" fill="#22324f"/><rect x="10" y="14" width="12" height="5" rx="2.5" fill="#ffb43a"/><rect x="15" y="2" width="2" height="6" fill="#22324f"/></svg>
-			machine attacks
-		</a>
+<header class="bar">
+	<div class="wrap bar-in">
+		<a class="mark" href="#main"><img src="img/logo.webp" width="330" height="85" alt="Machine Attacks"></a>
 		<nav aria-label="Sections">
-			<a href="#story">story</a>
-			<a class="opt" href="#voices">voices</a>
-			<a href="#help">help</a>
+			<a href="#story">Story</a>
+			<a href="#reapers">Reapers</a>
+			<a href="#maps">Maps</a>
+			<a href="#play">Play</a>
 		</nav>
 	</div>
 </header>
@@ -79,622 +34,439 @@
 <main id="main">
 
 <section class="hero" aria-labelledby="hero-title">
-	<div class="hero-scene" aria-hidden="true">
-		<svg viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMax slice">
-			<defs>
-				<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-					<stop offset="0" stop-color="#070d1c"/>
-					<stop offset=".5" stop-color="#14233f"/>
-					<stop offset=".8" stop-color="#4a2f22"/>
-					<stop offset="1" stop-color="#b8571f"/>
-				</linearGradient>
-				<linearGradient id="beam" x1="0" y1="1" x2="0" y2="0">
-					<stop offset="0" stop-color="#ffe2a0" stop-opacity=".55"/>
-					<stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/>
-				</linearGradient>
-				<radialGradient id="moon" cx="50%" cy="50%" r="50%">
-					<stop offset=".55" stop-color="#f6ead0" stop-opacity=".25"/>
-					<stop offset="1" stop-color="#f6ead0" stop-opacity="0"/>
-				</radialGradient>
-				<radialGradient id="fire" cx="50%" cy="100%" r="60%">
-					<stop offset="0" stop-color="#ff7a2a" stop-opacity=".85"/>
-					<stop offset="1" stop-color="#ff7a2a" stop-opacity="0"/>
-				</radialGradient>
-			</defs>
-			<rect width="1440" height="900" fill="url(#sky)"/>
-			<g fill="#dfe8ff" opacity=".7">
-				<circle cx="120" cy="90" r="1.6"/><circle cx="260" cy="170" r="1.2"/><circle cx="420" cy="60" r="1.8"/><circle cx="560" cy="140" r="1.1"/><circle cx="700" cy="80" r="1.5"/><circle cx="820" cy="200" r="1.2"/><circle cx="930" cy="50" r="1.7"/><circle cx="1010" cy="120" r="1"/><circle cx="1270" cy="70" r="1.4"/><circle cx="1360" cy="190" r="1.2"/><circle cx="1220" cy="260" r="1"/><circle cx="340" cy="250" r="1"/>
-			</g>
-			<circle cx="1150" cy="190" r="140" fill="url(#moon)"/>
-			<circle cx="1150" cy="190" r="50" fill="#f6ead0"/>
-			<circle cx="1168" cy="178" r="10" fill="#e4d4b2"/>
-			<circle cx="1136" cy="206" r="6" fill="#e4d4b2"/>
-			<!-- far hills -->
-			<path d="M0 640 C180 590 300 610 440 580 S720 540 860 575 1120 600 1240 565 1380 585 1440 570 V900 H0z" fill="#1b2541"/>
-			<!-- BLU base burning, far left -->
-			<ellipse cx="250" cy="620" rx="260" ry="120" fill="url(#fire)"/>
-			<g fill="#121a30">
-				<rect x="150" y="540" width="70" height="80"/><rect x="230" y="510" width="90" height="110"/><path d="M226 510l50-34 50 34z"/><rect x="330" y="560" width="60" height="60"/>
-			</g>
-			<g fill="#ffb14a" opacity=".85"><rect x="246" y="532" width="12" height="10"/><rect x="290" y="560" width="12" height="10"/><rect x="170" y="566" width="10" height="9"/></g>
-			<path d="M262 470c-30-40 20-60 0-100 40 30 30 70 10 100z" fill="#2a2f45" opacity=".7"/>
-			<!-- RED base -->
-			<g fill="#0f0d17">
-				<rect x="520" y="560" width="300" height="140"/><path d="M510 562 670 500 830 562z"/><rect x="560" y="520" width="20" height="60"/>
-				<rect x="830" y="600" width="120" height="100"/>
-			</g>
-			<g fill="#ffb43a"><rect x="560" y="600" width="18" height="14"/><rect x="600" y="600" width="18" height="14"/><rect x="720" y="600" width="18" height="14"/><rect x="760" y="600" width="18" height="14" opacity=".5"/><rect x="860" y="630" width="16" height="12"/></g>
-			<rect x="650" y="620" width="44" height="80" fill="#d6493d"/>
-			<!-- searchlights -->
-			<polygon class="beam" points="640,520 520,40 700,40 652,520" fill="url(#beam)"/>
-			<polygon class="beam b2" points="900,600 860,80 1040,80 912,600" fill="url(#beam)"/>
-			<!-- marching line -->
-			<g style="--eye:#ffcf5a">
-				<g class="march" fill="#0a0f1d">
-					<use href="#bot" x="0" y="640" width="36" height="60"/><use href="#bot" x="90" y="646" width="32" height="54"/><use href="#bot" x="180" y="640" width="36" height="60"/><use href="#bot" x="270" y="644" width="34" height="56"/><use href="#bot" x="360" y="640" width="36" height="60"/><use href="#bot" x="450" y="646" width="32" height="54"/><use href="#bot" x="540" y="640" width="36" height="60"/><use href="#bot" x="630" y="644" width="34" height="56"/><use href="#bot" x="720" y="640" width="36" height="60"/><use href="#bot" x="810" y="646" width="32" height="54"/><use href="#bot" x="900" y="640" width="36" height="60"/><use href="#bot" x="990" y="644" width="34" height="56"/><use href="#bot" x="1080" y="640" width="36" height="60"/><use href="#bot" x="1170" y="646" width="32" height="54"/><use href="#bot" x="1260" y="640" width="36" height="60"/><use href="#bot" x="1350" y="644" width="34" height="56"/><use href="#bot" x="1440" y="640" width="36" height="60"/><use href="#bot" x="1530" y="646" width="32" height="54"/><use href="#bot" x="1620" y="640" width="36" height="60"/>
-				</g>
-			</g>
-			<!-- ground -->
-			<path d="M0 700 C300 690 600 705 900 694 S1300 690 1440 700 V900 H0z" fill="#090d18"/>
-			<!-- giant -->
-			<ellipse cx="1150" cy="420" rx="170" ry="170" fill="url(#glow)" opacity=".35"/>
-			<g fill="#060912" style="--eye:#ffb43a">
-				<use href="#giant" x="1000" y="270" width="300" height="520"/>
-			</g>
-			<rect class="eye" x="1112" y="330" width="76" height="20" rx="10" fill="#ffcf5a"/>
-			<ellipse cx="1150" cy="340" rx="80" ry="26" fill="url(#glow)"/>
-			<path d="M0 790 C320 770 700 800 1040 780 S1360 770 1440 785 V900 H0z" fill="#05070e"/>
-		</svg>
-	</div>
-	<p class="game-text" data-game-text aria-live="off">Sniper: Hang on, mate... What's going on? Why are there robots here?</p>
-	<div class="wrap hero-copy">
-		<span class="kicker">a mann vs machine story campaign by redmyclan</span>
-		<h1 id="hero-title" class="display">machine <span>attacks</span></h1>
-		<p class="lede">21 maps. One long fight from a fallen base to Gray Mann's front door. The maps tell their story through on-screen text, and every line of it has been rewritten so the story reads clearly and each class sounds like themselves.</p>
-		<div class="actions">
-			<a class="btn" href="#story">read the story
-				<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4.5 10.5 10 16l5.5-5.5"/></svg></a>
-			<a class="btn alt" href="https://github.com/TitanTF/Machine-Attacks-Subtitles">subtitles on GitHub
-				<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 13 14 6M8 6h6v6"/></svg></a>
+	<div class="wall" aria-hidden="true">
+		<div class="row r1">
+			<div class="strip">
+				<img src="img/ep7.webp" alt="" width="416" height="236"><img src="img/ep13.webp" alt="" width="416" height="236"><img src="img/ep2.webp" alt="" width="416" height="236"><img src="img/ep9.webp" alt="" width="416" height="236"><img src="img/ep4.webp" alt="" width="416" height="236"><img src="img/ep15.webp" alt="" width="416" height="236"><img src="img/ep12.webp" alt="" width="416" height="236">
+				<img src="img/ep7.webp" alt="" width="416" height="236"><img src="img/ep13.webp" alt="" width="416" height="236"><img src="img/ep2.webp" alt="" width="416" height="236"><img src="img/ep9.webp" alt="" width="416" height="236"><img src="img/ep4.webp" alt="" width="416" height="236"><img src="img/ep15.webp" alt="" width="416" height="236"><img src="img/ep12.webp" alt="" width="416" height="236">
+			</div>
 		</div>
+		<div class="row r2">
+			<div class="strip">
+				<img src="img/ep11.webp" alt="" width="416" height="236"><img src="img/ep3.webp" alt="" width="416" height="236"><img src="img/ep16b.webp" alt="" width="416" height="236"><img src="img/ep6.webp" alt="" width="416" height="236"><img src="img/ep14.webp" alt="" width="416" height="236"><img src="img/ep8.webp" alt="" width="416" height="236"><img src="img/ep5.webp" alt="" width="416" height="236">
+				<img src="img/ep11.webp" alt="" width="416" height="236"><img src="img/ep3.webp" alt="" width="416" height="236"><img src="img/ep16b.webp" alt="" width="416" height="236"><img src="img/ep6.webp" alt="" width="416" height="236"><img src="img/ep14.webp" alt="" width="416" height="236"><img src="img/ep8.webp" alt="" width="416" height="236"><img src="img/ep5.webp" alt="" width="416" height="236">
+			</div>
+		</div>
+		<div class="row r3">
+			<div class="strip">
+				<img src="img/ep10.webp" alt="" width="416" height="236"><img src="img/ep12b1.webp" alt="" width="416" height="236"><img src="img/ep16.webp" alt="" width="416" height="236"><img src="img/ep12b3.webp" alt="" width="416" height="236"><img src="img/ep12b2.webp" alt="" width="416" height="236"><img src="img/ep2.webp" alt="" width="416" height="236">
+				<img src="img/ep10.webp" alt="" width="416" height="236"><img src="img/ep12b1.webp" alt="" width="416" height="236"><img src="img/ep16.webp" alt="" width="416" height="236"><img src="img/ep12b3.webp" alt="" width="416" height="236"><img src="img/ep12b2.webp" alt="" width="416" height="236"><img src="img/ep2.webp" alt="" width="416" height="236">
+			</div>
+		</div>
+	</div>
+	<div class="wrap hero-in">
+		<div class="plate">
+			<p class="kicker">A Mann vs. Machine campaign by redmyclan</p>
+			<h1 id="hero-title">Machine<br>Attacks</h1>
+			<p class="lede">Robots overrun BLU's base, then come for RED's. Twenty-one maps later, the mercs are standing in Gray Mann's main base. The co-op mode of Team Fortress 2, played as one long story.</p>
+			<div class="go-row">
+				<a class="btn" href="#story">Read the story</a>
+				<a class="btn ghost" href="#reapers">Meet the Reapers</a>
+			</div>
+		</div>
+		<p class="gametext" data-lines aria-hidden="true">Sniper: Hang on, mate... What's going on? Why are there robots here?</p>
 	</div>
 </section>
 
-<section class="numbers" aria-label="The project in numbers">
-	<ul class="wrap">
-		<li><b>21</b><span>maps, from Episode 1 to 16b</span></li>
-		<li><b>1,027</b><span>lines of on-screen text</span></li>
-		<li><b>993</b><span>of them rewritten</span></li>
-		<li><b>0</b><span>maps changed to do it</span></li>
-	</ul>
-</section>
-
-<section class="block fix" aria-labelledby="fix-title">
-	<div class="wrap fix-grid">
-		<div class="reveal">
-			<span class="kicker">the subtitles</span>
-			<h2 id="fix-title" class="display">same story, clearer words</h2>
-			<p class="lede">The original lines were hard to follow. The rewrite keeps what the map author meant, line for line, and fixes the wording. Flip between the text a map ships with and the new line that replaces it.</p>
+<section class="about" aria-labelledby="about-title">
+	<div class="wrap about-in">
+		<div class="about-copy">
+			<p class="kicker">What it is</p>
+			<h2 id="about-title">Mann vs. Machine, told as a story</h2>
+			<p>Each map is a chapter. The robots still come, but the mercs talk while they fight, text on screen tells you what just happened, and the job keeps changing as the story moves.</p>
+			<p>Blast open a vault door. Shoot the missiles off a robot train. Hack the only gate out while wave after wave comes in. Ride an elevator until it crashes. Parachute onto a battleship. Escape a self-destructing base in bumper cars.</p>
 		</div>
-		<div class="reveal" data-desk>
-			<div class="screen">
-				<svg class="screen-art" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-					<defs>
-						<linearGradient id="hall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2b47"/><stop offset="1" stop-color="#0d1526"/></linearGradient>
-						<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2116"/><stop offset="1" stop-color="#120d08"/></linearGradient>
-					</defs>
-					<rect width="800" height="500" fill="url(#hall)"/>
-					<path d="M0 0h800L560 150H240z" fill="#16223a"/>
-					<path d="M0 0l240 150v210L0 500z" fill="#132037"/>
-					<path d="M800 0 560 150v210l240 140z" fill="#101b30"/>
-					<path d="M0 500l240-140h320l240 140z" fill="url(#floor)"/>
-					<rect x="240" y="150" width="320" height="210" fill="#0c1424"/>
-					<circle cx="400" cy="256" r="74" fill="#3a4660"/>
-					<circle cx="400" cy="256" r="58" fill="#2a3550"/>
-					<rect x="394" y="196" width="12" height="120" rx="6" fill="#56627c"/>
-					<rect x="340" y="250" width="120" height="12" rx="6" fill="#56627c"/>
-					<circle cx="400" cy="256" r="14" fill="#ffb43a"/>
-					<g fill="#26324c"><rect x="60" y="140" width="40" height="14" rx="3"/><rect x="700" y="140" width="40" height="14" rx="3"/></g>
-					<g fill="#ffcf5a" opacity=".85"><rect x="66" y="144" width="28" height="6" rx="3"/><rect x="706" y="144" width="28" height="6" rx="3"/></g>
-					<g fill="#070b14" style="--eye:#ffcf5a">
-						<use href="#bot" x="120" y="330" width="78" height="130"/>
-						<use href="#bot" x="600" y="320" width="84" height="140"/>
-					</g>
-				</svg>
-				<p class="screen-line" data-line aria-live="polite"></p>
-				<span class="screen-tag" data-tag></span>
-			</div>
-			<div class="toggle" role="group" aria-label="Which text to show">
-				<button type="button" data-mode="original" aria-pressed="false">as the map ships it</button>
-				<button type="button" data-mode="updated" aria-pressed="true">rewritten</button>
-			</div>
-			<div class="stepper">
-				<button class="round" type="button" data-prev aria-label="Previous line"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
-				<button class="round" type="button" data-next aria-label="Next line"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button>
-				<span class="count" data-count></span>
-			</div>
-		</div>
+		<dl class="facts">
+			<div><dt>21</dt><dd>maps, from Episode 1 to Episode 16b</dd></div>
+			<div><dt>9</dt><dd>Reapers, Gray Mann's elite robots, one for each class</dd></div>
+			<div><dt>50,000</dt><dd>health on a Titan Robot, the giants of the later maps</dd></div>
+			<div><dt>6</dt><dd>players, the same team size as any Mann vs. Machine mission</dd></div>
+		</dl>
 	</div>
 </section>
 
-<section id="story" aria-labelledby="story-title">
-	<div class="wrap story-head reveal">
-		<span class="kicker">the campaign</span>
-		<h2 id="story-title" class="display">the long way to gray mann</h2>
-		<p class="lede">Robots overrun BLU's base, then come for RED's. What follows runs across 21 maps: a secret door, a train, a crashed elevator, a trip to the afterlife and a city of rebel robots, all on the road to Gray Mann.</p>
+<section id="story" class="story" aria-labelledby="story-title">
+	<div class="wrap story-head">
+		<p class="kicker">The story</p>
+		<h2 id="story-title">The long way to Gray Mann</h2>
+		<p class="lede">Five stretches of road, from a fallen base to the top of Gray's tower. Every line quoted here is said on screen in the maps.</p>
 	</div>
 
-	<!-- Act 1 -->
-	<article class="act" data-act="1" aria-labelledby="act1">
+	<article class="act a1" aria-labelledby="act1">
 		<div class="wrap">
-			<div class="act-art reveal" aria-hidden="true">
-				<svg viewBox="0 0 1180 380" preserveAspectRatio="xMidYMid slice">
-					<defs>
-						<linearGradient id="a1sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1426"/><stop offset=".7" stop-color="#3b2a18"/><stop offset="1" stop-color="#8a4c19"/></linearGradient>
-						<linearGradient id="a1lamp" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ffe39a" stop-opacity=".7"/><stop offset="1" stop-color="#ffe39a" stop-opacity="0"/></linearGradient>
-					</defs>
-					<rect width="1180" height="380" fill="url(#a1sky)"/>
-					<circle cx="210" cy="90" r="34" fill="#f3e2bb"/>
-					<path d="M0 250 120 170l90 50 110-90 140 100 120-70 150 90 110-60 150 80 190-60v210H0z" fill="#22201f"/>
-					<path d="M0 290c200-20 400 10 600-6s400-14 580 0v96H0z" fill="#16110d"/>
-					<g stroke="#5b4630" stroke-width="4"><path d="M0 318h1180"/><path d="M0 330h1180" opacity=".6"/></g>
-					<g stroke="#3a2d1f" stroke-width="5">
-						<path d="M30 312v24M110 312v24M190 312v24M270 312v24M350 312v24M430 312v24M510 312v24M590 312v24M670 312v24M750 312v24M830 312v24M910 312v24M990 312v24M1070 312v24M1150 312v24"/>
-					</g>
-					<!-- RED train -->
-					<polygon points="980,262 1180,200 1180,330 980,296" fill="url(#a1lamp)"/>
-					<g>
-						<rect x="560" y="240" width="140" height="70" rx="8" fill="#8f2a24"/>
-						<rect x="710" y="240" width="140" height="70" rx="8" fill="#a8312a"/>
-						<path d="M860 230h90l40 30v50H860z" fill="#c23a30"/>
-						<rect x="880" y="200" width="22" height="34" fill="#6d1f1a"/>
-						<g fill="#ffcf73"><rect x="580" y="254" width="26" height="18" rx="3"/><rect x="618" y="254" width="26" height="18" rx="3"/><rect x="656" y="254" width="26" height="18" rx="3"/><rect x="730" y="254" width="26" height="18" rx="3"/><rect x="768" y="254" width="26" height="18" rx="3"/><rect x="806" y="254" width="26" height="18" rx="3"/><rect x="880" y="244" width="40" height="20" rx="3"/></g>
-						<circle cx="985" cy="276" r="9" fill="#fff2c4"/>
-						<g fill="#1a0f0c"><circle cx="590" cy="314" r="10"/><circle cx="670" cy="314" r="10"/><circle cx="740" cy="314" r="10"/><circle cx="820" cy="314" r="10"/><circle cx="890" cy="314" r="11"/><circle cx="960" cy="314" r="11"/></g>
-					</g>
-					<path d="M902 196c-20-30 30-40 10-70 30 10 40 40 24 60" fill="#3a3330" opacity=".7"/>
-					<!-- robot train with missiles -->
-					<g fill="#151b2a">
-						<rect x="60" y="246" width="220" height="64" rx="8"/>
-						<path d="M280 240h80l30 30v40H280z"/>
-						<circle cx="100" cy="314" r="10"/><circle cx="180" cy="314" r="10"/><circle cx="260" cy="314" r="10"/><circle cx="340" cy="314" r="10"/>
-					</g>
-					<g fill="#2a3550"><rect x="90" y="212" width="150" height="20" rx="10"/><path d="M240 212l26 10-26 10z" fill="#d6493d"/></g>
-					<rect x="330" y="254" width="34" height="12" rx="6" fill="#ffcf5a"/>
-					<g fill="#0b0f1a" style="--eye:#ffcf5a"><use href="#bot" x="120" y="180" width="26" height="44"/><use href="#bot" x="290" y="196" width="26" height="44"/></g>
-					<g stroke="#ffb43a" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M420 250h80M440 270h110M410 290h70"/></g>
-				</svg>
-			</div>
-			<div class="act-head">
-				<span class="act-num" aria-hidden="true">1</span>
-				<h3 id="act1" class="display">the escape</h3>
-				<p>Episodes 1 to 3. The robots have taken BLU's base, and RED's is next. Get out first, ask questions later.</p>
-			</div>
-			<ol class="chapters">
-				<li class="chapter reveal">
-					<div class="ch-top"><span class="ch-num">Episode 1</span><span class="ch-map">mvm_ma_ep1_3_1</span></div>
-					<h4>machine attacks</h4>
-					<p>Spy knows a secret way out of RED's base. First the team has to survive a robot rush, a giant robot boss and a safe door that will not budge.</p>
-					<blockquote>Demoman: Then let's blast the door down, lads! No door's too strong for my bombs!</blockquote>
+			<header class="act-head">
+				<span class="act-no" aria-hidden="true">01</span>
+				<div>
+					<h3 id="act1">The escape</h3>
+					<p>Episodes 1 to 3</p>
+				</div>
+			</header>
+			<ol class="eps">
+				<li class="ep lead">
+					<img class="print" src="img/ep1.webp" alt="A RED base yard with fire under the walkways" width="498" height="384" loading="lazy">
+					<div class="ep-text">
+						<p class="ep-no">Episode 1 <span>mvm_ma_ep1_3_1</span></p>
+						<h4>Machine Attacks</h4>
+						<p>The robots have taken BLU's base, and RED's is next. Spy knows a secret way out. First the team has to survive a robot rush, a giant robot boss and a safe door that will not budge.</p>
+						<q>Demoman: Then let's blast the door down, lads! No door's too strong for my bombs!</q>
+					</div>
 				</li>
-				<li class="chapter reveal">
-					<div class="ch-top"><span class="ch-num">Episode 2</span><span class="ch-map">mvm_ma_ep2_3_1</span></div>
-					<h4>escape</h4>
-					<p>Past a road block, rockfalls and a dark tunnel, the team finds a train at Junction with dead controllers. Engineer wires in a generator while everyone holds the robots off.</p>
-					<blockquote>Soldier: A road block? Nothing stops a true patriot! Clear it, NOW!</blockquote>
+				<li class="ep">
+					<img src="img/ep2.webp" alt="Demoman under red laser beams" width="416" height="236" loading="lazy">
+					<div class="ep-text">
+						<p class="ep-no">Episode 2 <span>mvm_ma_ep2_3_1</span></p>
+						<h4>Escape</h4>
+						<p>Past a road block, rockfalls and a dark tunnel, the team finds a train with dead controllers. Engineer wires in a generator while everyone holds the robots off.</p>
+						<q>Soldier: A road block? Nothing stops a true patriot! Clear it, NOW!</q>
+					</div>
 				</li>
-				<li class="chapter reveal">
-					<div class="ch-top"><span class="ch-num">Episode 3</span><span class="ch-map">mvm_ma_ep3_3</span></div>
-					<h4>to a new place</h4>
-					<p>A robot train gives chase, loaded with missiles. Demoman spots them, and shooting the missiles is the only way to stop it.</p>
-					<blockquote>Spy: Indeed. Destroy those missiles, and their train goes with them.</blockquote>
+				<li class="ep">
+					<img src="img/ep3.webp" alt="The team on top of a train in the desert" width="416" height="236" loading="lazy">
+					<div class="ep-text">
+						<p class="ep-no">Episode 3 <span>mvm_ma_ep3_3</span></p>
+						<h4>To a New Place</h4>
+						<p>A robot train gives chase, loaded with missiles. Shooting the missiles is the only way to stop it.</p>
+						<q>Spy: Indeed. Destroy those missiles, and their train goes with them.</q>
+					</div>
 				</li>
 			</ol>
 		</div>
 	</article>
 
-	<!-- Act 2 -->
-	<article class="act" data-act="2" aria-labelledby="act2">
+	<article class="act a2" aria-labelledby="act2">
 		<div class="wrap">
-			<div class="act-art reveal" aria-hidden="true">
-				<svg viewBox="0 0 1180 380" preserveAspectRatio="xMidYMid slice">
-					<defs>
-						<linearGradient id="a2bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2b30"/><stop offset="1" stop-color="#06100f"/></linearGradient>
-						<radialGradient id="a2lamp" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#9ff0e2" stop-opacity=".5"/><stop offset="1" stop-color="#9ff0e2" stop-opacity="0"/></radialGradient>
-					</defs>
-					<rect width="1180" height="380" fill="url(#a2bg)"/>
-					<path d="M0 0h420l-40 60 30 70-50 80 30 90-40 80H0z" fill="#0a1a1c"/>
-					<path d="M1180 0H760l50 70-40 60 50 90-30 70 40 90h350z" fill="#0a1a1c"/>
-					<path d="M0 0h300l-30 90 40 100-50 190H0z" fill="#071213"/>
-					<path d="M1180 0H880l30 110-50 90 40 180h280z" fill="#071213"/>
-					<g stroke="#2a4a4a" stroke-width="3"><path d="M560 0v150M620 0v150"/></g>
-					<path d="M470 120h240v14H470z" fill="#5fd3c3" opacity=".25"/>
-					<ellipse cx="590" cy="160" rx="210" ry="180" fill="url(#a2lamp)"/>
-					<g>
-						<rect x="510" y="150" width="160" height="120" rx="6" fill="#132f33"/>
-						<g stroke="#5fd3c3" stroke-width="4" opacity=".8"><path d="M510 150h160M510 270h160M510 150v120M670 150v120M550 150v120M590 150v120M630 150v120"/></g>
-						<g fill="#081314" style="--eye:#5fd3c3"><use href="#bot" x="540" y="196" width="40" height="66"/><use href="#bot" x="600" y="200" width="36" height="62"/></g>
-					</g>
-					<g fill="#ffcf5a">
-						<rect x="120" y="120" width="16" height="5" rx="2.5"/><rect x="190" y="210" width="16" height="5" rx="2.5"/><rect x="80" y="300" width="16" height="5" rx="2.5"/>
-						<rect x="1000" y="90" width="16" height="5" rx="2.5"/><rect x="1080" y="200" width="16" height="5" rx="2.5"/><rect x="960" y="290" width="16" height="5" rx="2.5"/><rect x="250" y="70" width="16" height="5" rx="2.5"/>
-					</g>
-					<g fill="#5fd3c3" opacity=".7"><path d="M340 330l14-40 14 40z"/><path d="M820 340l12-34 12 34z"/><path d="M360 340l10-26 10 26z"/></g>
-					<path d="M0 360c300-20 900-20 1180 0v20H0z" fill="#040a0a"/>
-				</svg>
-			</div>
-			<div class="act-head">
-				<span class="act-num" aria-hidden="true">2</span>
-				<h3 id="act2" class="display">the reapers</h3>
-				<p>Episodes 4 to 7. Down an elevator and under the ground, the team meets the Reapers, Gray's elite robots, one boss at a time.</p>
-			</div>
-			<ol class="chapters">
-				<li class="chapter reveal">
-					<div class="ch-top"><span class="ch-num">Episode 4</span><span class="ch-map">mvm_ma_ep4_3_1</span></div>
-					<h4>reaper</h4>
-					<p>In a robot-held town, a Robot Soldier named Cymanic introduces his group, the Reapers. A letter beside a corpse explains the way on: an elevator that needs three controllers, and Jakete wants one switched off.</p>
-					<blockquote>Jakete: It's time to PLAY BALL!</blockquote>
+			<header class="act-head">
+				<span class="act-no" aria-hidden="true">02</span>
+				<div>
+					<h3 id="act2">The Reapers</h3>
+					<p>Episodes 4 to 7</p>
+				</div>
+			</header>
+			<ol class="eps">
+				<li class="ep lead">
+					<img src="img/ep4.webp" alt="Mercs fighting a robot in a hall" width="416" height="236" loading="lazy">
+					<div class="ep-text">
+						<p class="ep-no">Episode 4 <span>mvm_ma_ep4_3_1</span></p>
+						<h4>Reaper</h4>
+						<p>In a robot-held town, a Robot Soldier named Cymanic introduces his group, the Reapers. A letter beside a corpse explains the way on: an elevator that needs three controllers, and Jakete wants one switched off.</p>
+						<q>Jakete: It's time to PLAY BALL!</q>
+					</div>
 				</li>
-				<li class="chapter reveal">
-					<div class="ch-top"><span class="ch-num">Episode 5</span><span class="ch-map">mvm_ma_ep5_3</span></div>
-					<h4>into the deep</h4>
-					<p>The elevator runs a gauntlet of giant robots and sentries, then crashes. Medic patches everyone up, and Scout spots something in the dark below.</p>
-					<blockquote>Medic: Ja, I will heal everyone now! So much blood... wunderbar.</blockquote>
+				<li class="ep">
+					<img src="img/ep5.webp" alt="Mercs at the rail of a dark platform" width="416" height="236" loading="lazy">
+					<div class="ep-text">
+						<p class="ep-no">Episode 5 <span>mvm_ma_ep5_3</span></p>
+						<h4>Into the Deep</h4>
+						<p>The elevator runs a gauntlet of giant robots and sentries, then crashes. Medic patches everyone up, and Scout spots something in the dark below.</p>
+						<q>Medic: Ja, I will heal everyone now! So much blood... wunderbar.</q>
+					</div>
 				</li>
-				<li class="chapter reveal">
-					<div class="ch-top"><span class="ch-num">Episode 6</span><span class="ch-map">mvm_ma_ep6_3</span></div>
-					<h4>the mastermind</h4>
-					<p>An unknown voice greets them underground. It belongs to a Robot Spy, who sends Bannai to fight them, first as a Demoknight, then as a Samurai. Then a bomb, a timer and a run for it.</p>
-					<blockquote>Bannai: Now I am a SAMURAI!</blockquote>
+				<li class="ep">
+					<img src="img/ep6.webp" alt="Spy and Sniper sitting in a robot base" width="416" height="236" loading="lazy">
+					<div class="ep-text">
+						<p class="ep-no">Episode 6 <span>mvm_ma_ep6_3</span></p>
+						<h4>The Mastermind</h4>
+						<p>A Robot Spy greets them underground and sends Bannai to fight them, first as a Demoknight, then as a Samurai. Then a bomb, a timer and a run for it.</p>
+						<q>Bannai: Now I am a SAMURAI!</q>
+					</div>
 				</li>
-				<li class="chapter reveal">
-					<div class="ch-top"><span class="ch-num">Episode 7</span><span class="ch-map">mvm_ma_ep7_3</span></div>
-					<h4>the trial</h4>
-					<p>Past wrecked vehicles and fallen BLU fighters, a six-stage trial ends with 50 giant robots. Duvada waits at the end with the robots' plan: take over the world.</p>
-					<blockquote>Duvada: I'll put an arrow in your knee!</blockquote>
+				<li class="ep">
+					<img src="img/ep7.webp" alt="The whole RED team charging under a blue sky" width="416" height="236" loading="lazy">
+					<div class="ep-text">
+						<p class="ep-no">Episode 7 <span>mvm_ma_ep7_3</span></p>
+						<h4>The Trial</h4>
+						<p>A six-stage trial ends with 50 giant robots. Duvada waits at the end with the robots' plan: take over the world.</p>
+						<q>Duvada: We will TAKE OVER the world, and it will be ours!</q>
+					</div>
 				</li>
 			</ol>
 		</div>
 	</article>
 
-	<!-- Act 3 -->
-	<article class="act" data-act="3" aria-labelledby="act3">
+	<article class="act a3" aria-labelledby="act3">
 		<div class="wrap">
-			<div class="act-art reveal" aria-hidden="true">
-				<svg viewBox="0 0 1180 380" preserveAspectRatio="xMidYMid slice">
-					<defs>
-						<linearGradient id="a3sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16305a"/><stop offset=".6" stop-color="#6d6a7a"/><stop offset="1" stop-color="#f0a35a"/></linearGradient>
-						<linearGradient id="a3sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14506a"/><stop offset="1" stop-color="#0a2333"/></linearGradient>
-					</defs>
-					<rect width="1180" height="380" fill="url(#a3sky)"/>
-					<circle cx="590" cy="236" r="60" fill="#ffd08a" opacity=".9"/>
-					<rect y="226" width="1180" height="154" fill="url(#a3sea)"/>
-					<!-- giant ship -->
-					<g fill="#101826">
-						<path d="M640 230h460l-40 50H690z"/>
-						<rect x="720" y="160" width="220" height="72"/>
-						<rect x="770" y="110" width="80" height="52"/>
-						<rect x="800" y="70" width="14" height="44"/>
-						<rect x="960" y="196" width="120" height="36"/>
-					</g>
-					<g fill="#ff7a45"><rect x="740" y="180" width="20" height="10"/><rect x="780" y="180" width="20" height="10"/><rect x="900" y="180" width="20" height="10"/><rect x="790" y="128" width="40" height="10"/></g>
-					<rect x="806" y="60" width="4" height="14" fill="#ff5a4e"/>
-					<!-- small enemy ships -->
-					<g fill="#18222f"><path d="M70 250h170l-20 26H90z"/><rect x="120" y="220" width="70" height="32"/><path d="M330 262h120l-14 20H344z"/><rect x="360" y="240" width="50" height="24"/></g>
-					<path d="M150 220c-14-26 20-36 6-62 26 12 30 38 16 58" fill="#ff7a45" opacity=".8"/>
-					<path d="M150 200c-10-30 30-40 14-72" fill="none" stroke="#3a3e4a" stroke-width="18" stroke-linecap="round" opacity=".55"/>
-					<!-- parachutes -->
-					<g fill="#d6493d" style="--line:#d6493d">
-						<use href="#chute" x="470" y="40" width="52" height="72"/>
-						<use href="#chute" x="560" y="80" width="44" height="60"/>
-						<use href="#chute" x="640" y="20" width="56" height="78"/>
-					</g>
-					<g class="wave" fill="#0d3a50" opacity=".9"><path d="M-60 300c40-12 80-12 120 0s80 12 120 0 80-12 120 0 80 12 120 0 80-12 120 0 80 12 120 0 80-12 120 0 80 12 120 0 80-12 120 0 80 12 120 0 80-12 120 0v80H-60z"/></g>
-					<g class="wave" fill="#0a2a3b" style="animation-delay:-3s"><path d="M-60 336c40-10 80-10 120 0s80 10 120 0 80-10 120 0 80 10 120 0 80-10 120 0 80 10 120 0 80-10 120 0 80 10 120 0 80-10 120 0 80 10 120 0 80-10 120 0v44H-60z"/></g>
-				</svg>
-			</div>
-			<div class="act-head">
-				<span class="act-num" aria-hidden="true">3</span>
-				<h3 id="act3" class="display">gray's war</h3>
-				<p>Episodes 8 to 10. Gray Mann shows himself, and the road to his main base runs over the sea.</p>
-			</div>
-			<ol class="chapters">
-				<li class="chapter reveal">
-					<div class="ch-top"><span class="ch-num">Episode 8</span><span class="ch-map">mvm_ma_ep8_3</span></div>
-					<h4>the waves</h4>
-					<p>Gray appears, though not in person. Engineer hacks the one gate out while the team holds off wave after wave. Spy saps the anti-hacking system, and Spencer arrives claiming to be the real Heavy.</p>
-					<blockquote>Spencer: By the POWER of POOTIS, I will judge you ALL!</blockquote>
+			<header class="act-head">
+				<span class="act-no" aria-hidden="true">03</span>
+				<div>
+					<h3 id="act3">Gray's war</h3>
+					<p>Episodes 8 to 10</p>
+				</div>
+			</header>
+			<ol class="eps">
+				<li class="ep lead">
+					<img src="img/ep8.webp" alt="Engineer and Heavy in a pipe room" width="416" height="236" loading="lazy">
+					<div class="ep-text">
+						<p class="ep-no">Episode 8 <span>mvm_ma_ep8_3</span></p>
+						<h4>The Waves</h4>
+						<p>Gray Mann shows himself, though not in person. Engineer hacks the one gate out while the team holds off ten waves. Then Spencer arrives, claiming to be the real Heavy.</p>
+						<q>Spencer: By the POWER of POOTIS, I will judge you ALL!</q>
+					</div>
 				</li>
-				<li class="chapter reveal">
-					<div class="ch-top"><span class="ch-num">Episode 9</span><span class="ch-map">mvm_ma_ep9_3</span></div>
-					<h4>the battle ships</h4>
-					<p>The ship heads for Gray's main base, about 100 km away. Enemy ships attack, one and then three, until a giant ship appears and the only way aboard is to jump.</p>
-					<blockquote>Soldier: I have parachutes for everyone! Use them!</blockquote>
+				<li class="ep">
+					<img src="img/ep9.webp" alt="Mercs on the deck of a ship at night" width="416" height="236" loading="lazy">
+					<div class="ep-text">
+						<p class="ep-no">Episode 9 <span>mvm_ma_ep9_3</span></p>
+						<h4>The Battle Ships</h4>
+						<p>The ship heads for Gray's main base. Enemy ships attack, one and then three, until a giant ship appears and the only way aboard is to jump.</p>
+						<q>Soldier: I have parachutes for everyone! Use them!</q>
+					</div>
 				</li>
-				<li class="chapter reveal">
-					<div class="ch-top"><span class="ch-num">Episode 10</span><span class="ch-map">mvm_ma_ep10_3</span></div>
-					<h4>death ahead</h4>
-					<p>Inside the giant ship, a captured BLU Spy begs for help. The Robot Spy kills him and sends KrizaUba with a Titan Robot. Then comes the poison gas, and Gray calls the Robot Spy by name: Metalgen.</p>
-					<blockquote>KrizaUba: Now come forth, my TITAN ROBOT!</blockquote>
+				<li class="ep">
+					<img src="img/ep10.webp" alt="A Titan Robot in a red room" width="416" height="236" loading="lazy">
+					<div class="ep-text">
+						<p class="ep-no">Episode 10 <span>mvm_ma_ep10_3</span></p>
+						<h4>Death Ahead</h4>
+						<p>Inside the giant ship, KrizaUba sends a Titan Robot. Then comes the poison gas, and Gray calls the Robot Spy by name: Metalgen.</p>
+						<q>KrizaUba: Now come forth, my TITAN ROBOT!</q>
+					</div>
 				</li>
 			</ol>
 		</div>
 	</article>
 
-	<!-- Act 4 -->
-	<article class="act" data-act="4" aria-labelledby="act4">
+	<article class="act a4" aria-labelledby="act4">
 		<div class="wrap">
-			<div class="act-art reveal" aria-hidden="true">
-				<svg viewBox="0 0 1180 380" preserveAspectRatio="xMidYMid slice">
-					<defs>
-						<linearGradient id="a4sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3e22"/><stop offset=".55" stop-color="#b98a52"/><stop offset="1" stop-color="#e0b779"/></linearGradient>
-						<radialGradient id="a4door" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#7cf09a" stop-opacity=".8"/><stop offset="1" stop-color="#7cf09a" stop-opacity="0"/></radialGradient>
-					</defs>
-					<rect width="1180" height="380" fill="url(#a4sky)"/>
-					<circle cx="900" cy="120" r="46" fill="#fbe3b2" opacity=".8"/>
-					<g fill="#8a6038" opacity=".6"><rect x="700" y="170" width="18" height="60"/><rect x="724" y="150" width="24" height="80"/><rect x="754" y="186" width="14" height="44"/><rect x="772" y="140" width="20" height="90"/><rect x="798" y="176" width="26" height="54"/><rect x="830" y="160" width="16" height="70"/><rect x="852" y="190" width="22" height="40"/></g>
-					<path d="M0 250c180-30 400-20 600-10s420 10 580-6v146H0z" fill="#8c6236"/>
-					<path d="M0 300c220-20 500-14 700-4s360 4 480-6v90H0z" fill="#6d4826"/>
-					<!-- bridge -->
-					<g fill="#3c2814"><rect x="430" y="226" width="300" height="10"/><path d="M450 236v40M520 236v40M590 236v40M660 236v40M710 236v40" stroke="#3c2814" stroke-width="8"/></g>
-					<path d="M430 226q150-70 300 0" fill="none" stroke="#3c2814" stroke-width="5"/>
-					<!-- the doorway home -->
-					<ellipse cx="190" cy="220" rx="140" ry="130" fill="url(#a4door)"/>
-					<path d="M130 300V190a60 60 0 0 1 120 0v110z" fill="#123a22"/>
-					<path d="M146 300V196a44 44 0 0 1 88 0v104z" fill="#7cf09a" opacity=".85"/>
-					<g fill="#2b1a0c" style="--eye:#ffcf5a"><use href="#bot" x="560" y="250" width="34" height="56"/></g>
-					<g fill="#3a2410"><use href="#bot" x="170" y="236" width="40" height="66" style="--eye:#0b3a1e"/></g>
-					<g fill="#f5d9a6" opacity=".6"><circle cx="320" cy="120" r="3"/><circle cx="420" cy="80" r="2"/><circle cx="520" cy="150" r="2.5"/><circle cx="640" cy="100" r="2"/><circle cx="980" cy="210" r="3"/><circle cx="1080" cy="140" r="2"/><circle cx="1120" cy="260" r="2.5"/></g>
-				</svg>
-			</div>
-			<div class="act-head">
-				<span class="act-num" aria-hidden="true">4</span>
-				<h3 id="act4" class="display">back from the dead</h3>
-				<p>Episodes 10b to 13. The team wakes up in hell, meets a wizard they know, and comes back for their money.</p>
-			</div>
-			<ol class="chapters">
-				<li class="chapter reveal">
-					<div class="ch-top"><span class="ch-num">Episode 10b</span><span class="ch-map">mvm_ma_ep10b_4_tera</span></div>
-					<h4>afterlife</h4>
-					<p>Merasmus is surprised to see them, and short one spellbook that the Robot Spy stole. Pass his six trials and he will send them back. Modified by Teratorn.</p>
-					<blockquote>Merasmus: It's not even Halloween! Wait... is it?</blockquote>
+			<header class="act-head">
+				<span class="act-no" aria-hidden="true">04</span>
+				<div>
+					<h3 id="act4">Back from the dead</h3>
+					<p>Episodes 10b to 13</p>
+				</div>
+			</header>
+			<ol class="eps">
+				<li class="ep lead">
+					<img class="print" src="img/ep10b.webp" alt="Three prints of the underworld: a graveyard over lava and red caves" width="469" height="474" loading="lazy">
+					<div class="ep-text">
+						<p class="ep-no">Episode 10b <span>mvm_ma_ep10b_4_tera</span></p>
+						<h4>Afterlife</h4>
+						<p>Merasmus is surprised to see them, and short one spellbook that the Robot Spy stole. Clear his six trials and he will send them back.</p>
+						<q>Merasmus: It's not even Halloween! Wait... is it?</q>
+					</div>
 				</li>
-				<li class="chapter reveal">
-					<div class="ch-top"><span class="ch-num">Episode 11</span><span class="ch-map">mvm_ma_ep11_3</span></div>
-					<h4>we are back!</h4>
-					<p>Waking up in the garbage, the team fights through Titan Robots and Tinke to corner the Reaper Spy who took their money.</p>
-					<blockquote>Scout: You! THIEF! Give us back all our money!</blockquote>
+				<li class="ep">
+					<img src="img/ep11.webp" alt="Mercs in a dark warehouse" width="416" height="236" loading="lazy">
+					<div class="ep-text">
+						<p class="ep-no">Episode 11 <span>mvm_ma_ep11_3</span></p>
+						<h4>We Are Back!</h4>
+						<p>Waking up in the garbage, the team fights through Titan Robots and Tinke to corner the Reaper Spy who took their money.</p>
+						<q>Scout: You! THIEF! Give us back all our money!</q>
+					</div>
 				</li>
-				<li class="chapter reveal">
-					<div class="ch-top"><span class="ch-num">Episode 12</span><span class="ch-map">mvm_ma_ep12_3</span></div>
-					<h4>the rebel robot</h4>
-					<p>Metalgen turns RED's stolen money into power for one last fight. When he falls, the base starts to self-destruct, and the way out is by bumper car.</p>
-					<blockquote>Metalgen: And now I will turn this money... into my POWER!</blockquote>
+				<li class="ep">
+					<img src="img/ep12.webp" alt="RED mercs on a floor covered in money" width="416" height="236" loading="lazy">
+					<div class="ep-text">
+						<p class="ep-no">Episode 12 <span>mvm_ma_ep12_3</span></p>
+						<h4>The Rebel Robot</h4>
+						<p>Metalgen turns RED's stolen money into power for one last fight. When he falls, the base starts to self-destruct.</p>
+						<q>Metalgen: And now I will turn this money... into my POWER!</q>
+					</div>
 				</li>
-				<li class="chapter reveal">
-					<div class="ch-top"><span class="ch-num">Episode 12, parts 1 to 3</span><span class="ch-map">mvm_ma_ep12b1_3 to b3</span></div>
-					<h4>the radio</h4>
-					<p>A radio taken from Metalgen carries Gray's orders: some robots have betrayed him and must be destroyed at Mann City. The team decides to help them. Two short maps carry them on to Episode 13.</p>
-					<blockquote>Engineer: Reckon we take these bumper cars to Gray's main base.</blockquote>
+				<li class="ep">
+					<img src="img/ep12b1.webp" alt="Heavy driving a bumper car" width="416" height="236" loading="lazy">
+					<div class="ep-text">
+						<p class="ep-no">Episode 12, parts 1 to 3 <span>mvm_ma_ep12b1_3 to b3</span></p>
+						<h4>Out by bumper car</h4>
+						<p>A radio taken from Metalgen carries Gray's orders: some robots have betrayed him and must be destroyed at Mann City. The team decides to go and help them.</p>
+						<q>Engineer: Reckon we take these bumper cars to Gray's main base.</q>
+					</div>
 				</li>
-				<li class="chapter reveal">
-					<div class="ch-top"><span class="ch-num">Episode 13</span><span class="ch-map">mvm_ma_ep13_3</span></div>
-					<h4>dust</h4>
-					<p>Over dusty ground, across a bridge and up on grappling hooks, the team pushes toward Mann City through elite robots and Titans. Maha blocks the last stretch.</p>
-					<blockquote>Maha: MahaMahaMaha!</blockquote>
+				<li class="ep">
+					<img src="img/ep13.webp" alt="A Sniper with a grappling hook in a canyon" width="416" height="236" loading="lazy">
+					<div class="ep-text">
+						<p class="ep-no">Episode 13 <span>mvm_ma_ep13_3</span></p>
+						<h4>Dust</h4>
+						<p>Over dusty ground, across a bridge and up on grappling hooks, the team pushes toward Mann City through elite robots and Titans. Maha blocks the last stretch.</p>
+						<q>Maha: MahaMahaMaha!</q>
+					</div>
 				</li>
 			</ol>
 		</div>
 	</article>
 
-	<!-- Act 5 -->
-	<article class="act" data-act="5" aria-labelledby="act5">
+	<article class="act a5" aria-labelledby="act5">
 		<div class="wrap">
-			<div class="act-art reveal" aria-hidden="true">
-				<svg viewBox="0 0 1180 380" preserveAspectRatio="xMidYMid slice">
-					<defs>
-						<linearGradient id="a5sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120a14"/><stop offset=".7" stop-color="#3a1418"/><stop offset="1" stop-color="#8f2a24"/></linearGradient>
-						<linearGradient id="a5spot" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff8a7a" stop-opacity=".5"/><stop offset="1" stop-color="#ff8a7a" stop-opacity="0"/></linearGradient>
-					</defs>
-					<rect width="1180" height="380" fill="url(#a5sky)"/>
-					<polygon class="beam" points="420,300 330,0 430,0 432,300" fill="url(#a5spot)"/>
-					<polygon class="beam b2" points="760,300 760,0 860,0 772,300" fill="url(#a5spot)"/>
-					<g fill="#1d0e14">
-						<rect x="0" y="200" width="70" height="180"/><rect x="80" y="160" width="60" height="220"/><rect x="150" y="220" width="90" height="160"/><rect x="250" y="180" width="54" height="200"/><rect x="310" y="230" width="80" height="150"/>
-						<rect x="790" y="210" width="70" height="170"/><rect x="870" y="170" width="60" height="210"/><rect x="940" y="230" width="90" height="150"/><rect x="1040" y="190" width="60" height="190"/><rect x="1110" y="240" width="70" height="140"/>
-					</g>
-					<g fill="#ff8a5a" opacity=".7"><rect x="94" y="180" width="8" height="8"/><rect x="114" y="210" width="8" height="8"/><rect x="264" y="200" width="8" height="8"/><rect x="884" y="190" width="8" height="8"/><rect x="1054" y="220" width="8" height="8"/><rect x="170" y="250" width="8" height="8"/><rect x="960" y="260" width="8" height="8"/></g>
-					<!-- Gray's tower -->
-					<g fill="#0c070b">
-						<path d="M520 380V120l70-70 70 70v260z"/>
-						<rect x="584" y="10" width="12" height="44"/>
-						<rect x="470" y="300" width="240" height="80"/>
-					</g>
-					<rect class="eye" x="556" y="130" width="68" height="16" rx="8" fill="#ff5a4e"/>
-					<g fill="#ff5a4e" opacity=".55"><rect x="546" y="190" width="14" height="8"/><rect x="620" y="190" width="14" height="8"/><rect x="546" y="230" width="14" height="8"/><rect x="620" y="250" width="14" height="8"/></g>
-					<path d="M0 340c300-14 880-14 1180 0v40H0z" fill="#090408"/>
-					<g fill="#06030a" style="--eye:#7fc6ff">
-						<use href="#bot" x="400" y="268" width="50" height="84"/>
-						<use href="#bot" x="460" y="278" width="44" height="74"/>
-						<use href="#bot" x="690" y="272" width="48" height="80"/>
-					</g>
-				</svg>
-			</div>
-			<div class="act-head">
-				<span class="act-num" aria-hidden="true">5</span>
-				<h3 id="act5" class="display">mann city</h3>
-				<p>Episodes 14 to 16b. The last rebel robots make their stand in Mann City, and Gray waits at the top.</p>
-			</div>
-			<ol class="chapters">
-				<li class="chapter reveal">
-					<div class="ch-top"><span class="ch-num">Episode 14</span><span class="ch-map">mvm_ma_ep14_3_fix3</span></div>
-					<h4>welcome to mann city</h4>
-					<p>Zone C holds the last three rebel robots: a Robot Soldier, a Robot Sniper and a Robot Scout. Their missions run through a battleship, a potion and stolen plans for the gate to Zone B.</p>
-					<blockquote>Heavy: Do not worry! We crushed over 9000 robots. Let us go!</blockquote>
+			<header class="act-head">
+				<span class="act-no" aria-hidden="true">05</span>
+				<div>
+					<h3 id="act5">Mann City</h3>
+					<p>Episodes 14 to 16b</p>
+				</div>
+			</header>
+			<ol class="eps">
+				<li class="ep lead">
+					<img src="img/ep14.webp" alt="Soldier looking over Mann City at night" width="416" height="236" loading="lazy">
+					<div class="ep-text">
+						<p class="ep-no">Episode 14 <span>mvm_ma_ep14_3_fix3</span></p>
+						<h4>Welcome to Mann City</h4>
+						<p>Zone C holds the last three rebel robots: a Robot Soldier, a Robot Sniper and a Robot Scout. Their missions run through a battleship, a potion and stolen plans for the gate to Zone B.</p>
+						<q>Heavy: Do not worry! We crushed over 9000 robots. Let us go!</q>
+					</div>
 				</li>
-				<li class="chapter reveal">
-					<div class="ch-top"><span class="ch-num">Episode 15</span><span class="ch-map">mvm_ma_ep15_3_fix</span></div>
-					<h4>the way to the main base</h4>
-					<p>In Zone B, the rebel Robot Soldier needs his teleporter to work for humans. Outposts, a tank convoy, four portals and a prison break later, he stays behind to keep it running.</p>
-					<blockquote>Robot Sniper: HOLY CRAP! TANKS! I SEE TANKS!</blockquote>
+				<li class="ep">
+					<img src="img/ep15.webp" alt="A Robot Spy and a Sniper on a rooftop at dusk" width="416" height="236" loading="lazy">
+					<div class="ep-text">
+						<p class="ep-no">Episode 15 <span>mvm_ma_ep15_3_fix</span></p>
+						<h4>The Way to the Main Base</h4>
+						<p>In Zone B, the rebel Robot Soldier needs his teleporter to work for humans. Outposts, a tank convoy, four portals and a prison break later, he stays behind to keep it running.</p>
+						<q>Robot Sniper: HOLY CRAP! TANKS! I SEE TANKS!</q>
+					</div>
 				</li>
-				<li class="chapter reveal">
-					<div class="ch-top"><span class="ch-num">Episode 16</span><span class="ch-map">mvm_ma_ep16_3</span></div>
-					<h4>final fight!</h4>
-					<p>Gray's main base, and not a robot in sight. Gray greets the team and sets his trials: jammed doors, locked doors and three controllers held at once.</p>
-					<blockquote>Spy: We are here to defeat you, you moron. Prepare yourself.</blockquote>
+				<li class="ep">
+					<img src="img/ep16.webp" alt="The team in a dark hall full of spikes" width="416" height="236" loading="lazy">
+					<div class="ep-text">
+						<p class="ep-no">Episode 16 <span>mvm_ma_ep16_3</span></p>
+						<h4>Final Fight!</h4>
+						<p>Gray's main base, and not a robot in sight. Gray greets the team and sets his trials: jammed doors, locked doors and three controllers held at once.</p>
+						<q>Spy: We are here to defeat you, you moron. Prepare yourself.</q>
+					</div>
 				</li>
-				<li class="chapter reveal">
-					<div class="ch-top"><span class="ch-num">Episode 16b</span><span class="ch-map">mvm_ma_ep16b_3</span></div>
-					<h4>the gray arena</h4>
-					<p>One last test: five rounds of robots against humans, hosted by an Announcer. Win, and the elevator goes up to Gray himself.</p>
-					<blockquote>Gray: I will even add a 10th class to the game! Still not interested?</blockquote>
+				<li class="ep">
+					<img src="img/ep16b.webp" alt="Heavy facing a robot in a lit corridor" width="416" height="236" loading="lazy">
+					<div class="ep-text">
+						<p class="ep-no">Episode 16b <span>mvm_ma_ep16b_3</span></p>
+						<h4>The Gray Arena</h4>
+						<p>One last test: rounds of robots against humans, hosted by an Announcer. Win, and the elevator goes up to Gray himself.</p>
+						<q>Gray: I will even add a 10th class to the game! Still not interested?</q>
+					</div>
 				</li>
 			</ol>
 		</div>
 	</article>
 </section>
 
-<section id="voices" class="block voices" aria-labelledby="voices-title">
+<section id="reapers" class="reapers" aria-labelledby="reapers-title">
 	<div class="wrap">
-		<div class="reveal">
-			<span class="kicker">the cast</span>
-			<h2 id="voices-title" class="display">everyone sounds like themselves</h2>
-			<p class="lede">The style guide gives each class a light touch of their own voice, drawn from the Meet the Team films, the official comics and the wider TF2 story. Every line still has to read clearly to someone whose first language is not English.</p>
-		</div>
-		<div class="chips" role="tablist" aria-label="Pick a character" data-chips>
-			<button type="button" role="tab" data-voice="scout">Scout</button>
-			<button type="button" role="tab" data-voice="soldier">Soldier</button>
-			<button type="button" role="tab" data-voice="pyro">Pyro</button>
-			<button type="button" role="tab" data-voice="demoman">Demoman</button>
-			<button type="button" role="tab" data-voice="heavy">Heavy</button>
-			<button type="button" role="tab" data-voice="engineer">Engineer</button>
-			<button type="button" role="tab" data-voice="medic">Medic</button>
-			<button type="button" role="tab" data-voice="sniper">Sniper</button>
-			<button type="button" role="tab" data-voice="spy">Spy</button>
-			<button type="button" role="tab" data-voice="gray">Gray Mann</button>
-			<button type="button" role="tab" data-voice="merasmus">Merasmus</button>
-		</div>
-		<div class="voice-card" role="tabpanel" aria-live="polite" data-voice-card>
-			<div class="who">
-				<h3 class="display" data-v-name>Heavy</h3>
-				<span class="label">how they sound</span>
-				<p data-v-sound>Short, blunt, drops little words.</p>
-				<span class="label">who they are</span>
-				<p data-v-who>Softer-spoken and smarter than he looks. Loves his minigun Sasha and his sandvich.</p>
-			</div>
+		<div class="reapers-head">
+			<img class="skull" src="img/reaper.webp" alt="" width="64" height="64">
 			<div>
-				<span class="label">in the maps</span>
-				<p class="said" data-v-line>Heavy: No. You lost. Heavy is real Heavy. Now, sandvich.</p>
-				<p class="where" data-v-map>From mvm_ma_ep8_3</p>
+				<p class="kicker">The robots</p>
+				<h2 id="reapers-title">The Reapers</h2>
+				<p class="lede">Gray Mann's elite. Each one is a giant with its own name, its own weapons and a boss fight of its own.</p>
+				<q class="said">Robot Sniper: In the Gray Arena... where robots fight... each Reaper is the champion of its class...</q>
 			</div>
 		</div>
-	</div>
-</section>
-
-<section class="block how" aria-labelledby="how-title">
-	<div class="wrap">
-		<div class="reveal">
-			<span class="kicker">how it works</span>
-			<h2 id="how-title" class="display">not one map was touched</h2>
-			<p class="lede">Each map has one cfg file. Every line pairs a text entity in the map with the words it should show. When a round starts, the server plugin finds each game_text and game_text_tf entity, looks up its key and swaps the text.</p>
-		</div>
-		<div class="cfg reveal" aria-label="One line from mvm_ma_ep1_3_1.cfg">
-			<span class="key">t_scd_e_96458</span>
-			<span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
-			<span class="val">Sniper: Over here, everyone! Found the door!</span>
-		</div>
-		<div class="cfg-notes">
-			<div class="reveal"><b>updated</b><p>The rewritten subtitles. These are the files servers load.</p></div>
-			<div class="reveal"><b>original</b><p>The text exactly as it ships in the maps. Kept for reference, never edited. When the two disagree on meaning, the original wins.</p></div>
-			<div class="reveal"><b>your server</b><p>Copy the files from Updated into addons/sourcemod/configs/maps_translation. The file name must match the map name, and a plugin has to apply them.</p></div>
-		</div>
-	</div>
-</section>
-
-<section id="help" class="block help" aria-labelledby="help-title">
-	<div class="wrap">
-		<div class="reveal">
-			<span class="kicker">help improve them</span>
-			<h2 id="help-title" class="display">a line sounds off?</h2>
-			<p class="lede">A typo, a line that does not fit the class, or one that does not match what happens on screen. Every pull request is reviewed.</p>
-		</div>
-		<ol class="steps">
-			<li class="reveal"><h3>fork the repo</h3><p>Make your own copy and edit the files in Updated. Change only the text, never the key.</p><a class="go" href="https://github.com/TitanTF/Machine-Attacks-Subtitles/fork">fork on GitHub</a></li>
-			<li class="reveal"><h3>read the style guide</h3><p>The rules every line follows, and how each class talks.</p><a class="go" href="https://github.com/TitanTF/Machine-Attacks-Subtitles/blob/master/STYLE.md">open the style guide</a></li>
-			<li class="reveal"><h3>run the checker</h3><p>Run node scripts/check.mjs from the repo root, or the same with bun. It catches changed keys, lines that are too long and characters the game cannot show.</p><a class="go" href="https://github.com/TitanTF/Machine-Attacks-Subtitles/blob/master/scripts/check.mjs">see the checker</a></li>
-			<li class="reveal"><h3>open a pull request</h3><p>Send it in. A pull request that fails the check will not be merged, so run it first.</p><a class="go" href="https://github.com/TitanTF/Machine-Attacks-Subtitles/pulls">pull requests</a></li>
+		<ol class="roster">
+			<li style="--hp:25%"><span class="r-name">Cymanic</span><span class="r-meta"><b>Soldier</b> 10,000 health <i>Episode 4</i></span><span class="r-bar" aria-hidden="true"></span><q>My name is Cymanic, and I will destroy you all!</q></li>
+			<li style="--hp:25%"><span class="r-name">Jakete</span><span class="r-meta"><b>Scout</b> 10,000 health <i>Episode 4</i></span><span class="r-bar" aria-hidden="true"></span><q>I am Jakete, a member of Reaper. And I will be the one to stop you!</q></li>
+			<li style="--hp:50%"><span class="r-name">Bannai</span><span class="r-meta"><b>Demoman</b> 20,000 health <i>Episode 6</i></span><span class="r-bar" aria-hidden="true"></span><q>Hahahaha! Come on, humans! Let's have some fun!</q></li>
+			<li style="--hp:62.5%"><span class="r-name">Duvada</span><span class="r-meta"><b>Sniper</b> 25,000 health <i>Episode 7</i></span><span class="r-bar" aria-hidden="true"></span><q>Have fun with my pets, AND my jars of piss!</q></li>
+			<li style="--hp:100%"><span class="r-name">Spencer</span><span class="r-meta"><b>Heavy</b> 40,000 health <i>Episode 8</i></span><span class="r-bar" aria-hidden="true"></span><q>Shut up, fake Heavy! I am the real Heavy!</q></li>
+			<li style="--hp:62.5%"><span class="r-name">KrizaUba</span><span class="r-meta"><b>Medic</b> 25,000 health <i>Episode 10</i></span><span class="r-bar" aria-hidden="true"></span><q>You killed Spencer, my best friend. You will pay for that!</q></li>
+			<li style="--hp:75%"><span class="r-name">Tinke</span><span class="r-meta"><b>Engineer</b> 30,000 health <i>Episode 11</i></span><span class="r-bar" aria-hidden="true"></span><q>Noobs! You will never get past me!</q></li>
+			<li style="--hp:75%"><span class="r-name">Metalgen</span><span class="r-meta"><b>Spy</b> 30,000 health <i>Episode 12</i></span><span class="r-bar" aria-hidden="true"></span><q>WHAT? How is this possible? I was sure I killed you all!</q></li>
+			<li style="--hp:75%"><span class="r-name">Maha</span><span class="r-meta"><b>Pyro</b> 30,000 health <i>Episode 13</i></span><span class="r-bar" aria-hidden="true"></span><q>Maaaahaaaa!</q></li>
 		</ol>
-		<div class="rules reveal">
-			<h3>the hard rules</h3>
-			<ul>
-				<li>Never touch a key</li>
-				<li>Keep every line, in order</li>
-				<li>255 bytes at most per line</li>
-				<li>Plain ASCII only</li>
-				<li>No double quotes inside a line</li>
-				<li>No em dashes or en dashes</li>
-				<li>Write 75%, never 75%%</li>
-				<li>Leave counters and robot language alone</li>
-			</ul>
+		<div class="after">
+			<p><b>And after them.</b> Episode 15 sends eight more Reaper Robots. The strongest is the Champion, a Heavy with 200,000 health. When a Reaper dies, Gray chooses the strongest robot to take its place.</p>
+			<p><b>Titan Robots.</b> From Episode 10 on, Titans walk in with 50,000 health as a Soldier, Demoman, Heavy or Pyro, and 30,000 as a Scout, Sniper or Medic.</p>
 		</div>
 	</div>
 </section>
 
-<section class="block gear" aria-labelledby="gear-title">
+<section class="inside" aria-labelledby="inside-title">
 	<div class="wrap">
-		<div class="reveal">
-			<span class="kicker">play it better</span>
-			<h2 id="gear-title" class="display">made for these maps</h2>
-			<p class="lede">Community downloads that fit Machine Attacks.</p>
+		<div class="inside-head">
+			<p class="kicker">Inside the maps</p>
+			<h2 id="inside-title">Notes left on the walls</h2>
+			<p class="lede">The maps carry their own signs, hand-drawn plans and rule boards. On top of the robots, Machine Attacks builds bonus rooms, class bonuses, job and level bonuses and a nuclear bonus into its maps, plus premium upgrades.</p>
 		</div>
-		<div class="gear-list">
-			<a class="gear-item reveal" href="https://gamebanana.com/mods/425789">
-				<h3>enhanced mvm upgrade hud</h3>
-				<p>The upgrade HUD to use on Machine Attacks now. Room for the long upgrade lists of the newer maps, in a classic TF2 look or a Machine Attacks look. Made by kamuixmod.</p>
-				<span class="go">GameBanana</span>
-			</a>
-			<a class="gear-item reveal" href="https://gamebanana.com/mods/395747">
-				<h3>particle reduction mod</h3>
-				<p>Cuts the particle effects in Machine Attacks for better performance.</p>
-				<span class="go">GameBanana</span>
-			</a>
-			<a class="gear-item reveal" href="https://titan.tf/downloads">
-				<h3>titan.tf downloads</h3>
-				<p>More HUDs, mods and packs from the titan.tf community, all in one place.</p>
-				<span class="go">titan.tf</span>
-			</a>
+		<div class="board">
+			<figure class="note n1"><img src="img/sign-mann-city.webp" alt="Hand-drawn plan of a city zone with Town A, Farm, Castle, Town B and the gate to Zone B" width="512" height="512" loading="lazy"><figcaption>Zone C of Mann City, drawn by hand. Episode 14.</figcaption></figure>
+			<figure class="note n2"><img src="img/sign-enhance.webp" alt="Class Enhance Bonus board listing a bonus for each of the nine classes" width="640" height="640" loading="lazy"><figcaption>The Class Enhance Bonus board, one perk per class.</figcaption></figure>
+			<figure class="note n3"><img src="img/sign-bumper.webp" alt="Two bumper cars, red and blue, with To drive and To stop" width="640" height="396" loading="lazy"><figcaption>How to drive a bumper car.</figcaption></figure>
+			<figure class="note n4"><img src="img/sign-zone-b.webp" alt="Hand-drawn plan of Zone B with Town A, Town B, Base, Park, Church and Prison" width="512" height="512" loading="lazy"><figcaption>Zone B, with the prison. Episode 15.</figcaption></figure>
+			<figure class="note n5"><img src="img/sign-restart.webp" alt="Sign reading Come here for 6 peoples to restart the mission" width="512" height="512" loading="lazy"><figcaption>The restart room in the later maps.</figcaption></figure>
+			<figure class="note n6"><img src="img/sign-elevator.webp" alt="Elevator Serial sign with a code of slashes and crosses" width="512" height="512" loading="lazy"><figcaption>An elevator serial. Episode 16.</figcaption></figure>
+			<figure class="note n7"><img src="img/sign-protect.webp" alt="Sign reading Protect This!" width="512" height="512" loading="lazy"><figcaption>Episode 15.</figcaption></figure>
 		</div>
+		<ul class="pickups" aria-label="Bonus lines from Episode 1">
+			<li>You are a giant for 180 seconds</li>
+			<li>You found a pile of money!</li>
+			<li>You got a 75% dodge chance and became a spawn point</li>
+			<li>You got every Soldier banner buff</li>
+		</ul>
 	</div>
 </section>
 
-<section class="block credits" aria-labelledby="credits-title">
-	<div class="wrap reveal">
-		<span class="kicker" style="color:#ffd2a0">credits</span>
-		<h2 id="credits-title" class="display">the people behind it</h2>
-		<p class="lede">Machine Attacks is redmyclan's campaign. The rewrite is a community effort.</p>
-		<ul class="names">
-			<li>redmyclan<small>made Machine Attacks</small></li>
-			<li>Teratorn<small>modified Episode 10b</small></li>
-			<li>the titan.tf team<small>subtitle fixes</small></li>
-			<li>fk456</li>
-			<li>Ah_Roon</li>
-			<li>Realswitzer</li>
-			<li>everyone who sent a pull request</li>
+<section id="maps" class="maps" aria-labelledby="maps-title">
+	<div class="wrap">
+		<div class="maps-head">
+			<p class="kicker">The maps</p>
+			<h2 id="maps-title">All 21, in order</h2>
+			<p class="lede">Most maps are one long wave that the story plays out in. Episode 8 is the exception, with ten. Numbers come from each map's mission file.</p>
+		</div>
+		<table class="maplist">
+			<thead><tr><th scope="col">Episode</th><th scope="col">Title</th><th scope="col">Map</th><th scope="col">Waves</th><th scope="col">Starting cash</th></tr></thead>
+			<tbody>
+				<tr><td>1</td><th scope="row">Machine Attacks</th><td>mvm_ma_ep1_3_1</td><td>1</td><td>$2,000</td></tr>
+				<tr><td>2</td><th scope="row">Escape</th><td>mvm_ma_ep2_3_1</td><td>1</td><td>$2,500</td></tr>
+				<tr><td>3</td><th scope="row">To a New Place</th><td>mvm_ma_ep3_3</td><td>1</td><td>$2,500</td></tr>
+				<tr><td>4</td><th scope="row">Reaper</th><td>mvm_ma_ep4_3_1</td><td>1</td><td>$2,500</td></tr>
+				<tr><td>5</td><th scope="row">Into the Deep</th><td>mvm_ma_ep5_3</td><td>1</td><td>$3,000</td></tr>
+				<tr><td>6</td><th scope="row">The Mastermind</th><td>mvm_ma_ep6_3</td><td>1</td><td>$3,000</td></tr>
+				<tr><td>7</td><th scope="row">The Trial</th><td>mvm_ma_ep7_3</td><td>1</td><td>$3,500</td></tr>
+				<tr><td>8</td><th scope="row">The Waves</th><td>mvm_ma_ep8_3</td><td>10</td><td>$4,000</td></tr>
+				<tr><td>9</td><th scope="row">The Battle Ships</th><td>mvm_ma_ep9_3</td><td>1</td><td>$4,500</td></tr>
+				<tr><td>10</td><th scope="row">Death Ahead</th><td>mvm_ma_ep10_3</td><td>1</td><td>$4,500</td></tr>
+				<tr><td>10b</td><th scope="row">Afterlife</th><td>mvm_ma_ep10b_4_tera</td><td>1</td><td>$4,000</td></tr>
+				<tr><td>11</td><th scope="row">We Are Back!</th><td>mvm_ma_ep11_3</td><td>1</td><td>$2,500</td></tr>
+				<tr><td>12</td><th scope="row">The Rebel Robot</th><td>mvm_ma_ep12_3</td><td>1</td><td>$8,000</td></tr>
+				<tr><td>12, part 1</td><th scope="row">No title card</th><td>mvm_ma_ep12b1_3</td><td>1</td><td>$3,000</td></tr>
+				<tr><td>12, part 2</td><th scope="row">No title card</th><td>mvm_ma_ep12b2_3</td><td>1</td><td>$3,000</td></tr>
+				<tr><td>12, part 3</td><th scope="row">No title card</th><td>mvm_ma_ep12b3_3</td><td>1</td><td>$3,000</td></tr>
+				<tr><td>13</td><th scope="row">Dust</th><td>mvm_ma_ep13_3</td><td>1</td><td>$5,000</td></tr>
+				<tr><td>14</td><th scope="row">Welcome to Mann City</th><td>mvm_ma_ep14_3_fix3</td><td>1</td><td>$5,000</td></tr>
+				<tr><td>15</td><th scope="row">The Way to the Main Base</th><td>mvm_ma_ep15_3_fix</td><td>1</td><td>$5,000</td></tr>
+				<tr><td>16</td><th scope="row">Final Fight!</th><td>mvm_ma_ep16_3</td><td>1</td><td>$5,000</td></tr>
+				<tr><td>16b</td><th scope="row">No title card</th><td>mvm_ma_ep16b_3</td><td>1</td><td>$5,000</td></tr>
+			</tbody>
+		</table>
+	</div>
+</section>
+
+<section id="play" class="play" aria-labelledby="play-title">
+	<div class="wrap play-in">
+		<div>
+			<p class="kicker">How to play</p>
+			<h2 id="play-title">Bring five friends</h2>
+		</div>
+		<ol class="how">
+			<li><h3>It needs a server</h3><p>Machine Attacks is played on a Team Fortress 2 community server that runs the maps and their mission files. The maps download when you join, like any community map.</p></li>
+			<li><h3>Get the upgrade HUD</h3><p>The maps sell premium upgrades, and a sign in the maps tells you to install the Premium Upgrade HUD into your tf/custom folder first. The Enhanced MvM Upgrade HUD is a newer option made to work with Machine Attacks.</p>
+				<p class="links"><a href="https://gamebanana.com/guis/31376">Premium Upgrade HUD for MA</a> <a href="https://gamebanana.com/mods/425789">Enhanced MvM Upgrade HUD</a></p></li>
+			<li><h3>Play it in order</h3><p>Start at Episode 1. The story only makes sense front to back, and each map picks up where the last one ended.</p></li>
+		</ol>
+	</div>
+</section>
+
+<section class="subs" aria-labelledby="subs-title">
+	<div class="wrap subs-in">
+		<h2 id="subs-title">Clearer subtitles</h2>
+		<p>The on-screen lines have been rewritten so the story reads clearly and every class sounds like themselves, without changing a single map. Servers can load them, and anyone can suggest a fix.</p>
+		<a class="btn" href="https://github.com/TitanTF/Machine-Attacks-Subtitles">Subtitles on GitHub</a>
+	</div>
+</section>
+
+<section class="credits" aria-labelledby="credits-title">
+	<div class="wrap credits-in">
+		<h2 id="credits-title">Credits</h2>
+		<ul>
+			<li><b>redmyclan</b> made Machine Attacks.</li>
+			<li><b>Teratorn</b> modified Episode 10b.</li>
+			<li>Screenshots, signs and the logo on this page come from the map files.</li>
+			<li>Subtitle rewrite by the titan.tf team, fk456, Ah_Roon, Realswitzer and everyone who sent a pull request.</li>
 		</ul>
 	</div>
 </section>
 
 </main>
 
-<footer>
-	<div class="wrap">
-		<span>Machine Attacks Subtitles, a titan.tf community project. Team Fortress 2 is a trademark of Valve Corporation.</span>
+<footer class="foot">
+	<div class="wrap foot-in">
+		<p>A titan.tf community page. Team Fortress 2 is a trademark of Valve Corporation.</p>
 		<nav aria-label="Links">
 			<a href="https://titan.tf">titan.tf</a>
 			<a href="https://github.com/TitanTF/Machine-Attacks-Subtitles">GitHub</a>
-			<a href="https://github.com/TitanTF/Machine-Attacks-Subtitles/blob/master/STYLE.md">style guide</a>
-			<a href="https://titan.tf/downloads">downloads</a>
 		</nav>
 	</div>
 </footer>
