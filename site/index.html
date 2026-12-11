@@ -61,7 +61,6 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/Tektur-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/PixelifySans-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/HankenGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/shots/ep9-00-1920.webp" imagesrcset="img/shots/ep9-00-640.webp 640w, img/shots/ep9-00-1200.webp 1200w, img/shots/ep9-00-1920.webp 1920w" imagesizes="(max-width: 720px) 300vw, 100vw">
 <link rel="stylesheet" href="style.css">
@@ -142,7 +141,7 @@
 	</div>
 </section>
 
-<section class="numbers" aria-label="Machine Attacks in numbers">
+<section class="numbers torn-tb" aria-label="Machine Attacks in numbers">
 	<dl class="wrap facts">
 		<div><dt><span class="f-ic" aria-hidden="true"><img src="img/mvm/mvm.webp" alt="" width="105" height="92" loading="lazy" decoding="async"></span><span class="ma-count" style="--c:21"><span>21</span></span></dt><dd>maps, Episode 1 to 16b</dd></div>
 		<div><dt><span class="f-ic" aria-hidden="true"><img src="img/mvm/scout.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><img src="img/mvm/soldier.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><img src="img/mvm/pyro.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><img src="img/mvm/demoman.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><img src="img/mvm/heavy.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><img src="img/mvm/engineer.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><img src="img/mvm/medic.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><img src="img/mvm/sniper.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><img src="img/mvm/spy.webp" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="ma-count" style="--c:9"><span>9</span></span></dt><dd>Reapers, one for each class</dd></div>
@@ -160,6 +159,7 @@
 		<div><dt><span class="f-ic" aria-hidden="true"><img src="img/mvm/heavy.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><img src="img/mvm/soldier.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><img src="img/mvm/buster.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><img src="img/mvm/tank.webp" alt="" width="64" height="64" loading="lazy" decoding="async"></span>87.7M</dt><dd>robots destroyed by titan.tf players</dd></div>
 		<div><dt><span class="f-ic" aria-hidden="true"><img src="img/mvm/dead.webp" alt="" width="64" height="64" loading="lazy" decoding="async"></span>2.6M</dt><dd>times a robot took a player down</dd></div>
 	</dl>
+	<img class="num-cut" src="img/cut/giantsoldier.webp" alt="" width="453" height="767" loading="lazy" decoding="async">
 </section>
 
 <section id="story" class="story" aria-labelledby="story-title">
@@ -805,6 +805,7 @@
 				<p class="room-n">Class Enhance Bonus</p>
 				<h3 id="classes-title">Every class gets a perk</h3>
 				<p>A board in the maps hands out one bonus to each class. You get the one for the class you play. It lasts until you die, then cools down for 4 minutes.</p>
+				<img class="board" src="img/sign-enhance.webp" alt="The Class Enhance Bonus board from the maps, with one perk for each class" width="640" height="640" loading="lazy" decoding="async">
 			</div>
 		<div class="picker" data-picker>
 			<div class="picks" role="tablist" aria-label="Classes">
@@ -986,11 +987,14 @@
 	</div>
 </section>
 
-<section id="play" class="play" aria-labelledby="play-title">
+<section id="play" class="play torn-t" aria-labelledby="play-title">
 	<div class="wrap">
 		<div class="play-head">
-			<p class="kicker">How to play</p>
-			<h2 id="play-title">Bring five friends</h2>
+			<div>
+				<p class="kicker">How to play</p>
+				<h2 id="play-title">Bring five friends</h2>
+			</div>
+			<img class="play-sign" src="img/sign-restart.webp" alt="A sign from the maps: come here for 6 peoples to restart the mission" width="512" height="512" loading="lazy" decoding="async">
 		</div>
 		<ol class="how">
 			<li><h3>Get the maps</h3><p>hamn's new versions of all 21 maps are on GameBanana, one page per episode. There is no single pack, so use each episode's Download button.</p>
@@ -1005,7 +1009,7 @@
 	</div>
 </section>
 
-<section class="subs" aria-labelledby="subs-title">
+<section class="subs torn-tb" aria-labelledby="subs-title">
 	<div class="wrap subs-in">
 		<h2 id="subs-title">Clearer subtitles</h2>
 		<p>Every on-screen line rewritten so the story reads clearly, with no map changed.</p>
@@ -1021,7 +1025,7 @@
 			<li><a href="https://www.youtube.com/@SoggyFlaps">Soggy Flaps</a> and <a href="https://www.youtube.com/@volette1361">Volette1</a> made the playthrough videos linked from each episode.</li>
 			<li><b>Teratorn</b> modified Episode 10b.</li>
 			<li>The map screenshots are from <a href="https://gamebanana.com/members/1567028">hamn</a>'s new versions of the maps <a href="https://gamebanana.com/mods/342972">on GameBanana</a>.</li>
-			<li>Class portraits and the logo come from the map files. Robots and hats are Team Fortress 2's own, dressed and counted from each mission file.</li>
+			<li>Class portraits, the signs and the logo come from the map files. Robots and hats are Team Fortress 2's own, dressed and counted from each mission file.</li>
 			<li>Subtitle rewrite by the <a href="https://titan.tf">titan.tf</a> team, <a href="https://github.com/fk456">fk456</a>, <a href="https://github.com/RoonMoonlight">Ah_Roon</a>, <a href="https://github.com/Realswitzer">Realswitzer</a> and everyone who sent a pull request.</li>
 		</ul>
 	</div>
