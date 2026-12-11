@@ -60,12 +60,17 @@ body {
 	/* The landing is a poster, not a document: no text highlighting on drag or double click */
 	-webkit-user-select: none;
 	user-select: none;
+	/* No lone last word anywhere: lists, numbers, quotes and captions too, not only paragraphs */
+	text-wrap: pretty;
 }
 input, textarea, [contenteditable] { -webkit-user-select: text; user-select: text; }
 img { display: block; max-width: 100%; height: auto; -webkit-user-drag: none; }
 a { color: inherit; }
 h1, h2, h3, h4 { margin: 0; font-family: var(--display); text-wrap: balance; }
-p { margin: 0; text-wrap: pretty; }
+p { margin: 0; }
+/* Short lines read as one thought: split them into even lines, like the game's own captions */
+.gametext, dd, dt, figcaption, q, b { text-wrap: balance; }
+.nobr { white-space: nowrap; }
 q { quotes: none; }
 :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 3px; }
 ::selection { background: var(--amber); color: var(--ink); }
