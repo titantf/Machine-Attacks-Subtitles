@@ -528,11 +528,14 @@ h2 {
 .giants li:nth-child(4) { --g: #1f3d34; }
 .giants li:nth-child(5) { --g: #5a2d14; }
 .giants li:nth-child(6) { --g: #2b3642; }
+.giants li.final { --g: #3b3f46; grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(20px, 3vw, 48px); align-content: end; }
+.giants li.final img { grid-row: 1 / span 3; height: 360px; margin: -120px 0 0; }
+.giants li.final > :not(img) { grid-column: 2; max-width: 62ch; }
 .giants img { height: 320px; width: auto; max-width: 100%; object-fit: contain; object-position: 50% 100%; margin: -96px auto 6px; filter: drop-shadow(0 10px 0 rgba(0, 0, 0, .22)); transition: scale .3s ease; transform-origin: 50% 100%; }
 .giants li:hover img { scale: 1.05; }
 .g-tag { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font: 700 13px/1 var(--display); text-transform: uppercase; letter-spacing: .05em; }
 .g-tag > span { color: var(--amber); }
-.g-tag b { color: #fff; font-size: 26px; font-weight: 900; }
+.g-tag b { color: #fff; font-size: 26px; font-weight: 900; white-space: nowrap; }
 .g-tag b::after { content: " HP"; font-size: 12px; color: rgba(255, 255, 255, .7); }
 .giants h4 { font: 900 clamp(24px, 2.5vw, 34px)/1 var(--display); text-transform: uppercase; }
 .giants p:last-child { color: rgba(255, 255, 255, .82); font-size: 15.5px; line-height: 1.5; }
@@ -749,6 +752,9 @@ h2 {
 	.giants { grid-template-columns: minmax(0, 1fr); }
 	.giants li { margin-top: 96px; }
 	.giants img { height: 260px; margin-top: -80px; }
+	.giants li.final { grid-template-columns: minmax(0, 1fr); }
+	.giants li.final img { grid-row: auto; height: 260px; margin: -80px auto 6px; }
+	.giants li.final > :not(img) { grid-column: 1; }
 	.perks { grid-template-columns: minmax(0, 1fr); }
 	.picker.js .picks { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 	.picker.js .perk.on { grid-template-columns: 84px minmax(0, 1fr); min-height: 0; }
