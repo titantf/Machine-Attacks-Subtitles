@@ -62,7 +62,7 @@ body {
 	user-select: none;
 }
 input, textarea, [contenteditable] { -webkit-user-select: text; user-select: text; }
-img { display: block; max-width: 100%; height: auto; }
+img { display: block; max-width: 100%; height: auto; -webkit-user-drag: none; }
 a { color: inherit; }
 h1, h2, h3, h4 { margin: 0; font-family: var(--display); text-wrap: balance; }
 p { margin: 0; text-wrap: pretty; }

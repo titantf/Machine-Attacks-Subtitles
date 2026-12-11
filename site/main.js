@@ -1,3 +1,9 @@
+// Pictures stay put: dragging one does not lift a ghost copy off the page
+// (Firefox ignores the CSS rule for this, so it is stopped here too).
+document.addEventListener("dragstart", (e) => {
+	if (e.target instanceof Element && e.target.closest("img, picture")) e.preventDefault();
+});
+
 // Hero HUD: cycles real on-screen lines from the maps, with the episode and starting cash
 // of the map each line comes from. Stays on the first line when the reader prefers reduced motion.
 (() => {
