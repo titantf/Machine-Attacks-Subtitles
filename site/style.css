@@ -268,6 +268,8 @@ h2 {
 .hud-wave { font: 700 14px/1 var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--amber); white-space: nowrap; }
 .hud-wave b { font-size: 20px; color: #fff; margin-left: 2px; }
 .hud-cash { font: 700 19px/1 var(--pixel); color: var(--cash); }
+.hud-money { display: flex; align-items: center; gap: 8px; margin: 0; }
+.hud-money img { width: 42px; height: auto; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .5)); }
 .gametext { min-height: 2.7em; display: grid; align-items: center; text-align: center; font: 600 17px/1.35 var(--pixel); color: #fff; }
 .gametext, .hud-wave b, .hud-cash { transition: opacity .45s ease; }
 .hud.out .gametext, .hud.out .hud-wave b, .hud.out .hud-cash { opacity: 0; }
@@ -292,10 +294,22 @@ h2 {
 .played { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px clamp(20px, 3vw, 48px); }
 .played dt { font-size: clamp(40px, 4.6vw, 76px); }
 .played dd { max-width: 27ch; }
+/* Game icons on a dark strip, like the wave bar in Mann vs. Machine */
+.f-ic { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; width: max-content; max-width: 100%; margin-bottom: 16px; padding: 7px 10px; border-radius: 6px; background: var(--ink); }
+.f-ic img { height: 36px; width: auto; }
+.played .f-ic { margin-bottom: 12px; }
+.played .f-ic img { height: 26px; }
 
 /* Story */
 .story { background: var(--night); }
 .story-head { padding-top: var(--band); padding-bottom: clamp(56px, 7vw, 100px); }
+/* Gray Mann stands over the five acts */
+.story-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: clamp(20px, 3vw, 48px); }
+.villain { position: relative; margin: 0 clamp(0px, 2vw, 32px) calc(-1 * clamp(36px, 5vw, 64px) - 28px) 0; display: flex; align-items: flex-end; gap: clamp(14px, 1.6vw, 22px); pointer-events: none; }
+.villain img { height: clamp(300px, 31vw, 450px); width: auto; filter: drop-shadow(0 22px 30px rgba(0, 0, 0, .55)); }
+.villain figcaption { max-width: 21ch; margin-bottom: clamp(70px, 8vw, 120px); font-size: 15.5px; line-height: 1.5; color: var(--paper-2); }
+.villain figcaption b { display: block; margin-bottom: 8px; font: 700 14px/1 var(--pixel); color: #ff6a5c; }
+.route { position: relative; z-index: 1; }
 .a1 { --c: #7a3418; --hi: #ffc46b; }
 .a2 { --c: #15403e; --hi: #6fe0d6; }
 .a3 { --c: #16304b; --hi: #8cc4ff; }
@@ -360,7 +374,11 @@ h2 {
 .ep-no { font: 700 15px/1 var(--pixel); color: var(--hi); margin-bottom: 12px; }
 .ep h4 { font: 900 clamp(30px, 3.9vw, 58px)/.95 var(--display); letter-spacing: -.01em; text-transform: uppercase; margin-bottom: 16px; }
 .ep-text > p:not(.ep-no, .ep-links) { font-size: clamp(16px, 1.35vw, 19px); line-height: 1.55; color: rgba(255, 255, 255, .88); max-width: 50ch; }
-.ep q { --cut: 10px; display: block; margin-top: 20px; max-width: 50ch; background: rgba(0, 0, 0, .44); padding: 14px 18px; font: 600 17px/1.4 var(--pixel); color: #fff3c4; }
+.ep q { --cut: 10px; display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: 14px; margin-top: 20px; max-width: 50ch; background: rgba(0, 0, 0, .44); padding: 14px 18px 14px 14px; font: 600 17px/1.4 var(--pixel); color: #fff3c4; }
+.ep q::before, .ep q::after { content: none; }
+.ep q .who { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: rgba(255, 255, 255, .14); }
+.ep q .who.ic { padding: 9px; background: #1b1d22; object-fit: contain; }
+.ep q b { font-weight: inherit; color: var(--hi); }
 .ep-stats { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 20px 0 0; }
 .ep-stats div { display: flex; flex-direction: column-reverse; gap: 7px; }
 .ep-stats dd { margin: 0; font: 900 clamp(24px, 2.3vw, 34px)/.9 var(--display); letter-spacing: -.01em; color: #fff; }
@@ -600,6 +618,11 @@ h2 {
 .room .room-n { margin: 0; font-size: 17px; }
 .room-n b { font: 900 clamp(52px, 5.6vw, 84px)/.8 var(--display); letter-spacing: -.03em; margin-right: 6px; }
 .room h3 { font: 900 clamp(24px, 2.5vw, 36px)/1 var(--display); text-transform: uppercase; }
+.room { position: relative; }
+.room-ic { position: absolute; top: clamp(18px, 2.2vw, 30px); right: clamp(18px, 2.2vw, 30px); display: flex; gap: 6px; }
+.room-ic img { width: 52px; height: 52px; border-radius: 8px; }
+.room-ic img.big { width: auto; height: 76px; border-radius: 0; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .4)); }
+.r3 .room-ic img.big { height: 62px; }
 .room > p:not(.room-n, .eg-key) { color: rgba(255, 255, 255, .85); font-size: 15.5px; line-height: 1.5; max-width: 56ch; }
 .eg-key { font: 700 12px/1 var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--k); margin-top: 8px; }
 .eg { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
@@ -744,6 +767,13 @@ h2 {
 	.scene { min-height: 64vh; }
 	.scene-in { padding-top: 110px; }
 	.act h3 { flex-direction: column; align-items: flex-start; gap: 10px; }
+	.story-top { grid-template-columns: minmax(0, 1fr); }
+	.villain { margin: 4px 0 -36px; justify-content: space-between; }
+	.villain img { height: 300px; }
+	.villain figcaption { margin-bottom: 60px; }
+	.ep q { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
+	.ep q .who { width: 40px; height: 40px; }
+	.ep q .who.ic { padding: 7px; }
 	.arena.js .stage { min-height: 440px; }
 	.boss { inset: 10px 10px auto; padding: 8px 10px; gap: 8px; }
 	.boss-name { font-size: 13px; }

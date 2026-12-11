@@ -122,7 +122,7 @@
 	<div class="hud" aria-hidden="true">
 		<p class="hud-wave">Episode <b data-ep>1</b></p>
 		<p class="gametext" data-lines>Sniper: Hang on, mate... What's going on? Why are there robots here?</p>
-		<p class="hud-cash" data-cash>$2,000</p>
+		<p class="hud-money"><img src="img/mvm/cash.webp" alt="" width="200" height="127" decoding="async"><span class="hud-cash" data-cash>$2,000</span></p>
 	</div>
 </section>
 <div class="hazard" aria-hidden="true"></div>
@@ -144,9 +144,9 @@
 
 <section class="numbers" aria-label="Machine Attacks in numbers">
 	<dl class="wrap facts">
-		<div><dt><span class="ma-count" style="--c:21"><span>21</span></span></dt><dd>maps, Episode 1 to 16b</dd></div>
-		<div><dt><span class="ma-count" style="--c:9"><span>9</span></span></dt><dd>Reapers, one for each class</dd></div>
-		<div><dt><span class="ma-count" style="--c:50000"><span>50,000</span></span></dt><dd>health on a Titan Robot</dd></div>
+		<div><dt><span class="f-ic" aria-hidden="true"><img src="img/mvm/mvm.webp" alt="" width="105" height="92" loading="lazy" decoding="async"></span><span class="ma-count" style="--c:21"><span>21</span></span></dt><dd>maps, Episode 1 to 16b</dd></div>
+		<div><dt><span class="f-ic" aria-hidden="true"><img src="img/mvm/scout.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><img src="img/mvm/soldier.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><img src="img/mvm/pyro.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><img src="img/mvm/demoman.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><img src="img/mvm/heavy.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><img src="img/mvm/engineer.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><img src="img/mvm/medic.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><img src="img/mvm/sniper.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><img src="img/mvm/spy.webp" alt="" width="64" height="64" loading="lazy" decoding="async"></span><span class="ma-count" style="--c:9"><span>9</span></span></dt><dd>Reapers, one for each class</dd></div>
+		<div><dt><span class="f-ic" aria-hidden="true"><img src="img/mvm/health.webp" alt="" width="128" height="128" loading="lazy" decoding="async"></span><span class="ma-count" style="--c:50000"><span>50,000</span></span></dt><dd>health on a Titan Robot</dd></div>
 	</dl>
 	<p class="wrap played-head">Played on titan.tf servers, September 2021 to March 2025</p>
 	<dl class="wrap facts played">
@@ -157,15 +157,23 @@
 	</dl>
 	<p class="wrap played-head">Every titan.tf Mann vs. Machine server, all maps</p>
 	<dl class="wrap facts played">
-		<div><dt>87.7M</dt><dd>robots destroyed by titan.tf players</dd></div>
-		<div><dt>2.6M</dt><dd>times a robot took a player down</dd></div>
+		<div><dt><span class="f-ic" aria-hidden="true"><img src="img/mvm/heavy.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><img src="img/mvm/soldier.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><img src="img/mvm/buster.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><img src="img/mvm/tank.webp" alt="" width="64" height="64" loading="lazy" decoding="async"></span>87.7M</dt><dd>robots destroyed by titan.tf players</dd></div>
+		<div><dt><span class="f-ic" aria-hidden="true"><img src="img/mvm/dead.webp" alt="" width="64" height="64" loading="lazy" decoding="async"></span>2.6M</dt><dd>times a robot took a player down</dd></div>
 	</dl>
 </section>
 
 <section id="story" class="story" aria-labelledby="story-title">
 	<div class="wrap story-head">
-		<p class="kicker">The story</p>
-		<h2 id="story-title">The long way to Gray Mann</h2>
+		<div class="story-top">
+			<div>
+				<p class="kicker">The story</p>
+				<h2 id="story-title">The long way to Gray Mann</h2>
+			</div>
+			<figure class="villain">
+				<figcaption><b>The villain</b> Gray Mann built the robot army. He waits behind glass at the end of Episode 16b.</figcaption>
+				<img src="img/graymann-tf2.webp" alt="Gray Mann in his gray suit, hands on his hips" width="418" height="834" loading="lazy" decoding="async">
+			</figure>
+		</div>
 		<ol class="route">
 			<li><a class="a1" href="#act-1"><img src="img/shots/ep3-00-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="r-no" aria-hidden="true">01</span><b>The escape</b><small>Episodes 1 to 3</small></a></li>
 			<li><a class="a2" href="#act-2"><img src="img/shots/ep4-00-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="r-no" aria-hidden="true">02</span><b>The Reapers</b><small>Episodes 4 to 7</small></a></li>
@@ -194,7 +202,7 @@
 						<p class="ep-no">Episode 1</p>
 						<h4>Machine Attacks</h4>
 						<p>The robots have taken BLU's base, and RED's is next. Spy knows a secret way out. First the team has to survive a robot rush, a giant robot boss and a safe door that will not budge.</p>
-						<q>Demoman: Then let's blast the door down, lads! No door's too strong for my bombs!</q>
+						<q><img class="who" src="img/class-demoman.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><span><b>Demoman:</b> Then let's blast the door down, lads! No door's too strong for my bombs!</span></q>
 						<dl class="ep-stats" aria-label="Episode 1 on titan.tf servers"><div><dt>Games</dt><dd>6,303</dd></div><div><dt>Players</dt><dd>10,000</dd></div><div><dt>Player hours</dt><dd>7,022</dd></div><div><dt>Most at once</dt><dd>11</dd></div></dl>
 						<p class="ep-links"><a class="walk" href="/wiki/episodes/ep1/">Walkthrough</a> <a class="dl" href="https://gamebanana.com/mods/342972" aria-label="Download Episode 1 on GameBanana, hamn's new version">Download</a> <a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=191s" aria-label="Watch 3:11, Soggy Flaps on YouTube">Watch <span>3:11</span></a></p>
 					</div>
@@ -208,7 +216,7 @@
 						<p class="ep-no">Episode 2</p>
 						<h4>Escape</h4>
 						<p>Past a road block, rockfalls and a dark tunnel, the team finds a train with dead controllers. Engineer wires in a generator while everyone holds the robots off.</p>
-						<q>Soldier: A road block? Nothing stops a true patriot! Clear it, NOW!</q>
+						<q><img class="who" src="img/class-soldier.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><span><b>Soldier:</b> A road block? Nothing stops a true patriot! Clear it, NOW!</span></q>
 						<dl class="ep-stats" aria-label="Episode 2 on titan.tf servers"><div><dt>Games</dt><dd>4,714</dd></div><div><dt>Players</dt><dd>12,270</dd></div><div><dt>Player hours</dt><dd>8,316</dd></div><div><dt>Most at once</dt><dd>11</dd></div></dl>
 						<p class="ep-links"><a class="walk" href="/wiki/episodes/ep2/">Walkthrough</a> <a class="dl" href="https://gamebanana.com/mods/343167" aria-label="Download Episode 2 on GameBanana, hamn's new version">Download</a> <a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=314s" aria-label="Watch 5:14, Soggy Flaps on YouTube">Watch <span>5:14</span></a></p>
 					</div>
@@ -222,7 +230,7 @@
 						<p class="ep-no">Episode 3</p>
 						<h4>To a New Place</h4>
 						<p>A robot train gives chase, loaded with missiles. Shooting the missiles is the only way to stop it.</p>
-						<q>Spy: Indeed. Destroy those missiles, and their train goes with them.</q>
+						<q><img class="who" src="img/class-spy.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><span><b>Spy:</b> Indeed. Destroy those missiles, and their train goes with them.</span></q>
 						<dl class="ep-stats" aria-label="Episode 3 on titan.tf servers"><div><dt>Games</dt><dd>3,270</dd></div><div><dt>Players</dt><dd>9,225</dd></div><div><dt>Player hours</dt><dd>3,789</dd></div><div><dt>Most at once</dt><dd>11</dd></div></dl>
 						<p class="ep-links"><a class="walk" href="/wiki/episodes/ep3/">Walkthrough</a> <a class="dl" href="https://gamebanana.com/mods/343361" aria-label="Download Episode 3 on GameBanana, hamn's new version">Download</a> <a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=511s" aria-label="Watch 8:31, Soggy Flaps on YouTube">Watch <span>8:31</span></a></p>
 					</div>
@@ -250,7 +258,7 @@
 						<p class="ep-no">Episode 4</p>
 						<h4>Reaper</h4>
 						<p>In a robot-held town, a Robot Soldier named Cymanic introduces his group, the Reapers. A letter beside a corpse explains the way on: an elevator that needs three controllers, and Jakete wants one switched off.</p>
-						<q>Jakete: It's time to PLAY BALL!</q>
+						<q><img class="who" src="img/face/jakete.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>Jakete:</b> It's time to PLAY BALL!</span></q>
 						<dl class="ep-stats" aria-label="Episode 4 on titan.tf servers"><div><dt>Games</dt><dd>5,469</dd></div><div><dt>Players</dt><dd>11,047</dd></div><div><dt>Player hours</dt><dd>6,593</dd></div><div><dt>Most at once</dt><dd>11</dd></div></dl>
 						<p class="ep-links"><a class="walk" href="/wiki/episodes/ep4/">Walkthrough</a> <a class="dl" href="https://gamebanana.com/mods/343799" aria-label="Download Episode 4 on GameBanana, hamn's new version">Download</a> <a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=569s" aria-label="Watch 9:29, Soggy Flaps on YouTube">Watch <span>9:29</span></a></p>
 					</div>
@@ -264,7 +272,7 @@
 						<p class="ep-no">Episode 5</p>
 						<h4>Into the Deep</h4>
 						<p>The elevator runs a gauntlet of giant robots and sentries, then crashes. Medic patches everyone up, and Scout spots something in the dark below.</p>
-						<q>Medic: Ja, I will heal everyone now! So much blood... wunderbar.</q>
+						<q><img class="who" src="img/class-medic.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><span><b>Medic:</b> Ja, I will heal everyone now! So much blood... wunderbar.</span></q>
 						<dl class="ep-stats" aria-label="Episode 5 on titan.tf servers"><div><dt>Games</dt><dd>4,298</dd></div><div><dt>Players</dt><dd>12,629</dd></div><div><dt>Player hours</dt><dd>8,141</dd></div><div><dt>Most at once</dt><dd>12</dd></div></dl>
 						<p class="ep-links"><a class="walk" href="/wiki/episodes/ep5/">Walkthrough</a> <a class="dl" href="https://gamebanana.com/mods/347589" aria-label="Download Episode 5 on GameBanana, hamn's new version">Download</a> <a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=757s" aria-label="Watch 12:37, Soggy Flaps on YouTube">Watch <span>12:37</span></a></p>
 					</div>
@@ -278,7 +286,7 @@
 						<p class="ep-no">Episode 6</p>
 						<h4>The Mastermind</h4>
 						<p>A Robot Spy greets them underground and sends Bannai to fight them, first as a Demoknight, then as a Samurai. Then a bomb, a timer and a run for it.</p>
-						<q>Bannai: Now I am a SAMURAI!</q>
+						<q><img class="who" src="img/face/bannai.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>Bannai:</b> Now I am a SAMURAI!</span></q>
 						<dl class="ep-stats" aria-label="Episode 6 on titan.tf servers"><div><dt>Games</dt><dd>4,441</dd></div><div><dt>Players</dt><dd>12,050</dd></div><div><dt>Player hours</dt><dd>7,502</dd></div><div><dt>Most at once</dt><dd>11</dd></div></dl>
 						<p class="ep-links"><a class="walk" href="/wiki/episodes/ep6/">Walkthrough</a> <a class="dl" href="https://gamebanana.com/mods/347590" aria-label="Download Episode 6 on GameBanana, hamn's new version">Download</a> <a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=910s" aria-label="Watch 15:10, Soggy Flaps on YouTube">Watch <span>15:10</span></a></p>
 					</div>
@@ -292,7 +300,7 @@
 						<p class="ep-no">Episode 7</p>
 						<h4>The Trial</h4>
 						<p>A six-stage trial ends with 50 giant robots. Duvada waits at the end with the robots' plan: take over the world.</p>
-						<q>Duvada: We will TAKE OVER the world, and it will be ours!</q>
+						<q><img class="who" src="img/face/duvada.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>Duvada:</b> We will TAKE OVER the world, and it will be ours!</span></q>
 						<dl class="ep-stats" aria-label="Episode 7 on titan.tf servers"><div><dt>Games</dt><dd>5,155</dd></div><div><dt>Players</dt><dd>15,292</dd></div><div><dt>Player hours</dt><dd>13,648</dd></div><div><dt>Most at once</dt><dd>12</dd></div></dl>
 						<p class="ep-links"><a class="walk" href="/wiki/episodes/ep7/">Walkthrough</a> <a class="dl" href="https://gamebanana.com/mods/347591" aria-label="Download Episode 7 on GameBanana, hamn's new version">Download</a> <a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=1150s" aria-label="Watch 19:10, Soggy Flaps on YouTube">Watch <span>19:10</span></a></p>
 					</div>
@@ -320,7 +328,7 @@
 						<p class="ep-no">Episode 8</p>
 						<h4>The Waves</h4>
 						<p>Gray Mann shows himself, though not in person. Engineer hacks the one gate out while the team holds off ten waves. Then Spencer arrives, claiming to be the real Heavy.</p>
-						<q>Spencer: By the POWER of POOTIS, I will judge you ALL!</q>
+						<q><img class="who" src="img/face/spencer.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>Spencer:</b> By the POWER of POOTIS, I will judge you ALL!</span></q>
 						<dl class="ep-stats" aria-label="Episode 8 on titan.tf servers"><div><dt>Games</dt><dd>4,955</dd></div><div><dt>Players</dt><dd>18,577</dd></div><div><dt>Player hours</dt><dd>18,939</dd></div><div><dt>Most at once</dt><dd>12</dd></div></dl>
 						<p class="ep-links"><a class="walk" href="/wiki/episodes/ep8/">Walkthrough</a> <a class="dl" href="https://gamebanana.com/mods/347592" aria-label="Download Episode 8 on GameBanana, hamn's new version">Download</a> <a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=1376s" aria-label="Watch 22:56, Soggy Flaps on YouTube">Watch <span>22:56</span></a></p>
 					</div>
@@ -334,7 +342,7 @@
 						<p class="ep-no">Episode 9</p>
 						<h4>The Battle Ships</h4>
 						<p>The ship heads for Gray's main base. Enemy ships attack, one and then three, until a giant ship appears and the only way aboard is to jump.</p>
-						<q>Soldier: I have parachutes for everyone! Use them!</q>
+						<q><img class="who" src="img/class-soldier.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><span><b>Soldier:</b> I have parachutes for everyone! Use them!</span></q>
 						<dl class="ep-stats" aria-label="Episode 9 on titan.tf servers"><div><dt>Games</dt><dd>3,408</dd></div><div><dt>Players</dt><dd>9,175</dd></div><div><dt>Player hours</dt><dd>4,996</dd></div><div><dt>Most at once</dt><dd>11</dd></div></dl>
 						<p class="ep-links"><a class="walk" href="/wiki/episodes/ep9/">Walkthrough</a> <a class="dl" href="https://gamebanana.com/mods/347593" aria-label="Download Episode 9 on GameBanana, hamn's new version">Download</a> <a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=1596s" aria-label="Watch 26:36, Soggy Flaps on YouTube">Watch <span>26:36</span></a></p>
 					</div>
@@ -348,7 +356,7 @@
 						<p class="ep-no">Episode 10</p>
 						<h4>Death Ahead</h4>
 						<p>Inside the giant ship, KrizaUba sends a Titan Robot. Then comes the poison gas, and Gray calls the Robot Spy by name: Metalgen.</p>
-						<q>KrizaUba: Now come forth, my TITAN ROBOT!</q>
+						<q><img class="who" src="img/face/krizauba.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>KrizaUba:</b> Now come forth, my TITAN ROBOT!</span></q>
 						<dl class="ep-stats" aria-label="Episode 10 on titan.tf servers"><div><dt>Games</dt><dd>3,473</dd></div><div><dt>Players</dt><dd>9,837</dd></div><div><dt>Player hours</dt><dd>5,765</dd></div><div><dt>Most at once</dt><dd>11</dd></div></dl>
 						<p class="ep-links"><a class="walk" href="/wiki/episodes/ep10/">Walkthrough</a> <a class="dl" href="https://gamebanana.com/mods/347594" aria-label="Download Episode 10 on GameBanana, hamn's new version">Download</a> <a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=1665s" aria-label="Watch 27:45, Soggy Flaps on YouTube">Watch <span>27:45</span></a></p>
 					</div>
@@ -376,7 +384,7 @@
 						<p class="ep-no">Episode 10b</p>
 						<h4>Afterlife</h4>
 						<p>Merasmus is surprised to see them, and short one spellbook that the Robot Spy stole. Clear his six trials and he will send them back.</p>
-						<q>Merasmus: It's not even Halloween! Wait... is it?</q>
+						<q><img class="who" src="img/face/merasmus.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>Merasmus:</b> It's not even Halloween! Wait... is it?</span></q>
 						<dl class="ep-stats" aria-label="Episode 10b on titan.tf servers"><div><dt>Games</dt><dd>4,031</dd></div><div><dt>Players</dt><dd>10,996</dd></div><div><dt>Player hours</dt><dd>7,822</dd></div><div><dt>Most at once</dt><dd>12</dd></div></dl>
 						<p class="ep-links"><a class="walk" href="/wiki/episodes/ep10b/">Walkthrough</a> <a class="dl" href="https://gamebanana.com/mods/347594" aria-label="Download Episode 10b on GameBanana, hamn's new version">Download</a> <a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=1929s" aria-label="Watch 32:09, Soggy Flaps on YouTube">Watch <span>32:09</span></a></p>
 					</div>
@@ -390,7 +398,7 @@
 						<p class="ep-no">Episode 11</p>
 						<h4>We Are Back!</h4>
 						<p>Waking up in the garbage, the team fights through Titan Robots and Tinke to corner the Reaper Spy who took their money.</p>
-						<q>Scout: You! THIEF! Give us back all our money!</q>
+						<q><img class="who" src="img/class-scout.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><span><b>Scout:</b> You! THIEF! Give us back all our money!</span></q>
 						<dl class="ep-stats" aria-label="Episode 11 on titan.tf servers"><div><dt>Games</dt><dd>3,960</dd></div><div><dt>Players</dt><dd>10,599</dd></div><div><dt>Player hours</dt><dd>7,821</dd></div><div><dt>Most at once</dt><dd>11</dd></div></dl>
 						<p class="ep-links"><a class="walk" href="/wiki/episodes/ep11/">Walkthrough</a> <a class="dl" href="https://gamebanana.com/mods/347595" aria-label="Download Episode 11 on GameBanana, hamn's new version">Download</a> <a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=2084s" aria-label="Watch 34:44, Soggy Flaps on YouTube">Watch <span>34:44</span></a></p>
 					</div>
@@ -404,7 +412,7 @@
 						<p class="ep-no">Episode 12</p>
 						<h4>The Rebel Robot</h4>
 						<p>Metalgen turns RED's stolen money into power for one last fight. When he falls, the base starts to self-destruct.</p>
-						<q>Metalgen: And now I will turn this money... into my POWER!</q>
+						<q><img class="who" src="img/face/metalgen.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>Metalgen:</b> And now I will turn this money... into my POWER!</span></q>
 						<dl class="ep-stats" aria-label="Episode 12 on titan.tf servers"><div><dt>Games</dt><dd>2,785</dd></div><div><dt>Players</dt><dd>7,791</dd></div><div><dt>Player hours</dt><dd>3,304</dd></div><div><dt>Most at once</dt><dd>12</dd></div></dl>
 						<p class="ep-links"><a class="walk" href="/wiki/episodes/ep12/">Walkthrough</a> <a class="dl" href="https://gamebanana.com/mods/347597" aria-label="Download Episode 12 on GameBanana, hamn's new version">Download</a> <a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=2242s" aria-label="Watch 37:22, Soggy Flaps on YouTube">Watch <span>37:22</span></a></p>
 					</div>
@@ -418,7 +426,7 @@
 						<p class="ep-no">Episode 12, parts 1 to 3</p>
 						<h4>Out by bumper car</h4>
 						<p>A radio taken from Metalgen carries Gray's orders: some robots have betrayed him and must be destroyed at Mann City. The team decides to go and help them.</p>
-						<q>Engineer: Reckon we take these bumper cars to Gray's main base.</q>
+						<q><img class="who" src="img/class-engineer.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><span><b>Engineer:</b> Reckon we take these bumper cars to Gray's main base.</span></q>
 						<dl class="ep-stats" aria-label="Episode 12, parts 1 to 3 on titan.tf servers"><div><dt>Games</dt><dd>4,145</dd></div><div><dt>Players</dt><dd>12,334</dd></div><div><dt>Player hours</dt><dd>6,350</dd></div><div><dt>Most at once</dt><dd>11</dd></div></dl>
 						<p class="ep-links"><a class="walk" href="/wiki/episodes/ep12b/">Walkthrough</a> <a class="dl" href="https://gamebanana.com/mods/347597" aria-label="Download Episode 12, parts 1 to 3 on GameBanana, hamn's new version">Download</a> <a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=2337s" aria-label="Watch 38:57, Soggy Flaps on YouTube">Watch <span>38:57</span></a></p>
 					</div>
@@ -432,7 +440,7 @@
 						<p class="ep-no">Episode 13</p>
 						<h4>Dust</h4>
 						<p>Over dusty ground, across a bridge and up on grappling hooks, the team pushes toward Mann City through elite robots and Titans. Maha blocks the last stretch.</p>
-						<q>Maha: MahaMahaMaha!</q>
+						<q><img class="who" src="img/face/maha.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>Maha:</b> MahaMahaMaha!</span></q>
 						<dl class="ep-stats" aria-label="Episode 13 on titan.tf servers"><div><dt>Games</dt><dd>4,175</dd></div><div><dt>Players</dt><dd>10,973</dd></div><div><dt>Player hours</dt><dd>9,873</dd></div><div><dt>Most at once</dt><dd>11</dd></div></dl>
 						<p class="ep-links"><a class="walk" href="/wiki/episodes/ep13/">Walkthrough</a> <a class="dl" href="https://gamebanana.com/mods/347599" aria-label="Download Episode 13 on GameBanana, hamn's new version">Download</a> <a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=2462s" aria-label="Watch 41:02, Soggy Flaps on YouTube">Watch <span>41:02</span></a></p>
 					</div>
@@ -460,7 +468,7 @@
 						<p class="ep-no">Episode 14</p>
 						<h4>Welcome to Mann City</h4>
 						<p>Zone C holds the last three rebel robots: a Robot Soldier, a Robot Sniper and a Robot Scout. Their missions run through a battleship, a potion and stolen plans for the gate to Zone B.</p>
-						<q>Heavy: Do not worry! We crushed over 9000 robots. Let us go!</q>
+						<q><img class="who" src="img/class-heavy.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><span><b>Heavy:</b> Do not worry! We crushed over 9000 robots. Let us go!</span></q>
 						<dl class="ep-stats" aria-label="Episode 14 on titan.tf servers"><div><dt>Games</dt><dd>3,678</dd></div><div><dt>Players</dt><dd>10,560</dd></div><div><dt>Player hours</dt><dd>9,728</dd></div><div><dt>Most at once</dt><dd>11</dd></div></dl>
 						<p class="ep-links"><a class="walk" href="/wiki/episodes/ep14/">Walkthrough</a> <a class="dl" href="https://gamebanana.com/mods/347602" aria-label="Download Episode 14 on GameBanana, hamn's new version">Download</a> <a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=2588s" aria-label="Watch 43:08, Soggy Flaps on YouTube">Watch <span>43:08</span></a></p>
 					</div>
@@ -474,7 +482,7 @@
 						<p class="ep-no">Episode 15</p>
 						<h4>The Way to the Main Base</h4>
 						<p>In Zone B, the rebel Robot Soldier needs his teleporter to work for humans. Outposts, a tank convoy, four portals and a prison break later, he stays behind to keep it running.</p>
-						<q>Robot Sniper: HOLY CRAP! TANKS! I SEE TANKS!</q>
+						<q><img class="who ic" src="img/mvm/sniper.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><b>Robot Sniper:</b> HOLY CRAP! TANKS! I SEE TANKS!</span></q>
 						<dl class="ep-stats" aria-label="Episode 15 on titan.tf servers"><div><dt>Games</dt><dd>2,796</dd></div><div><dt>Players</dt><dd>9,311</dd></div><div><dt>Player hours</dt><dd>9,829</dd></div><div><dt>Most at once</dt><dd>12</dd></div></dl>
 						<p class="ep-links"><a class="walk" href="/wiki/episodes/ep15/">Walkthrough</a> <a class="dl" href="https://gamebanana.com/mods/347603" aria-label="Download Episode 15 on GameBanana, hamn's new version">Download</a> <a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=2932s" aria-label="Watch 48:52, Soggy Flaps on YouTube">Watch <span>48:52</span></a></p>
 					</div>
@@ -488,7 +496,7 @@
 						<p class="ep-no">Episode 16</p>
 						<h4>Final Fight!</h4>
 						<p>Gray's main base, and not a robot in sight. Gray greets the team and sets his trials: jammed doors, locked doors and three controllers held at once.</p>
-						<q>Spy: We are here to defeat you, you moron. Prepare yourself.</q>
+						<q><img class="who" src="img/class-spy.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><span><b>Spy:</b> We are here to defeat you, you moron. Prepare yourself.</span></q>
 						<dl class="ep-stats" aria-label="Episode 16 on titan.tf servers"><div><dt>Games</dt><dd>1,698</dd></div><div><dt>Players</dt><dd>6,536</dd></div><div><dt>Player hours</dt><dd>3,071</dd></div><div><dt>Most at once</dt><dd>11</dd></div></dl>
 						<p class="ep-links"><a class="walk" href="/wiki/episodes/ep16/">Walkthrough</a> <a class="dl" href="https://gamebanana.com/mods/375929" aria-label="Download Episode 16 on GameBanana, hamn's new version">Download</a> <a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=3298s" aria-label="Watch 54:58, Soggy Flaps on YouTube">Watch <span>54:58</span></a></p>
 					</div>
@@ -502,7 +510,7 @@
 						<p class="ep-no">Episode 16b</p>
 						<h4>The Gray Arena</h4>
 						<p>One last test: rounds of robots against humans, hosted by an Announcer. Win, and the elevator goes up to Gray himself.</p>
-						<q>Gray: I will even add a 10th class to the game! Still not interested?</q>
+						<q><img class="who" src="img/face/graymann.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>Gray:</b> I will even add a 10th class to the game! Still not interested?</span></q>
 						<dl class="ep-stats" aria-label="Episode 16b on titan.tf servers"><div><dt>Games</dt><dd>2,068</dd></div><div><dt>Players</dt><dd>6,715</dd></div><div><dt>Player hours</dt><dd>4,402</dd></div><div><dt>Most at once</dt><dd>15</dd></div></dl>
 						<p class="ep-links"><a class="walk" href="/wiki/episodes/ep16b/">Walkthrough</a> <a class="dl" href="https://gamebanana.com/mods/375929" aria-label="Download Episode 16b on GameBanana, hamn's new version">Download</a> <a class="yt" href="https://www.youtube.com/watch?v=qFgatcm5yLQ&amp;t=3446s" aria-label="Watch 57:26, Soggy Flaps on YouTube">Watch <span>57:26</span></a></p>
 					</div>
@@ -825,6 +833,7 @@
 		</div>
 		<ul class="rooms">
 			<li class="room r1">
+				<span class="room-ic" aria-hidden="true"><img class="big" src="img/mvm/canteen.webp" alt="" width="200" height="271" loading="lazy" decoding="async"></span>
 				<p class="room-n"><b>10</b> buffs</p>
 				<h3>Room of Bonus</h3>
 				<p>Every bonus lasts 3 minutes, with a 60 second cooldown. In Episodes 7, 8, 10b, 11, 14 and 15.</p>
@@ -832,6 +841,7 @@
 				<ul class="eg"><li>Mini-crits</li><li>Bullet proof</li><li>75% chance to dodge</li></ul>
 			</li>
 			<li class="room r2">
+				<span class="room-ic" aria-hidden="true"><img src="img/mvm/up-damage.webp" alt="" width="64" height="64" loading="lazy" decoding="async"></span>
 				<p class="room-n"><b>10</b> jobs</p>
 				<h3>Job Bonus</h3>
 				<p>Pick a job and play it. In Episodes 11, 13, 14 and 15.</p>
@@ -839,6 +849,7 @@
 				<ul class="eg"><li>Strength: +100% damage</li><li>Vampire: heal on hit, +80 max health</li><li>Warlock: reflect 50% of damage taken, +100 max health</li></ul>
 			</li>
 			<li class="room r3">
+				<span class="room-ic" aria-hidden="true"><img class="big" src="img/mvm/bomb.webp" alt="" width="240" height="153" loading="lazy" decoding="async"></span>
 				<p class="room-n"><b>8</b> effects</p>
 				<h3>Nuclear Bonus</h3>
 				<p>One of these hits the whole map, for everyone.</p>
@@ -846,6 +857,7 @@
 				<ul class="eg"><li>Ubercharge for 30 seconds</li><li>Every robot stunned for 30 seconds</li><li>1,000 damage to every robot</li></ul>
 			</li>
 			<li class="room r4">
+				<span class="room-ic" aria-hidden="true"><img src="img/mvm/carrier-health.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><img src="img/mvm/carrier-crits.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><img src="img/mvm/carrier-defense.webp" alt="" width="64" height="64" loading="lazy" decoding="async"></span>
 				<p class="room-n"><b>9</b> levels</p>
 				<h3>Leveling Bonus</h3>
 				<p>Kill robots to earn points. Every level gives you an ability, and brings in new enemies too. In Episodes 14 and 15.</p>
@@ -853,6 +865,7 @@
 				<ul class="eg"><li>Level 2, at 40 points: movement speed bonus</li><li>Level 6, at 180 points: healing aura, no respawn time</li><li>Level 10, at 700 points: every bonus cooldown cut by 75%</li></ul>
 			</li>
 			<li class="room r5">
+				<span class="room-ic" aria-hidden="true"><img src="img/mvm/up-fire.webp" alt="" width="64" height="64" loading="lazy" decoding="async"></span>
 				<p class="room-n"><b>13</b> swaps</p>
 				<h3>Attribute Exchange</h3>
 				<p>Hit a choice with your melee weapon to swap one stat for another for 3 minutes.</p>
