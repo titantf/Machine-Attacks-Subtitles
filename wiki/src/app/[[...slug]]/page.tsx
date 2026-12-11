@@ -7,6 +7,8 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 
 import { getMDXComponents } from "@/components/mdx";
+import { Backlinks, Navbox } from "@/components/wiki";
+import { backlinksTo } from "@/lib/backlinks";
 import { source } from "@/lib/source";
 
 const SITE = "https://ma.titan.tf";
@@ -92,6 +94,8 @@ export default async function Page(props: PageProps<"/[[...slug]]">) {
 			<DocsBody>
 				<MDX components={getMDXComponents({ a: createRelativeLink(source, page) })} />
 			</DocsBody>
+			{page.slugs.length > 0 ? <Backlinks pages={backlinksTo(page.url)} /> : null}
+			{["characters", "episodes"].includes(page.slugs[0] ?? "") ? <Navbox /> : null}
 		</DocsPage>
 	);
 }

@@ -3,26 +3,15 @@
 @import "fumadocs-ui/css/preset.css";
 
 /* Machine Attacks wiki. Same paper, ink and type as the landing page (site/style.css):
-   Tektur for headings, Pixelify Sans for numbers and tags, Gaegu for hand-written notes,
-   Hanken Grotesk for text. The font files are the landing page's, at ma.titan.tf/fonts. */
+   Tektur for headings, numbers and tags, Hanken Grotesk for text and notes. The landing
+   page dropped Pixelify Sans and Gaegu, so --font-pixel and --font-hand now point at these
+   two. The font files are the landing page's, at ma.titan.tf/fonts. */
 
 @font-face {
 	font-family: "Tektur";
 	src: url("/fonts/Tektur-Variable.woff2") format("woff2");
 	font-weight: 400 900;
 	font-stretch: 75% 100%;
-	font-display: swap;
-}
-@font-face {
-	font-family: "Pixelify Sans";
-	src: url("/fonts/PixelifySans-Variable.woff2") format("woff2");
-	font-weight: 400 700;
-	font-display: swap;
-}
-@font-face {
-	font-family: "Gaegu";
-	src: url("/fonts/Gaegu-Bold.woff2") format("woff2");
-	font-weight: 700;
 	font-display: swap;
 }
 @font-face {
@@ -35,8 +24,8 @@
 @theme {
 	--font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
 	--font-display: "Tektur", ui-sans-serif, system-ui, sans-serif;
-	--font-pixel: "Pixelify Sans", ui-sans-serif, system-ui, sans-serif;
-	--font-hand: "Gaegu", "Comic Sans MS", cursive;
+	--font-pixel: "Tektur", ui-sans-serif, system-ui, sans-serif;
+	--font-hand: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
 	/* No code fonts anywhere: the search box's key hints and the contents numbers use the text face. */
 	--font-mono: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
 
@@ -999,5 +988,322 @@ h1 {
 	.ma-bar nav {
 		width: 100%;
 		justify-content: space-between;
+	}
+}
+
+/* Wiki parts: infobox, appearances, lines, cast row, main article note, navbox, what links here */
+.ma-ibox {
+	margin: 0 0 1.5rem;
+	padding: 14px;
+	border-radius: 16px;
+	background: var(--color-fd-card);
+	font-size: 14px;
+}
+@media (min-width: 768px) {
+	.ma-ibox {
+		float: right;
+		width: 270px;
+		margin: 0 0 1.25rem 1.75rem;
+	}
+}
+.ma-ibox-name {
+	margin: 0 0 10px;
+	font: 700 19px/1.1 var(--font-display);
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+	text-align: center;
+}
+.ma-ibox .ma-robot-img {
+	display: block;
+	max-width: 240px;
+	margin: 0 auto;
+	background: radial-gradient(60% 34% at 50% 92%, rgb(210 74 76 / 16%), transparent), var(--color-fd-background);
+}
+.ma-ibox dl {
+	display: grid;
+	gap: 2px;
+	margin: 12px 0 0;
+}
+.ma-ibox dl div {
+	display: grid;
+	grid-template-columns: 92px 1fr;
+	gap: 10px;
+	padding: 6px 4px;
+}
+.ma-ibox dt {
+	color: var(--color-fd-muted-foreground);
+}
+.ma-ibox dd {
+	margin: 0;
+	font-weight: 600;
+}
+.ma-ibox a,
+.ma-main a,
+.ma-apps-what a,
+.ma-lines-src a {
+	color: var(--color-fd-primary);
+	text-decoration: none;
+}
+.ma-ibox a:hover,
+.ma-main a:hover,
+.ma-apps-what a:hover,
+.ma-lines-src a:hover {
+	text-decoration: underline;
+}
+.ma-ibox blockquote {
+	margin: 12px 0 0;
+	padding: 10px 12px;
+	border-radius: 10px;
+	background: var(--color-fd-background);
+	font-family: var(--font-hand);
+	font-size: 1.2em;
+	line-height: 1.25;
+}
+
+.ma-main {
+	margin: -0.25rem 0 1rem;
+	padding-left: 14px;
+	font-size: 14px;
+	font-style: italic;
+	color: var(--color-fd-muted-foreground);
+}
+
+.ma-apps,
+.ma-lines {
+	clear: both;
+}
+.ma-apps {
+	display: grid;
+	gap: 6px;
+	margin: 1rem 0 1.5rem;
+	padding: 0;
+	list-style: none;
+}
+.ma-apps li {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 6px 14px;
+	padding: 10px 14px;
+	border-radius: 12px;
+	background: var(--color-fd-card);
+}
+.ma-apps-ep {
+	display: grid;
+	font-weight: 600;
+	text-decoration: none;
+}
+.ma-apps-ep span {
+	font-family: var(--font-pixel);
+	font-size: 13px;
+	font-weight: 400;
+	color: var(--color-fd-primary);
+}
+.ma-apps-ep:hover {
+	color: var(--color-fd-primary);
+}
+.ma-apps-what {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 6px;
+}
+.ma-tag {
+	padding: 3px 9px;
+	border-radius: 999px;
+	background: var(--color-fd-background);
+	font-size: 12.5px;
+	white-space: nowrap;
+	color: var(--color-fd-muted-foreground);
+}
+.ma-apps-what a.ma-tag {
+	color: var(--color-fd-foreground);
+}
+.ma-apps-what a.ma-tag-boss {
+	background: color-mix(in srgb, var(--color-fd-primary) 22%, var(--color-fd-background));
+}
+@media (max-width: 640px) {
+	.ma-apps li {
+		grid-template-columns: 1fr;
+	}
+	.ma-apps-what {
+		justify-content: flex-start;
+	}
+}
+
+.ma-lines {
+	display: grid;
+	gap: 6px;
+	margin: 1rem 0 1.5rem;
+}
+.ma-lines details {
+	border-radius: 12px;
+	background: var(--color-fd-card);
+}
+.ma-lines summary {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 10px 14px;
+	cursor: pointer;
+}
+.ma-lines summary span {
+	font-size: 13px;
+	color: var(--color-fd-muted-foreground);
+}
+.ma-lines ul {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 2px 16px 14px 32px;
+	font-size: 15px;
+	line-height: 1.45;
+}
+.ma-lines-src {
+	margin: 2px 0 0;
+	font-size: 13px;
+	color: var(--color-fd-muted-foreground);
+}
+
+.ma-cast {
+	margin: 1rem 0 1.75rem;
+}
+.ma-cast-head,
+.ma-backlinks > p {
+	margin: 0 0 8px;
+	font-family: var(--font-pixel);
+	font-size: 15px;
+	color: var(--color-fd-primary);
+}
+.ma-cast-row {
+	display: flex;
+	gap: 8px;
+	overflow-x: auto;
+	padding-bottom: 4px;
+	scrollbar-width: thin;
+}
+.ma-card {
+	display: grid;
+	flex: 0 0 120px;
+	justify-items: center;
+	align-content: start;
+	gap: 2px;
+	padding: 10px 8px 12px;
+	border-radius: 12px;
+	background: var(--color-fd-card);
+	text-align: center;
+	text-decoration: none;
+	transition: background 0.15s ease;
+}
+.ma-card:hover {
+	background: color-mix(in srgb, var(--color-fd-primary) 12%, var(--color-fd-card));
+}
+.ma-card img {
+	width: 72px;
+	height: 72px;
+	margin-bottom: 4px;
+	object-fit: contain;
+	object-position: top;
+}
+.ma-card b {
+	font-size: 13.5px;
+	line-height: 1.2;
+}
+.ma-card span {
+	font-size: 12px;
+	line-height: 1.3;
+	color: var(--color-fd-muted-foreground);
+}
+.ma-cast-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	overflow: visible;
+}
+.ma-cast-grid .ma-card img {
+	width: 96px;
+	height: 96px;
+}
+.ma-chargroup {
+	margin: 0 0 2rem;
+}
+.ma-chargroup h2 {
+	margin: 0 0 10px;
+	font: 700 20px/1.2 var(--font-display);
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+	scroll-margin-top: 6rem;
+}
+
+.ma-navbox,
+.ma-backlinks {
+	clear: both;
+	margin-top: 2.5rem;
+	padding: 16px 18px;
+	border-radius: 16px;
+	background: var(--color-fd-card);
+	font-size: 14px;
+}
+.ma-backlinks + .ma-navbox {
+	margin-top: 10px;
+}
+.ma-navbox {
+	display: grid;
+	gap: 10px;
+}
+.ma-navbox div {
+	display: grid;
+	grid-template-columns: 118px 1fr;
+	gap: 12px;
+}
+.ma-navbox div > a {
+	font-family: var(--font-pixel);
+	color: var(--color-fd-primary);
+	text-decoration: none;
+}
+.ma-navbox p {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 14px;
+	margin: 0;
+}
+.ma-navbox p a,
+.ma-backlinks a {
+	text-decoration: none;
+}
+.ma-navbox p a:hover,
+.ma-backlinks a:hover {
+	color: var(--color-fd-primary);
+}
+.ma-backlinks > div {
+	display: grid;
+	grid-template-columns: 118px 1fr;
+	gap: 12px;
+	align-items: baseline;
+}
+.ma-backlinks > div + div {
+	margin-top: 8px;
+}
+.ma-backlinks > div > span {
+	color: var(--color-fd-muted-foreground);
+}
+.ma-backlinks ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.ma-backlinks li a {
+	display: inline-block;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: var(--color-fd-background);
+}
+@media (max-width: 640px) {
+	.ma-backlinks > div,
+	.ma-navbox div {
+		grid-template-columns: 1fr;
+		gap: 4px;
 	}
 }

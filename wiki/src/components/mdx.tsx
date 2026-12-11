@@ -6,16 +6,23 @@ import type { MDXComponents } from "mdx/types";
 
 import { Download, DownloadList, DownloadTotal, EpisodeHero, Note, Pics, Robot, Watch } from "@/components/ma";
 import { RobotDeck } from "@/components/robot-deck";
+import { Appearances, Cast, CharacterGrid, Infobox, Lines, Main } from "@/components/wiki";
 
 export function getMDXComponents(components?: MDXComponents) {
 	return {
 		...defaultMdxComponents,
 		Accordion,
 		Accordions,
+		Appearances,
+		Cast,
+		CharacterGrid,
 		Download,
 		DownloadList,
 		DownloadTotal,
 		EpisodeHero,
+		Infobox,
+		Lines,
+		Main,
 		Note,
 		Pics,
 		Robot,

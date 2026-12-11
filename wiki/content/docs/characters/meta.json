@@ -1,0 +1,16 @@
+{
+  "title": "Characters",
+  "icon": "Users",
+  "defaultOpen": false,
+  "pages": [
+    "index",
+    "---The RED team---",
+    "scout", "soldier", "pyro", "demoman", "heavy", "engineer", "medic", "sniper", "spy",
+    "---The Reapers---",
+    "cymanic", "jakete", "bannai", "duvada", "spencer", "krizauba", "metalgen", "tinke", "maha",
+    "---Gray Mann and the underworld---",
+    "gray-mann", "merasmus", "keeper",
+    "---Allies and others---",
+    "rebel-robot-soldier", "rebel-robot-sniper", "rebel-robot-scout", "blu-spy", "announcer"
+  ]
+}
