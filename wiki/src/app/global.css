@@ -746,16 +746,15 @@ h1 {
 	}
 }
 
-/* The docs sidebar floats too: a rounded tile under the bar, off the page edge, with its own scroll */
+/* The docs sidebar sits straight on the page, no tile behind it, with its own scroll */
 @media (min-width: 768px) {
 	#nd-sidebar {
 		inset-inline: auto 0;
 		inset-block: 0 var(--ma-bar-inset);
 		width: var(--fd-sidebar-width);
-		background: var(--ma-tile);
+		background: none;
 		border: 0;
-		border-radius: 16px;
-		box-shadow: var(--ma-tile-shadow);
+		box-shadow: none;
 		overflow: hidden;
 	}
 }
