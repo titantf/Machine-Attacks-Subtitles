@@ -1,6 +1,6 @@
 {
   "title": "Guide",
   "icon": "BookOpen",
-  "defaultOpen": true,
+  "defaultOpen": false,
   "pages": ["getting-started", "beat-the-campaign", "classes", "bonuses", "secrets"]
 }

@@ -8,7 +8,7 @@ import { join } from "node:path";
 
 import { getMDXComponents } from "@/components/mdx";
 import { Backlinks, Navbox } from "@/components/wiki";
-import { backlinksTo } from "@/lib/backlinks";
+import { backlinksTo, sidebarOrder } from "@/lib/backlinks";
 import { source } from "@/lib/source";
 
 const SITE = "https://ma.titan.tf";
@@ -53,6 +53,20 @@ function breadcrumbs(slugs: string[]) {
 	};
 }
 
+/**
+ * Previous and next under each page, in sidebar order, with the full page titles: the sidebar
+ * shortens episode names to a number and a name, which would read oddly down here.
+ */
+function neighbours(page: WikiPage) {
+	const urls = [...sidebarOrder().keys()];
+	const at = urls.indexOf(page.url);
+	const item = (url: string | undefined) => {
+		const p = url ? source.getPages().find((x) => x.url === url) : undefined;
+		return p ? { description: p.data.description, name: p.data.title, url: p.url } : undefined;
+	};
+	return at === -1 ? {} : { next: item(urls[at + 1]), previous: item(urls[at - 1]) };
+}
+
 /** Structured data: the breadcrumb trail on every page, and an Article for every page but the wiki home. */
 function structuredData(page: WikiPage) {
 	const url = pageUrl(page.url);
@@ -84,7 +98,7 @@ export default async function Page(props: PageProps<"/[[...slug]]">) {
 
 	const MDX = page.data.body;
 	return (
-		<DocsPage full={page.data.full} toc={page.data.toc}>
+		<DocsPage footer={{ items: neighbours(page) }} full={page.data.full} toc={page.data.toc}>
 			<script
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(page)).replace(/</g, "\\u003c") }}
 				type="application/ld+json"

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { HeroArt } from "@/components/hero-art";
 import { RobotModel } from "@/components/robot-stage";
 
 import { downloads, episodes, gb, totalMb } from "@/lib/downloads";
@@ -44,15 +45,7 @@ export function EpisodeHero({
 }) {
 	return (
 		<figure className="ma-hero not-prose">
-			<img
-				alt={ART_ALT[art] ?? ""}
-				className="ma-hero-art"
-				fetchPriority="high"
-				height={540}
-				loading="eager"
-				src={`/img/${art}.webp`}
-				width={960}
-			/>
+			<HeroArt alt={ART_ALT[art] ?? ""} src={`/img/${art}.webp`} />
 			<figcaption className="ma-hero-cap">
 				<span className="ma-hero-ep">{ep}</span>
 				<span className="ma-hero-map">{map}</span>

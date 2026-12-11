@@ -268,7 +268,7 @@ export function Navbox() {
 export function Backlinks({ pages }: { pages: { url: string; title: string; section?: string }[] }) {
 	if (!pages.length) return null;
 	const groups = new Map<string, typeof pages>();
-	for (const p of pages) groups.set(p.section ?? "Wiki", [...(groups.get(p.section ?? "Wiki") ?? []), p]);
+	for (const p of pages) groups.set(p.section ?? "Main pages", [...(groups.get(p.section ?? "Main pages") ?? []), p]);
 	return (
 		<section aria-labelledby="ma-backlinks" className="ma-backlinks not-prose">
 			<p id="ma-backlinks">What links here</p>

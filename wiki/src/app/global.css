@@ -829,16 +829,74 @@ h1 {
 	color: var(--ma-amber);
 }
 
-/* The wiki's own chrome under the bar: fills instead of lines */
-.ma-wiki-title {
-	font-family: var(--font-display);
-	font-weight: 800;
-	font-stretch: 85%;
-	font-size: 20px;
-	line-height: 1;
-	text-transform: uppercase;
-	letter-spacing: 0.02em;
+/* The wiki's own chrome under the bar: fills instead of lines. The bar above already says Wiki,
+   so there is no second title: the sidebar opens with its search box (the phone bar's search
+   field, components/wiki-find.tsx, is hidden there along with its row). */
+#nd-sidebar div:has(> .ma-wiki-find) {
+	display: none;
+}
+.ma-wiki-find {
+	display: flex;
+	flex: 1;
+	min-width: 0;
+	align-items: center;
+	gap: 10px;
+	height: 40px;
+	padding: 0 14px;
+	border-radius: 10px;
+	background: rgb(243 236 224 / 8%);
+	color: var(--ma-paper-2);
+	font: 500 15px/1 var(--font-sans);
+	text-align: start;
+	cursor: pointer;
+	transition: background-color 0.15s, color 0.15s;
+}
+.ma-wiki-find svg {
+	flex: none;
+	width: 18px;
+	height: 18px;
+}
+.ma-wiki-find span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.ma-wiki-find:hover {
+	background: rgb(243 236 224 / 13%);
+	color: var(--ma-paper);
+}
+.ma-wiki-find:focus-visible {
+	outline: 3px solid var(--ma-amber);
+	outline-offset: 2px;
+}
+
+/* Sidebar: tighter rows, so a whole folder fits without scrolling */
+:is(#nd-sidebar, #nd-sidebar-mobile) a[data-active] {
+	padding-block: 6px;
+}
+/* Story arcs inside Episodes: small headings in the logo's letters, close to their episodes */
+:is(#nd-sidebar, #nd-sidebar-mobile) p {
+	margin: 14px 0 2px;
+	font: 600 13px/1.2 var(--font-display);
+	color: color-mix(in srgb, var(--color-fd-muted-foreground) 80%, var(--color-fd-primary));
+}
+/* Episode number chip (lib/source.ts shortens "Episode 5: Into the Deep" to the chip and the name) */
+.ma-sb-n {
+	display: inline-grid;
+	flex: none;
+	place-items: center;
+	min-width: 34px;
+	height: 20px;
+	padding: 0 4px;
+	border-radius: 6px;
+	background: color-mix(in srgb, var(--color-fd-foreground) 8%, transparent);
 	color: var(--color-fd-foreground);
+	font: 600 12px/1 var(--font-display);
+	font-variant-numeric: tabular-nums;
+}
+[data-active="true"] > .ma-sb-n {
+	background: var(--color-fd-primary);
+	color: var(--color-fd-primary-foreground);
 }
 #nd-sidebar [data-active="true"] {
 	font-weight: 600;
@@ -941,7 +999,8 @@ h1 {
 		box-shadow: var(--ma-tile-shadow);
 		color: var(--ma-paper);
 		backdrop-filter: none;
-		padding-inline: 14px 6px;
+		gap: 4px;
+		padding-inline: 8px 6px;
 		--color-fd-accent: var(--ma-amber);
 		--color-fd-accent-foreground: #16171a;
 	}
@@ -955,8 +1014,10 @@ h1 {
 		box-shadow: var(--ma-tile-shadow);
 		overflow: hidden;
 	}
-	#nd-subnav .ma-wiki-title {
-		color: inherit;
+	/* The wide search field stands in for the title and the search icon */
+	#nd-subnav > div.flex-1:empty,
+	#nd-subnav [data-search] {
+		display: none;
 	}
 	#nd-docs-layout [data-toc-popover-trigger] {
 		padding-inline: var(--ma-pad);

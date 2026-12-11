@@ -46,8 +46,11 @@ function sectionOf(folder: string) {
 
 type Node = { type: string; url?: string; index?: Node; children?: Node[] };
 
-/** Page URLs in sidebar order. */
-function sidebarOrder() {
+let orderCache: Map<string, number> | null = null;
+
+/** Page URLs in sidebar order, url -> position. */
+export function sidebarOrder() {
+	if (orderCache) return orderCache;
 	const out: string[] = [];
 	const walk = (n: Node) => {
 		if (n.type === "page" && n.url) out.push(n.url);
@@ -55,7 +58,8 @@ function sidebarOrder() {
 		for (const c of n.children ?? []) walk(c);
 	};
 	walk(source.getPageTree() as unknown as Node);
-	return new Map(out.map((u, i) => [u, i]));
+	orderCache = new Map(out.map((u, i) => [u, i]));
+	return orderCache;
 }
 
 function build() {
@@ -63,7 +67,9 @@ function build() {
 	const pages = source.getPages();
 	for (const p of pages) {
 		const text = readFileSync(join(process.cwd(), "content", "docs", p.path), "utf8");
-		const top = p.slugs.length > 1 ? sectionOf(p.slugs[0]) : undefined;
+		// A page's section is its top folder ("Episodes" for the episode list too); the home,
+		// Watch and Sources pages sit at the top and have none.
+		const top = p.slugs.length > 0 ? sectionOf(p.slugs[0]) : undefined;
 		for (const to of linksIn(text)) {
 			if (to === p.url) continue;
 			const list = map.get(to) ?? [];
