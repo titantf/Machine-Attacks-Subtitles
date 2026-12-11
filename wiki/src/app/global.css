@@ -1444,3 +1444,7 @@ h1 img.ma-ci.ma-ci {
 .ma-navbox img.ma-ci.ma-ci {
 	margin-inline-end: 0.22em;
 }
+/* In a table the emblem stays on the same line as its name, also in narrow phone columns. */
+td:has(> img.ma-ci) {
+	white-space: nowrap;
+}
