@@ -4,8 +4,12 @@
 // robot says one of its own battle cries or evil laughs when you pick it or
 // click it. Giants speak in the game's giant voice where their class has one.
 // Every file comes out of TF2 (tf2_sound_misc and tf2_sound_vo_english).
+// One volume, set with the slider that opens over the switch, scales the music
+// and the voices. It starts low and is kept for the next visit.
 
 const KEY = "ma-sound";
+const VOLUME_KEY = "ma-volume";
+const DEFAULT_VOLUME = 0.4;
 const AUDIO = new URL("./audio/", import.meta.url);
 const MUSIC_VOLUME = 0.35;
 const DUCKED = 0.1;
@@ -21,8 +25,14 @@ let on = false;
 try {
 	on = sessionStorage.getItem(KEY) === "on";
 } catch {}
+let vol = DEFAULT_VOLUME;
+try {
+	const saved = localStorage.getItem(VOLUME_KEY);
+	if (saved !== null && saved !== "" && Number.isFinite(Number(saved))) vol = Math.min(1, Math.max(0, Number(saved)));
+} catch {}
 const listeners = new Set();
 const buttons = new Set();
+const sliders = new Set();
 
 export function soundOn() {
 	return on;
@@ -39,6 +49,27 @@ export function setSound(next) {
 	syncMusic();
 }
 
+export function volume() {
+	return vol;
+}
+
+/** Sets the volume, 0 to 1, for the music and the voices, and keeps it. */
+export function setVolume(next) {
+	vol = Math.min(1, Math.max(0, Number(next) || 0));
+	try {
+		localStorage.setItem(VOLUME_KEY, String(vol));
+	} catch {}
+	for (const s of sliders) syncSlider(s);
+	if (voice) voice.volume = VOICE_VOLUME * vol;
+	if (!music) return;
+	if (!music.paused && !fading) {
+		level = target();
+		music.volume = level;
+		return;
+	}
+	syncMusic();
+}
+
 export function onSound(fn) {
 	listeners.add(fn);
 	return () => listeners.delete(fn);
@@ -51,7 +82,7 @@ let fading = 0;
 
 function target() {
 	if (!on || !music || document.hidden) return 0;
-	return voice && !voice.paused ? DUCKED : MUSIC_VOLUME;
+	return (voice && !voice.paused ? DUCKED : MUSIC_VOLUME) * vol;
 }
 
 function fade() {
@@ -130,7 +161,7 @@ export function say(cls, giant) {
 	lastLine = line;
 	voice?.pause();
 	const next = new Audio(new URL(`voice/${line}.mp3`, AUDIO));
-	next.volume = VOICE_VOLUME;
+	next.volume = VOICE_VOLUME * vol;
 	next.addEventListener("ended", () => music && fade());
 	voice = next;
 	next.play().then(() => music && fade(), () => {});
@@ -145,4 +176,40 @@ export function soundSwitch(button) {
 	if (button.dataset.music) playMusic(button.dataset.music);
 }
 
+function syncSlider(input) {
+	const pct = Math.round(vol * 100);
+	input.value = String(pct);
+	input.style.setProperty("--v", `${pct}%`);
+	input.setAttribute("aria-valuetext", `${pct}%`);
+	const out = input.closest(".snd-vol")?.querySelector("[data-volume-out]");
+	if (out) out.textContent = `${pct}%`;
+}
+
+/** Makes a range input (0 to 100) the volume slider. Moving it up turns the sound on. */
+export function volumeSlider(input) {
+	if (sliders.has(input)) return;
+	sliders.add(input);
+	syncSlider(input);
+	input.addEventListener("input", () => {
+		setVolume(Number(input.value) / 100);
+		if (!on && vol > 0) setSound(true);
+	});
+	// Touch screens have no hover: a tap on the switch also opens the slider,
+	// and a tap anywhere else closes it.
+	const wrap = input.closest(".snd-wrap");
+	const button = wrap?.querySelector("[data-sound]");
+	if (!wrap || !button) return;
+	button.addEventListener("pointerup", (e) => {
+		if (e.pointerType !== "mouse") wrap.classList.add("is-open");
+	});
+	addEventListener(
+		"pointerdown",
+		(e) => {
+			if (!wrap.contains(e.target)) wrap.classList.remove("is-open");
+		},
+		true,
+	);
+}
+
 for (const b of document.querySelectorAll("[data-sound]")) soundSwitch(b);
+for (const r of document.querySelectorAll("[data-volume]")) volumeSlider(r);

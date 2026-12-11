@@ -85,10 +85,13 @@
 			<a class="nav-wide" href="#maps">Maps</a>
 			<a class="nav-wide" href="#watch">Watch</a>
 			<a href="#play">Play</a>
-			<button type="button" class="snd" data-sound data-music="robots.mp3" aria-pressed="false" title="Sound: the Mann vs. Machine theme and the robots' voices">
-				<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="snd-cone" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="snd-on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="snd-off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
-				<span class="snd-t">Sound</span>
-			</button>
+			<span class="snd-wrap">
+				<button type="button" class="snd" data-sound data-music="robots.mp3" aria-pressed="false" aria-label="Sound: the Mann vs. Machine theme and the robots' voices">
+					<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="snd-cone" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="snd-on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="snd-off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+					<span class="snd-t">Sound</span>
+				</button>
+				<span class="snd-pop"><span class="snd-vol"><input type="range" min="0" max="100" step="1" value="40" data-volume aria-label="Volume"><output data-volume-out>40%</output></span></span>
+			</span>
 			<a class="pill" href="/wiki/">Wiki</a>
 		</nav>
 	</div>
