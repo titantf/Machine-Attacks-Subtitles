@@ -1,3 +1,5 @@
+<p align="center"><a href="https://ma.titan.tf"><img src=".github/banner.jpg" alt="Machine Attacks Subtitles: the Reapers stand beside the game caption bar" width="100%"></a></p>
+
 # Machine Attacks Subtitles
 
 Better English for **Machine Attacks**, the 21-map Mann vs Machine story campaign by redmyclan. The maps tell their story through on-screen text, and the original lines were hard to follow. This project rewrites every line so the story reads clearly and each class sounds like themselves, without changing a single map.
