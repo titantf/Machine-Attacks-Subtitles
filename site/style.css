@@ -670,6 +670,8 @@ h2 {
 .credits h2 { font-size: clamp(28px, 3vw, 44px); margin: 0; }
 .credits ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; color: var(--paper-2); font-size: 16px; max-width: 80ch; }
 .credits b { color: var(--paper); }
+.credits a { color: var(--paper); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--amber) 55%, transparent); transition: color .15s ease, text-decoration-color .15s ease; }
+.credits a:hover, .credits a:focus-visible { color: var(--amber); text-decoration-color: var(--amber); }
 .foot { background: var(--night-2); color: var(--paper-2); font-size: 15px; }
 .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-top: 24px; padding-bottom: 28px; }
 .foot nav { display: flex; gap: 20px; }

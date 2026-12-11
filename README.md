@@ -64,5 +64,5 @@ Spotted a typo, a line that sounds off, or something that does not match what ha
 
 ## Credits
 
-- **redmyclan** made Machine Attacks. **Teratorn** modified Episode 10b.
-- Subtitle fixes by the titan.tf team, **fk456**, **Ah_Roon**, **Realswitzer** and everyone who sent a pull request.
+- **[redmyclan](https://gamebanana.com/members/1192845)** made Machine Attacks. **Teratorn** modified Episode 10b.
+- Subtitle fixes by the titan.tf team, **[fk456](https://github.com/fk456)**, **[Ah_Roon](https://github.com/RoonMoonlight)**, **[Realswitzer](https://github.com/Realswitzer)** and everyone who sent a pull request.
