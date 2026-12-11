@@ -428,7 +428,7 @@ h1 {
 /* One robot: portrait beside its facts */
 .ma-robot {
 	display: grid;
-	grid-template-columns: 150px 1fr;
+	grid-template-columns: 180px 1fr;
 	gap: 18px;
 	align-items: start;
 	margin: 0.75rem 0 2rem;
@@ -447,6 +447,172 @@ h1 {
 .ma-robot-body > blockquote {
 	margin: 1rem 0 0.5rem;
 }
+/* A portrait that turns into the 3D robot once the model stands */
+.ma-model {
+	position: relative;
+	overflow: hidden;
+}
+.ma-model img,
+.ma-model canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	transition: opacity 0.35s ease;
+}
+.ma-model canvas,
+.ma-deck-stage canvas {
+	opacity: 0;
+	cursor: grab;
+	touch-action: pan-y;
+}
+.ma-model canvas:active,
+.ma-deck-stage canvas:active {
+	cursor: grabbing;
+}
+.ma-model[data-ready] canvas,
+.ma-deck-stage[data-ready] canvas {
+	opacity: 1;
+}
+.ma-model[data-ready] img {
+	opacity: 0;
+}
+
+/* A stage with a list of robots beside it */
+.ma-deck {
+	--deck-h: 520px;
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+	gap: 10px;
+	margin: 1rem 0 2rem;
+}
+.ma-deck-stage {
+	position: relative;
+	height: var(--deck-h);
+	border-radius: 16px;
+	overflow: hidden;
+	background: radial-gradient(60% 34% at 50% 92%, rgb(210 74 76 / 14%), transparent), var(--color-fd-card);
+}
+.ma-deck-stage canvas {
+	position: absolute;
+	inset: 64px 0 0;
+	width: 100%;
+	height: calc(100% - 64px);
+	transition: opacity 0.3s ease;
+}
+/* The name sits in its own strip above the robot, so it never covers a hat */
+.ma-deck-now {
+	position: absolute;
+	inset: 16px 16px auto;
+	display: grid;
+	gap: 4px;
+	pointer-events: none;
+}
+.ma-deck-now b {
+	font: 700 17px/1.1 var(--font-display);
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+}
+.ma-deck-now span {
+	font-size: 13px;
+	color: var(--color-fd-muted-foreground);
+}
+.ma-deck-list {
+	max-height: var(--deck-h);
+	overflow-y: auto;
+	margin: 0;
+	padding: 6px;
+	list-style: none;
+	border-radius: 16px;
+	background: var(--color-fd-card);
+	overscroll-behavior: contain;
+}
+.ma-deck-list li[data-head]::before {
+	content: attr(data-head);
+	display: block;
+	margin: 12px 10px 4px;
+	font: 700 12px/1 var(--font-display);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--color-fd-muted-foreground);
+}
+.ma-deck-list li:first-child::before {
+	margin-top: 6px;
+}
+.ma-deck-list button {
+	display: grid;
+	gap: 2px;
+	width: 100%;
+	padding: 8px 10px;
+	border-radius: 10px;
+	text-align: start;
+	transition: background-color 0.15s ease;
+}
+.ma-deck-list button:hover {
+	background: color-mix(in srgb, var(--color-fd-foreground) 6%, transparent);
+}
+.ma-deck-list button[aria-pressed="true"] {
+	background: var(--color-fd-accent);
+}
+.ma-deck-list button[aria-pressed="true"] b {
+	color: var(--color-fd-primary);
+}
+.ma-deck-list b {
+	font-size: 14.5px;
+	font-weight: 600;
+	line-height: 1.25;
+}
+.ma-deck-list span {
+	font-size: 12.5px;
+	line-height: 1.3;
+	color: var(--color-fd-muted-foreground);
+}
+.ma-deck-list em {
+	display: block;
+	font-style: normal;
+}
+.ma-deck-list button:focus-visible {
+	outline: 2px solid var(--color-fd-ring);
+	outline-offset: -2px;
+}
+/* One robot: just the stage */
+.ma-deck[data-single] {
+	grid-template-columns: minmax(0, 380px);
+	--deck-h: 460px;
+}
+/* No WebGL, or a phone that would struggle: the list on its own, as a roster */
+.ma-deck[data-3d="off"] {
+	grid-template-columns: minmax(0, 1fr);
+}
+.ma-deck[data-3d="off"] .ma-deck-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+	max-height: none;
+}
+.ma-deck[data-3d="off"] li[data-head]::before {
+	content: none;
+}
+.ma-deck[data-3d="off"] button {
+	cursor: default;
+	background: none;
+}
+.ma-deck[data-3d="off"] button b {
+	color: inherit;
+}
+@media (max-width: 640px) {
+	.ma-deck {
+		--deck-h: 380px;
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.ma-deck-list {
+		max-height: 320px;
+	}
+	.ma-deck[data-single] {
+		--deck-h: 400px;
+	}
+}
+
 @media (max-width: 560px) {
 	.ma-robot {
 		grid-template-columns: 96px 1fr;
@@ -464,6 +630,12 @@ h1 {
 	.ma-note {
 		rotate: none;
 	}
+	.ma-model img,
+	.ma-model canvas,
+	.ma-deck-stage canvas,
+	.ma-deck-list button {
+		transition: none;
+	}
 }
 
 /* ---------------------------------------------------------------------------------------
@@ -475,14 +647,19 @@ h1 {
 	--ma-paper: #f3ece0;
 	--ma-paper-2: #c9c0b2;
 	--ma-amber: #e9a23b;
-	--ma-wrap: 1240px;
+	--ma-wrap: 1280px;
+	/* The floating tiles: the top bar and the docs sidebar, as on the landing page */
+	--ma-tile: #1c1e23;
+	--ma-tile-shadow: 0 5px 0 rgb(0 0 0 / 45%);
+	--ma-bar-h: 60px;
+	--ma-bar-inset: 12px;
 	--ma-pad: clamp(20px, 4vw, 48px);
-	/* fumadocs pins its sidebar, contents and phone bar below this height */
-	--fd-banner-height: 60px;
+	/* fumadocs pins its sidebar, contents and phone bar below this height: the bar's tile and the gaps round it */
+	--fd-banner-height: calc(var(--ma-bar-h) + 2 * var(--ma-bar-inset));
 	/* Docs grid as wide as the landing page's content, so the sidebar lines up under the logo
 	   (+32px for the sidebar's own inner padding). The sidebar's fill still runs to the edge. */
 	--fd-layout-width: calc(min(100vw, var(--ma-wrap)) - 2 * var(--ma-pad) + 32px);
-	scroll-padding-top: 76px;
+	scroll-padding-top: calc(var(--fd-banner-height) + 16px);
 }
 @media (min-width: 1280px) {
 	#nd-docs-layout:has(> #nd-toc) {
@@ -495,19 +672,41 @@ h1 {
 	margin: 0 auto;
 	padding: 0 var(--ma-pad);
 }
+/* Floats over the page as a rounded tile inset from the edges, as on the landing page and aot.titan.tf */
 .ma-bar {
 	position: sticky;
 	top: 0;
 	z-index: 40;
-	background: var(--ma-night);
+	padding: var(--ma-bar-inset);
 	color: var(--ma-paper);
+	pointer-events: none;
+}
+/* A soft fade behind the tile, so text scrolling under it does not show in the gap above */
+.ma-bar::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto;
+	z-index: -1;
+	height: calc(100% + 6px);
+	background: linear-gradient(180deg, rgb(19 20 22 / 92%) 40%, rgb(19 20 22 / 0%));
+	pointer-events: none;
 }
 .ma-bar-in {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 16px;
-	height: 60px;
+	width: min(100%, calc(var(--ma-wrap) - 2 * var(--ma-pad) + 32px));
+	height: var(--ma-bar-h);
+	margin: 0 auto;
+	padding: 0 10px 0 16px;
+	background: var(--ma-tile);
+	border-radius: 16px;
+	box-shadow: var(--ma-tile-shadow);
+	pointer-events: auto;
+}
+.ma-bar-mark {
+	flex: none;
 }
 .ma-bar-mark img {
 	display: block;
@@ -516,30 +715,49 @@ h1 {
 }
 .ma-bar nav {
 	display: flex;
-	gap: clamp(2px, 1.2vw, 16px);
+	align-items: center;
+	gap: 2px;
 }
 .ma-bar nav a {
 	text-decoration: none;
-	font: 600 15px/1 var(--font-display);
+	font: 700 15px/1 var(--font-display);
 	text-transform: uppercase;
 	letter-spacing: 0.03em;
-	padding: 10px 8px;
-	border-radius: 4px;
-	color: var(--ma-paper-2);
+	padding: 11px 12px 10px;
+	border-radius: 9px;
+	color: var(--ma-paper);
+	transition: background-color 0.15s ease, color 0.15s ease;
 }
 .ma-bar nav a:hover {
 	color: #16171a;
 	background: var(--ma-amber);
 }
-.ma-bar nav a[aria-current="page"] {
-	color: var(--ma-amber);
-	box-shadow: inset 0 -3px 0 var(--ma-amber);
-	border-radius: 4px 4px 0 0;
-}
-.ma-bar nav a[aria-current="page"]:hover {
+.ma-bar nav a.pill {
+	margin-left: 8px;
 	color: #16171a;
-	box-shadow: none;
-	border-radius: 4px;
+	background: var(--ma-amber);
+}
+.ma-bar nav a.pill:hover {
+	background: #ffd05a;
+}
+@media (max-width: 800px) {
+	.ma-bar nav .nav-wide {
+		display: none;
+	}
+}
+
+/* The docs sidebar floats too: a rounded tile under the bar, off the page edge, with its own scroll */
+@media (min-width: 768px) {
+	#nd-sidebar {
+		inset-inline: auto 0;
+		inset-block: 0 var(--ma-bar-inset);
+		width: var(--fd-sidebar-width);
+		background: var(--ma-tile);
+		border: 0;
+		border-radius: 16px;
+		box-shadow: var(--ma-tile-shadow);
+		overflow: hidden;
+	}
 }
 .ma-bar a:focus-visible,
 .ma-foot a:focus-visible {
@@ -630,9 +848,14 @@ h1 {
 
 /* Phone, as on the landing page */
 @media (max-width: 720px) {
+	:root {
+		--ma-bar-h: 56px;
+		--ma-bar-inset: 8px;
+	}
 	.ma-bar-in {
-		height: 56px;
-		gap: 8px;
+		gap: 6px;
+		padding: 0 8px 0 12px;
+		border-radius: 14px;
 	}
 	.ma-bar-mark img {
 		height: 26px;
@@ -642,28 +865,50 @@ h1 {
 	}
 	.ma-bar nav a {
 		font-size: 14px;
-		padding: 8px 6px;
+		padding: 9px 7px 8px;
+	}
+	.ma-bar nav a.pill {
+		margin-left: 4px;
+		padding: 9px 10px 8px;
 	}
 }
 /* Below fumadocs' phone size the wiki has its own bar (title, search, contents button).
    The landing bar scrolls away there so only one bar stays pinned. */
 @media (max-width: 767px) {
 	:root {
-		--fd-banner-height: 0px;
+		/* the wiki bar pins this far from the top, so it floats like the landing bar */
+		--fd-banner-height: var(--ma-bar-inset);
 		--fd-layout-width: 100vw;
-		scroll-padding-top: 108px;
+		scroll-padding-top: 120px;
 	}
 	.ma-bar {
 		position: relative;
+		padding-bottom: 0;
 	}
-	/* The wiki bar continues the night-coloured header in both looks, edge to edge */
+	.ma-bar::before {
+		content: none;
+	}
+	/* The wiki bar: a second floating tile, pinned while the landing bar scrolls away */
 	#nd-subnav {
-		background: #191a1e;
+		margin: var(--ma-bar-inset) var(--ma-bar-inset) 0;
+		border-radius: 14px;
+		background: var(--ma-tile);
+		box-shadow: var(--ma-tile-shadow);
 		color: var(--ma-paper);
 		backdrop-filter: none;
-		padding-inline: var(--ma-pad) calc(var(--ma-pad) - 8px);
+		padding-inline: 14px 6px;
 		--color-fd-accent: var(--ma-amber);
 		--color-fd-accent-foreground: #16171a;
+	}
+	/* The phone menu slides in as a rounded tile, inset from the edges */
+	#nd-sidebar-mobile {
+		inset-block: var(--ma-bar-inset);
+		inset-inline-end: var(--ma-bar-inset);
+		border: 0;
+		border-radius: 16px;
+		background: var(--ma-tile);
+		box-shadow: var(--ma-tile-shadow);
+		overflow: hidden;
 	}
 	#nd-subnav .ma-wiki-title {
 		color: inherit;
@@ -675,23 +920,25 @@ h1 {
 		padding-inline: var(--ma-pad);
 	}
 }
-@media (max-width: 420px) {
-	.ma-bar .ma-wrap {
-		padding: 0 10px;
+/* Small phones: tighter links, and below 360px the bar keeps the links and drops the logo */
+@media (max-width: 400px) {
+	.ma-bar-mark img {
+		height: 22px;
 	}
+	.ma-bar nav a {
+		font-size: 13px;
+		padding: 9px 5px 8px;
+	}
+	.ma-bar nav a.pill {
+		padding: 9px 8px 8px;
+	}
+}
+@media (max-width: 359px) {
 	.ma-bar-mark {
 		display: none;
 	}
 	.ma-bar nav {
 		width: 100%;
 		justify-content: space-between;
-	}
-	.ma-bar nav a {
-		padding: 8px 5px;
-		font-size: 14px;
-	}
-	/* Seven links do not fit at phone width; same choice as the landing page. */
-	.ma-bar nav .nav-wide {
-		display: none;
 	}
 }

@@ -5,6 +5,7 @@ import defaultMdxComponents from "fumadocs-ui/mdx";
 import type { MDXComponents } from "mdx/types";
 
 import { Download, DownloadList, DownloadTotal, EpisodeHero, Note, Pics, Robot, Watch } from "@/components/ma";
+import { RobotDeck } from "@/components/robot-deck";
 
 export function getMDXComponents(components?: MDXComponents) {
 	return {
@@ -18,6 +19,7 @@ export function getMDXComponents(components?: MDXComponents) {
 		Note,
 		Pics,
 		Robot,
+		RobotDeck,
 		Step,
 		Steps,
 		Tab,

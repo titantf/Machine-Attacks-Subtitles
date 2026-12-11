@@ -288,9 +288,11 @@ export async function createStage(canvas, { reducedMotion }) {
 		camera.updateProjectionMatrix();
 		frame();
 	}
-	new ResizeObserver(resize).observe(canvas);
+	const sizer = new ResizeObserver(resize);
+	sizer.observe(canvas);
 	let visible = true;
-	new IntersectionObserver((entries) => { visible = Boolean(entries.at(-1)?.isIntersecting); }).observe(canvas);
+	const seen = new IntersectionObserver((entries) => { visible = Boolean(entries.at(-1)?.isIntersecting); });
+	seen.observe(canvas);
 
 	const fetchModel = (url) => {
 		if (!cache.has(url)) {
@@ -370,5 +372,18 @@ export async function createStage(canvas, { reducedMotion }) {
 		renderer.render(scene, camera);
 	});
 
-	return { load, spin: turn.spin, prefetch: (url) => fetchModel(url).catch(() => {}), free: () => freeMeshes(THREE, scene) };
+	// Hands the WebGL context back, for pages with more robots than a browser
+	// lets draw at once (the wiki keeps a few stages up and puts the rest away).
+	function dispose() {
+		ticket++;
+		renderer.setAnimationLoop(null);
+		sizer.disconnect();
+		seen.disconnect();
+		freeMeshes(THREE, scene);
+		scene.environment?.dispose();
+		renderer.dispose();
+		renderer.forceContextLoss();
+	}
+
+	return { load, spin: turn.spin, prefetch: (url) => fetchModel(url).catch(() => {}), free: () => freeMeshes(THREE, scene), dispose };
 }

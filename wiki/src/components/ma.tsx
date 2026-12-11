@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import { RobotModel } from "@/components/robot-stage";
+
 import { downloads, episodes, gb, totalMb } from "@/lib/downloads";
 
 // Pictures come from the landing page next door (ma.titan.tf/img), so they are
@@ -175,15 +177,17 @@ export function Pics({ items }: { items: [string, string][] }) {
 	);
 }
 
-/** One robot: portrait, a quick fact list and what it does. */
+/** One robot: portrait (in 3D when it has a model in site/models), a quick fact list and what it does. */
 export function Robot({
 	img,
+	model,
 	name,
 	facts,
 	quote,
 	children,
 }: {
 	img: string;
+	model?: string;
 	name?: string;
 	facts: [string, string][];
 	quote?: string;
@@ -191,7 +195,11 @@ export function Robot({
 }) {
 	return (
 		<div className="ma-robot">
-			<img alt={name ?? ""} className="ma-robot-img not-prose" height={240} loading="lazy" src={`/img/reapers/${img}.webp`} width={180} />
+			{model ? (
+				<RobotModel alt={name ?? ""} model={`/models/${model}.glb`} poster={`/img/reapers/${img}.webp`} />
+			) : (
+				<img alt={name ?? ""} className="ma-robot-img not-prose" height={240} loading="lazy" src={`/img/reapers/${img}.webp`} width={180} />
+			)}
 			<div className="ma-robot-body">
 				<dl className="ma-facts not-prose">
 					{facts.map(([k, v]) => (

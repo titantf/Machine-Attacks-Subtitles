@@ -3,18 +3,18 @@
 // basePath that next/link would add.
 
 const SECTIONS = [
-	{ href: "/#story", label: "Story", wide: true },
+	{ href: "/#story", label: "Story" },
 	{ href: "/#reapers", label: "Reapers" },
-	{ href: "/#bonuses", label: "Bonuses" },
-	{ href: "/#maps", label: "Maps" },
-	{ href: "/#watch", label: "Watch" },
+	{ href: "/#bonuses", label: "Bonuses", wide: true },
+	{ href: "/#maps", label: "Maps", wide: true },
+	{ href: "/#watch", label: "Watch", wide: true },
 	{ href: "/#play", label: "Play" },
 ];
 
 export function SiteBar() {
 	return (
 		<header className="ma-bar">
-			<div className="ma-wrap ma-bar-in">
+			<div className="ma-bar-in">
 				<a className="ma-bar-mark" href="/">
 					<img alt="Machine Attacks" height={85} src="/img/logo.webp" width={330} />
 				</a>
@@ -24,7 +24,7 @@ export function SiteBar() {
 							{s.label}
 						</a>
 					))}
-					<a aria-current="page" href="/wiki/">
+					<a aria-current="page" className="pill" href="/wiki/">
 						Wiki
 					</a>
 				</nav>

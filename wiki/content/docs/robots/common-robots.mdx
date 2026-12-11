@@ -21,6 +21,8 @@ Machine Attacks gives most of its robots a name and a gimmick. This page lists t
 | Flying Scout | 300 | Atomizer. Jumps ten times as high, dashes in the air and stomps you from above. | Episode 8 |
 | Luck or Bad | Normal | Fan O'War. | Episode 14 |
 
+<RobotDeck cls="Scout" giant={false} exclude="Zombie|^Upgraded |^Tiny |^Tank Heavy$|^Late Backup$|^Robot Trigger Tank$" label="Scout robots" />
+
 ## Soldiers
 
 | Robot | Health | Loadout and gimmick | From |
@@ -33,6 +35,8 @@ Machine Attacks gives most of its robots a name and a gimmick. This page lists t
 | Alien | Normal | Cow Mangler 5000. | Episode 9 |
 | Blast Absorber | 300 | Black Box. Shrugs off blast damage: use bullets, fire or melee. | Episode 10 |
 | Advanced Samurai Soldier | 500 | Half-Zatoichi. A tougher Samurai. | Episode 11 |
+
+<RobotDeck cls="Soldier" giant={false} exclude="Zombie|^Upgraded |^Tiny |^Tank Heavy$|^Late Backup$|^Robot Trigger Tank$" label="Soldier robots" />
 
 ## Pyros
 
@@ -49,6 +53,8 @@ Machine Attacks gives most of its robots a name and a gimmick. This page lists t
 | Sentry Hitter | 600 to 1,000 | Homewrecker. Goes straight for your buildings. | Episode 11 |
 | Heller | Normal | Flare Gun. | Episode 14 |
 
+<RobotDeck cls="Pyro" giant={false} exclude="Zombie|^Upgraded |^Tiny |^Tank Heavy$|^Late Backup$|^Robot Trigger Tank$" label="Pyro robots" />
+
 ## Demomen
 
 | Robot | Health | Loadout and gimmick | From |
@@ -60,6 +66,8 @@ Machine Attacks gives most of its robots a name and a gimmick. This page lists t
 | Boomer | 75 | Ullapool Caber. Walks up and explodes. | Episode 11 |
 | Shadow Demoman | 400 | Loose Cannon and Chargin' Targe. | Episode 14 |
 
+<RobotDeck cls="Demoman" giant={false} exclude="Zombie|^Upgraded |^Tiny |^Tank Heavy$|^Late Backup$|^Robot Trigger Tank$" label="Demoman robots" />
+
 ## Heavies
 
 | Robot | Health | Loadout and gimmick | From |
@@ -70,6 +78,8 @@ Machine Attacks gives most of its robots a name and a gimmick. This page lists t
 | Natascha Heavy | Normal | Natascha. Slows you down. | Episode 5 |
 | Fast Spiner Heavy | Normal | Tomislav, spins up instantly. | Episode 9 |
 | Bullet Absorber | Normal | Brass Beast. Shrugs off bullet damage: use explosives, fire or melee. | Episode 10 |
+
+<RobotDeck cls="Heavy" giant={false} exclude="Zombie|^Upgraded |^Tiny |^Tank Heavy$|^Late Backup$|^Robot Trigger Tank$" label="Heavy robots" />
 
 ## Engineers, Medics, Snipers and Spies
 
@@ -90,6 +100,8 @@ Machine Attacks gives most of its robots a name and a gimmick. This page lists t
 | Hitman Sniper, Chaos Sniper | 500 | Hitman's Heatmaker. | Episode 13 |
 | Spy | 150 | Disguises and backstabs. Watch your sentries. | Episode 7 |
 
+<RobotDeck cls={["Engineer", "Medic", "Sniper", "Spy"]} giant={false} exclude="Zombie|^Upgraded |^Tiny |^Tank Heavy$|^Late Backup$|^Robot Trigger Tank$" label="Engineer, Medic, Sniper and Spy robots" />
+
 ## Giants
 
 | Giant | Health | Loadout and gimmick | From |
@@ -107,6 +119,8 @@ Machine Attacks gives most of its robots a name and a gimmick. This page lists t
 | Giant Demoknight | 5,000 | Eyelander and Chargin' Targe. | Episode 7 |
 | Giant Flare Pyro | 5,000 | Detonator. | Episode 7 |
 
+<RobotDeck giant exclude="Zombie|^Upgraded |^Elite |^Titan |Fighter|Buster|Clone|Boss|^Keeper$|^Reaper Sniper$|^\?\?\?$|^(Cymanic|Jakete|Bannai|Duvada|Spencer|KrizaUba|Tinke|Metalgen|Maha|Slayer|NuclearMaster|DeadlyChaos|HellSucker|Champion|GodBlesser|Assasin|BloodDrinker|SentryRanger)$" label="Giant robots" />
+
 ## Sentry busters
 
 Machine Attacks has three kinds, all 2,500 health and all from [Episode 7](/episodes/ep7) on:
@@ -115,6 +129,8 @@ Machine Attacks has three kinds, all 2,500 health and all from [Episode 7](/epis
 - **Spy Buster**, a fast buster that players report shows up disguised as a Spy.
 - **Charger Buster**, with a Splendid Screen. It runs four times as fast and charges at you.
 
+<RobotDeck match="Buster" label="Sentry busters" />
+
 ## Tiny and Upgraded robots
 
 [Episode 8](/episodes/ep8) and Episodes 13 to 16b bring two extra tiers of every class:
@@ -122,9 +138,13 @@ Machine Attacks has three kinds, all 2,500 health and all from [Episode 7](/epis
 - **Tiny robots** have 50 to 150 health. They are small and fast, easy to miss in a crowd.
 - **Upgraded robots** carry the Loyalty Reward and have 1,250 to 3,000 health. See [Elite and Upgraded robots](/robots/bosses#elite-and-upgraded-robots).
 
+<RobotDeck match="^(Tiny|Upgraded) " label="Tiny and Upgraded robots" />
+
 ## Zombies
 
 [Episode 10b](/episodes/ep10b) is the afterlife, and its robots are "Zombies" of every class with 100 health each, guarded by the Infernal Guardian and the [Keeper](/robots/bosses#keeper).
+
+<RobotDeck match="Zombie" label="Zombie robots" />
 
 <Accordions>
 <Accordion title="Sources">
