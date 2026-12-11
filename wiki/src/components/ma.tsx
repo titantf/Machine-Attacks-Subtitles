@@ -157,15 +157,25 @@ export function Note({ children }: { children: ReactNode }) {
 }
 
 /** A row of robot portraits or class cards. */
-export function Pics({ items }: { items: [string, string][] }) {
+/** A row of portraits. A third item value is the page the tile opens (a wiki path, without /wiki). */
+export function Pics({ items }: { items: [string, string, string?][] }) {
 	return (
-		<div className="ma-pics not-prose">
-			{items.map(([src, label]) => (
-				<figure key={src}>
-					<img alt={label} height={160} loading="lazy" src={src} width={160} />
-					<figcaption>{label}</figcaption>
-				</figure>
-			))}
+		<div className="ma-pics not-prose" data-n={items.length}>
+			{items.map(([src, label, href]) => {
+				const tile = (
+					<figure key={href ? undefined : src}>
+						<img alt={href ? "" : label} height={160} loading="lazy" src={src} width={160} />
+						<figcaption>{label}</figcaption>
+					</figure>
+				);
+				return href ? (
+					<a aria-label={label} href={`/wiki${href}`} key={src}>
+						{tile}
+					</a>
+				) : (
+					tile
+				);
+			})}
 		</div>
 	);
 }

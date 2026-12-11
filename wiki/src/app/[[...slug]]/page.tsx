@@ -103,7 +103,8 @@ export default async function Page(props: PageProps<"/[[...slug]]">) {
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(page)).replace(/</g, "\\u003c") }}
 				type="application/ld+json"
 			/>
-			<DocsTitle>{page.data.title}</DocsTitle>
+			{/* The header already says Wiki, so the home page heading is just the game (the tab title keeps "Wiki") */}
+			<DocsTitle>{page.slugs.length === 0 ? "Machine Attacks" : page.data.title}</DocsTitle>
 			<DocsDescription>{page.data.description}</DocsDescription>
 			<DocsBody>
 				<MDX components={getMDXComponents({ a: createRelativeLink(source, page) })} />
