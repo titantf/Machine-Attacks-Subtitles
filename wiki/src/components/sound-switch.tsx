@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
-// The landing page's sound switch (ma.titan.tf/sound.js), so the setting carries between the
-// landing and the wiki. The wiki plays no music: only the robots speak, when picked or clicked.
+// The landing page's sound switch (ma.titan.tf/sound.js), so the landing and the wiki share one
+// switch and one volume. It is off on every page load. The wiki plays no music: only the robots speak.
 
 const SOUND_URL = "/sound.js";
 

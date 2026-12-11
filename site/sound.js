@@ -1,5 +1,5 @@
 // Sound for the landing and the wiki, behind one switch in the top bar. It is
-// off on every new visit and stays as set while you move between pages.
+// off every time a page loads, so nothing plays until you press the switch.
 // On, the landing plays ROBOTS!, the Mann vs. Machine main menu song, and a
 // robot says one of its own battle cries or evil laughs when you pick it or
 // click it. Giants speak in the game's giant voice where their class has one.
@@ -7,7 +7,6 @@
 // One volume, set with the slider that opens over the switch, scales the music
 // and the voices. It starts low and is kept for the next visit.
 
-const KEY = "ma-sound";
 const VOLUME_KEY = "ma-volume";
 const DEFAULT_VOLUME = 0.4;
 const AUDIO = new URL("./audio/", import.meta.url);
@@ -21,9 +20,10 @@ const LINES = {
 	mght: { demoman: 12, heavy: 10, pyro: 6, scout: 8, soldier: 9 },
 };
 
+// Always off at load: a reload or a new page never starts the music by itself.
 let on = false;
 try {
-	on = sessionStorage.getItem(KEY) === "on";
+	sessionStorage.removeItem("ma-sound");
 } catch {}
 let vol = DEFAULT_VOLUME;
 try {
@@ -40,9 +40,6 @@ export function soundOn() {
 
 export function setSound(next) {
 	on = Boolean(next);
-	try {
-		sessionStorage.setItem(KEY, on ? "on" : "off");
-	} catch {}
 	if (!on) voice?.pause();
 	for (const b of buttons) b.setAttribute("aria-pressed", String(on));
 	for (const fn of listeners) fn(on);
@@ -112,7 +109,7 @@ function syncMusic() {
 	if (!music) return;
 	if (target() > 0 && music.paused) {
 		// A browser lets a page start sound only after a click or key press.
-		// When the switch was left on from an earlier page, wait for one.
+		// If it still refuses, wait for the next one.
 		music.play().then(fade, waitForGesture);
 		return;
 	}
