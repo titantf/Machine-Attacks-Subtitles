@@ -1,6 +1,7 @@
 // Every named character in the campaign: who they are, where their picture and 3D model live,
 // which names they speak under in the subtitles (Updated/*.cfg) and which rows of the mission
-// files (robots.json) are them. Character pages live at content/docs/characters/<id>.mdx.
+// files (robots.json) are them. Character pages live at content/docs/characters/<id>.mdx,
+// except the Reapers, who are robots and live at content/docs/robots/reapers/<id>.mdx.
 // The infobox, the appearances table, the lines list, the cast rows on episode pages and the
 // navbox all read from here, so a new character needs one entry here and one page.
 
@@ -24,6 +25,8 @@ export type Character = {
 	model?: string;
 	/** Speaks in the giant robot voice when clicked. */
 	giant?: boolean;
+	/** A person, not a robot: the 3D model stays silent when clicked. */
+	human?: boolean;
 	/** Names this character speaks under in the subtitles; a list of episodes limits a name to those maps. */
 	speakers?: [name: string, eps?: string[]][];
 	/** Pattern over the mission files' robot names that are this character. */
@@ -39,15 +42,15 @@ const R = "/img/reapers";
 
 export const CHARACTERS: Character[] = [
 	// The RED team
-	{ id: "scout", name: "Scout", group: "red", cls: "Scout", side: "RED team", blurb: "Fast, loud, and the first to spot trouble.", img: "/img/chars/red-scout.webp", face: "/img/class-scout.webp", speakers: [["Scout"]] },
-	{ id: "soldier", name: "Soldier", group: "red", cls: "Soldier", side: "RED team", blurb: "A true patriot with parachutes for everyone.", img: "/img/chars/red-soldier.webp", face: "/img/class-soldier.webp", speakers: [["Soldier"]] },
-	{ id: "pyro", name: "Pyro", group: "red", cls: "Pyro", side: "RED team", blurb: "Answers everyone in mumbles.", img: "/img/chars/red-pyro.webp", face: "/img/class-pyro.webp", speakers: [["Pyro"]] },
-	{ id: "demoman", name: "Demoman", group: "red", cls: "Demoman", side: "RED team", blurb: "No door is too strong for his bombs.", img: "/img/chars/red-demoman.webp", face: "/img/class-demoman.webp", speakers: [["Demoman"]] },
-	{ id: "heavy", name: "Heavy", group: "red", cls: "Heavy", side: "RED team", blurb: "The real Heavy, whatever Spencer says.", img: "/img/chars/red-heavy.webp", face: "/img/class-heavy.webp", speakers: [["Heavy"]] },
-	{ id: "engineer", name: "Engineer", group: "red", cls: "Engineer", side: "RED team", blurb: "Wires the train, hacks the gate, drives the bumper cars.", img: "/img/chars/red-engineer.webp", face: "/img/class-engineer.webp", speakers: [["Engineer"]] },
-	{ id: "medic", name: "Medic", group: "red", cls: "Medic", side: "RED team", blurb: "Patches everyone up after every crash.", img: "/img/chars/red-medic.webp", face: "/img/class-medic.webp", speakers: [["Medic"]] },
-	{ id: "sniper", name: "Sniper", group: "red", cls: "Sniper", side: "RED team", blurb: "Knows where the batteries are.", img: "/img/chars/red-sniper.webp", face: "/img/class-sniper.webp", speakers: [["Sniper"]] },
-	{ id: "spy", name: "Spy", group: "red", cls: "Spy", side: "RED team", blurb: "Knows every secret way out, and smells a trap before anyone else.", img: "/img/chars/red-spy.webp", face: "/img/class-spy.webp", speakers: [["Spy"]] },
+	{ id: "scout", name: "Scout", group: "red", cls: "Scout", side: "RED team", blurb: "Fast, loud, and the first to spot trouble.", img: "/img/chars/red-scout.webp", face: "/img/class-scout.webp", model: "/models/red-scout.glb", human: true, speakers: [["Scout"]] },
+	{ id: "soldier", name: "Soldier", group: "red", cls: "Soldier", side: "RED team", blurb: "A true patriot with parachutes for everyone.", img: "/img/chars/red-soldier.webp", face: "/img/class-soldier.webp", model: "/models/red-soldier.glb", human: true, speakers: [["Soldier"]] },
+	{ id: "pyro", name: "Pyro", group: "red", cls: "Pyro", side: "RED team", blurb: "Answers everyone in mumbles.", img: "/img/chars/red-pyro.webp", face: "/img/class-pyro.webp", model: "/models/red-pyro.glb", human: true, speakers: [["Pyro"]] },
+	{ id: "demoman", name: "Demoman", group: "red", cls: "Demoman", side: "RED team", blurb: "No door is too strong for his bombs.", img: "/img/chars/red-demoman.webp", face: "/img/class-demoman.webp", model: "/models/red-demoman.glb", human: true, speakers: [["Demoman"]] },
+	{ id: "heavy", name: "Heavy", group: "red", cls: "Heavy", side: "RED team", blurb: "The real Heavy, whatever Spencer says.", img: "/img/chars/red-heavy.webp", face: "/img/class-heavy.webp", model: "/models/red-heavy.glb", human: true, speakers: [["Heavy"]] },
+	{ id: "engineer", name: "Engineer", group: "red", cls: "Engineer", side: "RED team", blurb: "Wires the train, hacks the gate, drives the bumper cars.", img: "/img/chars/red-engineer.webp", face: "/img/class-engineer.webp", model: "/models/red-engineer.glb", human: true, speakers: [["Engineer"]] },
+	{ id: "medic", name: "Medic", group: "red", cls: "Medic", side: "RED team", blurb: "Patches everyone up after every crash.", img: "/img/chars/red-medic.webp", face: "/img/class-medic.webp", model: "/models/red-medic.glb", human: true, speakers: [["Medic"]] },
+	{ id: "sniper", name: "Sniper", group: "red", cls: "Sniper", side: "RED team", blurb: "Knows where the batteries are.", img: "/img/chars/red-sniper.webp", face: "/img/class-sniper.webp", model: "/models/red-sniper.glb", human: true, speakers: [["Sniper"]] },
+	{ id: "spy", name: "Spy", group: "red", cls: "Spy", side: "RED team", blurb: "Knows every secret way out, and smells a trap before anyone else.", img: "/img/chars/red-spy.webp", face: "/img/class-spy.webp", model: "/models/red-spy.glb", human: true, speakers: [["Spy"]] },
 
 	// The Reapers, in the order you meet them
 	{
@@ -124,7 +127,7 @@ export const CHARACTERS: Character[] = [
 	},
 	{
 		id: "merasmus", name: "Merasmus", group: "villains", side: "The underworld", blurb: "The wizard of the underworld, short one spellbook.",
-		img: "/img/chars/merasmus.webp", face: "/img/face/merasmus.webp",
+		img: "/img/chars/merasmus.webp", face: "/img/face/merasmus.webp", model: "/models/merasmus.glb", human: true,
 		speakers: [["Merasmus"]],
 		quote: "It's not even Halloween! Wait... is it?",
 	},
@@ -154,7 +157,7 @@ export const CHARACTERS: Character[] = [
 	},
 	{
 		id: "blu-spy", name: "BLU Spy", group: "allies", cls: "Spy", side: "BLU team", blurb: "Begs RED for help aboard Gray's battleship.",
-		img: "/img/chars/blu-spy.webp",
+		img: "/img/chars/blu-spy.webp", model: "/models/blu-spy.glb", human: true,
 		speakers: [["BLU Spy"]],
 		quote: "No, I am not a Robot Spy! Please, we must work together!",
 	},
@@ -174,4 +177,7 @@ export const GROUPS: [Group, string][] = [
 ];
 
 export const byId = (id: string) => CHARACTERS.find((c) => c.id === id);
-export const charUrl = (id: string) => `/characters/${id}`;
+/** The Reapers are robots, so their pages sit under Robots; everyone else is under Characters. */
+export const charUrl = (id: string) => (byId(id)?.group === "reapers" ? `/robots/reapers/${id}` : `/characters/${id}`);
+/** Where a group's list lives: the Reapers have their own page under Robots. */
+export const groupUrl = (g: Group) => (g === "reapers" ? "/robots/reapers" : `/characters#${g}`);

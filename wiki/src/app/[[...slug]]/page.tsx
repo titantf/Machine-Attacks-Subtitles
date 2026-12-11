@@ -95,7 +95,7 @@ export default async function Page(props: PageProps<"/[[...slug]]">) {
 				<MDX components={getMDXComponents({ a: createRelativeLink(source, page) })} />
 			</DocsBody>
 			{page.slugs.length > 0 ? <Backlinks pages={backlinksTo(page.url)} /> : null}
-			{["characters", "episodes"].includes(page.slugs[0] ?? "") ? <Navbox /> : null}
+			{["characters", "episodes"].includes(page.slugs[0] ?? "") || page.slugs[1] === "reapers" ? <Navbox /> : null}
 		</DocsPage>
 	);
 }

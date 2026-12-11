@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 
 import { RobotModel } from "@/components/robot-stage";
 import { appearancesOf, bossAnchor, castOf, EPISODES, epLabel, episodeOf, linesOf } from "@/lib/cast";
-import { byId, type Character, CHARACTERS, charUrl, GROUPS } from "@/lib/characters";
+import { byId, type Character, CHARACTERS, charUrl, GROUPS, groupUrl } from "@/lib/characters";
 
 const hp = (n: number) => n.toLocaleString("en");
 const epUrl = (slug: string) => `/episodes/${slug}`;
@@ -26,7 +26,7 @@ function need(id: string) {
 
 function Portrait({ c }: { c: Character }) {
 	if (c.model)
-		return <RobotModel alt={c.name} cls={c.cls} giant={c.giant} model={c.model} poster={c.img} />;
+		return <RobotModel alt={c.name} cls={c.human ? undefined : c.cls} giant={c.giant} model={c.model} poster={c.img} />;
 	return <img alt={c.name} className="ma-robot-img not-prose" height={240} loading="eager" src={c.img} width={180} />;
 }
 
@@ -207,11 +207,11 @@ export function Cast({ ep }: { ep: string }) {
 	);
 }
 
-/** Every character, grouped, for the Characters front page. */
+/** Every character, grouped, for the Characters front page. The Reapers have their own page under Robots. */
 export function CharacterGrid() {
 	return (
 		<div className="not-prose">
-			{GROUPS.map(([g, label]) => (
+			{GROUPS.filter(([g]) => g !== "reapers").map(([g, label]) => (
 				<section className="ma-chargroup" key={g}>
 					<h2 id={g}>{label}</h2>
 					<div className="ma-cast-row ma-cast-grid">
@@ -240,7 +240,7 @@ export function Navbox() {
 		<nav aria-label="Characters and episodes" className="ma-navbox not-prose">
 			{GROUPS.map(([g, label]) => (
 				<div key={g}>
-					<Link href={`/characters#${g}`}>{label}</Link>
+					<Link href={groupUrl(g)}>{label}</Link>
 					<p>
 						{CHARACTERS.filter((c) => c.group === g).map((c) => (
 							<Link href={charUrl(c.id)} key={c.id}>
