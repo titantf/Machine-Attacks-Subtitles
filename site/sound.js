@@ -1,5 +1,7 @@
 // Sound for the landing and the wiki, behind one switch in the top bar. It is
-// off every time a page loads, so nothing plays until you press the switch.
+// on by default, so the landing's music starts as soon as the page loads, or
+// at the first click or key press where the browser blocks sound until then.
+// Turning it off is kept for the next visit.
 // On, the landing plays ROBOTS!, the Mann vs. Machine main menu song, and a
 // robot says one of its own battle cries or evil laughs when you pick it or
 // click it. Giants speak in the game's giant voice where their class has one.
@@ -7,6 +9,7 @@
 // One volume, set with the slider that opens over the switch, scales the music
 // and the voices. It starts low and is kept for the next visit.
 
+const KEY = "ma-sound";
 const VOLUME_KEY = "ma-volume";
 const DEFAULT_VOLUME = 0.4;
 const AUDIO = new URL("./audio/", import.meta.url);
@@ -20,10 +23,9 @@ const LINES = {
 	mght: { demoman: 12, heavy: 10, pyro: 6, scout: 8, soldier: 9 },
 };
 
-// Always off at load: a reload or a new page never starts the music by itself.
-let on = false;
+let on = true;
 try {
-	sessionStorage.removeItem("ma-sound");
+	on = localStorage.getItem(KEY) !== "off";
 } catch {}
 let vol = DEFAULT_VOLUME;
 try {
@@ -40,6 +42,9 @@ export function soundOn() {
 
 export function setSound(next) {
 	on = Boolean(next);
+	try {
+		localStorage.setItem(KEY, on ? "on" : "off");
+	} catch {}
 	if (!on) voice?.pause();
 	for (const b of buttons) b.setAttribute("aria-pressed", String(on));
 	for (const fn of listeners) fn(on);
@@ -108,8 +113,8 @@ function fade() {
 function syncMusic() {
 	if (!music) return;
 	if (target() > 0 && music.paused) {
-		// A browser lets a page start sound only after a click or key press.
-		// If it still refuses, wait for the next one.
+		// Most browsers block sound until the visitor clicks, taps or presses a
+		// key. When this first try is blocked, start at that first gesture.
 		music.play().then(fade, waitForGesture);
 		return;
 	}
@@ -120,14 +125,16 @@ let waiting = false;
 function waitForGesture() {
 	if (waiting) return;
 	waiting = true;
-	const go = () => {
+	const events = ["pointerdown", "keydown", "touchend"];
+	const go = (e) => {
+		// A first press on the switch itself is someone turning the sound off:
+		// leave it to the switch instead of starting the music under it.
+		if (e.target instanceof Element && e.target.closest("[data-sound], .snd-wrap")) return;
 		waiting = false;
-		removeEventListener("pointerdown", go, true);
-		removeEventListener("keydown", go, true);
+		for (const type of events) removeEventListener(type, go, true);
 		syncMusic();
 	};
-	addEventListener("pointerdown", go, true);
-	addEventListener("keydown", go, true);
+	for (const type of events) addEventListener(type, go, true);
 }
 
 /** Plays a looped track while the switch is on. */
