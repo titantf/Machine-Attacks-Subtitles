@@ -1419,3 +1419,28 @@ h1 {
 		gap: 4px;
 	}
 }
+
+/* A class emblem before a name. The doubled class outranks picture rules such as .ma-pics img and
+   .ma-card img, and this sits last so it wins the ties. */
+img.ma-ci.ma-ci {
+	display: inline-block;
+	width: 1.2em;
+	height: 1.2em;
+	max-width: none;
+	aspect-ratio: auto;
+	margin: 0 0.3em 0 0;
+	padding: 0;
+	border-radius: 0;
+	background: none;
+	vertical-align: -0.25em;
+	object-fit: contain;
+}
+h1 img.ma-ci.ma-ci {
+	width: 1em;
+	height: 1em;
+	margin-inline-end: 0.22em;
+	vertical-align: -0.12em;
+}
+.ma-navbox img.ma-ci.ma-ci {
+	margin-inline-end: 0.22em;
+}

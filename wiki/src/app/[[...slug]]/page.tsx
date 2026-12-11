@@ -6,9 +6,11 @@ import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
+import { ClassIcon } from "@/components/class-icon";
 import { getMDXComponents } from "@/components/mdx";
 import { Backlinks, Navbox } from "@/components/wiki";
 import { backlinksTo, sidebarOrder } from "@/lib/backlinks";
+import { byId, charUrl } from "@/lib/characters";
 import { source } from "@/lib/source";
 
 const SITE = "https://ma.titan.tf";
@@ -97,6 +99,9 @@ export default async function Page(props: PageProps<"/[[...slug]]">) {
 	if (!page) notFound();
 
 	const MDX = page.data.body;
+	// A character or Reaper page puts its class emblem before the name.
+	const who = byId(page.slugs.at(-1) ?? "");
+	const cls = who && charUrl(who.id) === `/${page.slugs.join("/")}` ? who.cls : undefined;
 	return (
 		<DocsPage footer={{ items: neighbours(page) }} full={page.data.full} toc={page.data.toc}>
 			<script
@@ -104,7 +109,10 @@ export default async function Page(props: PageProps<"/[[...slug]]">) {
 				type="application/ld+json"
 			/>
 			{/* The header already says Wiki, so the home page heading is just the game (the tab title keeps "Wiki") */}
-			<DocsTitle>{page.slugs.length === 0 ? "Machine Attacks" : page.data.title}</DocsTitle>
+			<DocsTitle>
+				<ClassIcon cls={cls} />
+				{page.slugs.length === 0 ? "Machine Attacks" : page.data.title}
+			</DocsTitle>
 			<DocsDescription>{page.data.description}</DocsDescription>
 			<DocsBody>
 				<MDX components={getMDXComponents({ a: createRelativeLink(source, page) })} />

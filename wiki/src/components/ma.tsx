@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { ClassIcon, portraitClass } from "@/components/class-icon";
 import { HeroArt } from "@/components/hero-art";
 import { RobotModel } from "@/components/robot-stage";
 
@@ -165,7 +166,10 @@ export function Pics({ items }: { items: [string, string, string?][] }) {
 				const tile = (
 					<figure key={href ? undefined : src}>
 						<img alt={href ? "" : label} height={160} loading="lazy" src={src} width={160} />
-						<figcaption>{label}</figcaption>
+						<figcaption>
+							<ClassIcon cls={portraitClass(src)} />
+							{label}
+						</figcaption>
 					</figure>
 				);
 				return href ? (

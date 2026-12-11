@@ -6,6 +6,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { ClassIcon } from "@/components/class-icon";
 import { RobotModel } from "@/components/robot-stage";
 import { appearancesOf, bossAnchor, castOf, EPISODES, epLabel, episodeOf, linesOf } from "@/lib/cast";
 import { byId, type Character, CHARACTERS, charUrl, GROUPS, groupUrl } from "@/lib/characters";
@@ -40,7 +41,10 @@ export function Infobox({ id }: { id: string }) {
 	const fights = apps.filter((a) => a.fight);
 	return (
 		<aside aria-label={`${c.name} at a glance`} className="ma-ibox not-prose">
-			<p className="ma-ibox-name">{c.name}</p>
+			<p className="ma-ibox-name">
+				<ClassIcon cls={c.cls} />
+				{c.name}
+			</p>
 			<Portrait c={c} />
 			<dl>
 				{c.cls ? (
@@ -183,7 +187,10 @@ function Card({ c, note }: { c: Character; note?: string }) {
 	return (
 		<Link className="ma-card" href={charUrl(c.id)}>
 			<img alt="" height={96} loading="lazy" src={c.face ?? c.img} width={96} />
-			<b>{c.name}</b>
+			<b>
+				<ClassIcon cls={c.cls} />
+				{c.name}
+			</b>
 			<span>{note ?? c.blurb}</span>
 		</Link>
 	);
@@ -244,6 +251,7 @@ export function Navbox() {
 					<p>
 						{CHARACTERS.filter((c) => c.group === g).map((c) => (
 							<Link href={charUrl(c.id)} key={c.id}>
+								<ClassIcon cls={c.cls} />
 								{c.name}
 							</Link>
 						))}

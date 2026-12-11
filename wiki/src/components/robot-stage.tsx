@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { ClassIcon } from "@/components/class-icon";
+
 // The landing page's robot stage (ma.titan.tf/stage.js): the game's own robot
 // models in BLU paint, on a turntable you can drag, with the robot's stand and a
 // slow look around. The wiki loads it from the landing page, outside /wiki.
@@ -221,7 +223,10 @@ export function RobotDeckClient({ robots, label }: { robots: DeckRobot[]; label:
 						role="img"
 					/>
 					<div className="ma-deck-now" aria-live="polite">
-						<b>{robot.name}</b>
+						<b>
+							<ClassIcon cls={robot.cls} />
+							{robot.name}
+						</b>
 						<span>{fmt(robot)}</span>
 					</div>
 				</div>
@@ -244,7 +249,10 @@ export function RobotDeckClient({ robots, label }: { robots: DeckRobot[]; label:
 									onPointerEnter={() => stage?.prefetch(r.model)}
 									type="button"
 								>
-									<b>{r.name}</b>
+									<b>
+										<ClassIcon cls={r.cls} />
+										{r.name}
+									</b>
 									<span>
 										{fmt(r)}
 										{r.eps ? <em>{r.eps}</em> : null}

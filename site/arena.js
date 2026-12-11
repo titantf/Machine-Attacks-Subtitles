@@ -58,7 +58,9 @@ if (arena) {
 		const hp = Number(file.dataset.hp);
 		ghost.textContent = name;
 		ghost.style.setProperty("--len", String(name.length));
-		bossName.textContent = name;
+		// The boss bar shows the same class emblem as the file card.
+		const icon = file.querySelector("h3 .ci");
+		bossName.replaceChildren(...(icon ? [icon.cloneNode()] : []), name);
 		bossHp.textContent = hp.toLocaleString("en-US");
 		bossFill.style.setProperty("--hp", String(Math.max(0.02, hp / TOP_HP)));
 		const art = file.querySelector(".still");

@@ -4,6 +4,7 @@ import { Tab, Tabs } from "fumadocs-ui/components/tabs";
 import defaultMdxComponents from "fumadocs-ui/mdx";
 import type { MDXComponents } from "mdx/types";
 
+import { ClassIcon } from "@/components/class-icon";
 import { Download, DownloadList, DownloadTotal, EpisodeHero, Note, Pics, Robot, Watch } from "@/components/ma";
 import { RobotDeck } from "@/components/robot-deck";
 import { Appearances, Cast, CharacterGrid, Infobox, Lines, Main } from "@/components/wiki";
@@ -16,6 +17,7 @@ export function getMDXComponents(components?: MDXComponents) {
 		Appearances,
 		Cast,
 		CharacterGrid,
+		ClassIcon,
 		Download,
 		DownloadList,
 		DownloadTotal,
