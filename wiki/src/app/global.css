@@ -740,6 +740,52 @@ h1 {
 .ma-bar nav a.pill:hover {
 	background: #ffd05a;
 }
+/* The sound switch, as on the landing: off on every visit, amber while on */
+.ma-bar nav .ma-snd {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	padding: 8px 12px 7px;
+	border: 0;
+	border-radius: 9px;
+	background: none;
+	color: var(--ma-paper);
+	font: 700 15px/1 var(--font-display);
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	cursor: pointer;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+.ma-bar nav .ma-snd:hover {
+	color: #16171a;
+	background: var(--ma-amber);
+}
+.ma-bar nav .ma-snd[aria-pressed="true"] {
+	color: var(--ma-amber);
+}
+.ma-bar nav .ma-snd[aria-pressed="true"]:hover {
+	color: #16171a;
+}
+.ma-snd svg {
+	flex: none;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.ma-snd .snd-cone {
+	fill: currentColor;
+}
+.ma-snd[aria-pressed="true"] .snd-off,
+.ma-snd:not([aria-pressed="true"]) .snd-on {
+	display: none;
+}
+.ma-bar button:focus-visible {
+	outline: 3px solid var(--ma-amber);
+	outline-offset: 3px;
+}
 @media (max-width: 800px) {
 	.ma-bar nav .nav-wide {
 		display: none;
@@ -870,6 +916,17 @@ h1 {
 		margin-left: 4px;
 		padding: 9px 10px 8px;
 	}
+	.ma-bar nav .ma-snd {
+		padding: 7px;
+	}
+	.ma-snd .snd-t {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
 }
 /* Below fumadocs' phone size the wiki has its own bar (title, search, contents button).
    The landing bar scrolls away there so only one bar stays pinned. */
@@ -930,6 +987,9 @@ h1 {
 	}
 	.ma-bar nav a.pill {
 		padding: 9px 8px 8px;
+	}
+	.ma-bar nav .ma-snd {
+		padding: 6px 5px;
 	}
 }
 @media (max-width: 359px) {

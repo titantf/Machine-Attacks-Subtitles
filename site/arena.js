@@ -1,7 +1,10 @@
 // The Reapers arena. Without JS every mission file shows as a card. With JS the
 // portraits become tabs: the picked Reaper stands on the stage (the game's own
 // model in 3D where the device can draw it, its render otherwise) and its file
-// shows beside it.
+// shows beside it. With sound on, the Reaper says one of its lines when you pick
+// it or click it, in the giant voice the bosses use in the game.
+import { say } from "./sound.js";
+
 const arena = document.querySelector("[data-arena]");
 if (arena) {
 	const TOP_HP = 200000;
@@ -15,6 +18,7 @@ if (arena) {
 	const canvas = arena.querySelector("[data-gl]");
 	const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 	const fileOf = (tab) => document.getElementById(tab.getAttribute("aria-controls"));
+	const speak = (tab) => say(tab.querySelector("small")?.textContent, true);
 
 	let stage = null;
 	let picked = tabs[0];
@@ -67,15 +71,19 @@ if (arena) {
 	}
 
 	tabs.forEach((t, n) => {
-		t.addEventListener("click", () => show(t));
+		const pick = (tab, focus) => {
+			if (tab !== picked) speak(tab);
+			show(tab, focus);
+		};
+		t.addEventListener("click", () => pick(t));
 		t.addEventListener("keydown", (e) => {
 			const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
 			if (step) {
 				e.preventDefault();
-				show(tabs[(n + step + tabs.length) % tabs.length], true);
+				pick(tabs[(n + step + tabs.length) % tabs.length], true);
 			} else if (e.key === "Home" || e.key === "End") {
 				e.preventDefault();
-				show(tabs[e.key === "Home" ? 0 : tabs.length - 1], true);
+				pick(tabs[e.key === "Home" ? 0 : tabs.length - 1], true);
 			}
 		});
 		const warm = () => stage?.prefetch(fileOf(t).dataset.model);
@@ -95,7 +103,9 @@ if (arena) {
 			const kit = await import("./stage.js");
 			if (!kit.hasWebGL() || kit.lowPowerDevice()) return;
 			stage = await kit.createStage(canvas, { reducedMotion: reduced });
-			canvas.addEventListener("click", () => stage.spin());
+			canvas.addEventListener("click", () => {
+				if (stage.spin()) speak(picked);
+			});
 			stand(fileOf(picked));
 		} catch {
 			stage = null;

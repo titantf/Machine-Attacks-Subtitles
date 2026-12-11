@@ -5,10 +5,12 @@ import { useEffect, useRef, useState } from "react";
 // The landing page's robot stage (ma.titan.tf/stage.js): the game's own robot
 // models in BLU paint, on a turntable you can drag, with the robot's stand and a
 // slow look around. The wiki loads it from the landing page, outside /wiki.
+// With the sound switch on, a robot says one of its lines when picked or clicked.
 
 type Stage = {
 	load(url: string): Promise<boolean>;
-	spin(): void;
+	/** Answers whether it was a click rather than the end of a drag. */
+	spin(): boolean;
 	prefetch(url: string): Promise<unknown>;
 	dispose(): void;
 };
@@ -16,6 +18,7 @@ type Kit = {
 	hasWebGL(): boolean;
 	lowPowerDevice(): boolean;
 	createStage(canvas: HTMLCanvasElement, options: { reducedMotion: boolean }): Promise<Stage>;
+	say(cls: string, giant: boolean): void;
 };
 
 const STAGE_URL = "/stage.js";
@@ -25,6 +28,11 @@ function loadKit() {
 		.then((k: Kit) => (k.hasWebGL() && !k.lowPowerDevice() ? k : null))
 		.catch(() => null);
 	return kit;
+}
+
+/** The robot says one of its lines, when the sound switch is on. */
+function speak(cls: string | undefined, giant: boolean) {
+	if (cls) void loadKit().then((k) => k?.say(cls, giant));
 }
 
 // A browser draws only so many WebGL canvases at once. Pages with many robots
@@ -110,7 +118,19 @@ function useStage(box: React.RefObject<HTMLElement | null>) {
 }
 
 /** One robot model in a portrait box. The rendered portrait shows until the model stands. */
-export function RobotModel({ model, poster, alt }: { model: string; poster: string; alt: string }) {
+export function RobotModel({
+	model,
+	poster,
+	alt,
+	cls,
+	giant = false,
+}: {
+	model: string;
+	poster: string;
+	alt: string;
+	cls?: string;
+	giant?: boolean;
+}) {
 	const box = useRef<HTMLDivElement>(null);
 	const { stage, canvas, canvasKey } = useStage(box);
 	const [ready, setReady] = useState(false);
@@ -134,7 +154,9 @@ export function RobotModel({ model, poster, alt }: { model: string; poster: stri
 			<canvas
 				aria-label={`${alt} in 3D. Drag to turn, click to spin.`}
 				key={canvasKey}
-				onClick={() => stage?.spin()}
+				onClick={() => {
+					if (stage?.spin()) speak(cls, giant);
+				}}
 				ref={canvas}
 				role="img"
 			/>
@@ -192,7 +214,9 @@ export function RobotDeckClient({ robots, label }: { robots: DeckRobot[]; label:
 					<canvas
 						aria-label={`${robot.name} in 3D. Drag to turn, click to spin.`}
 						key={canvasKey}
-						onClick={() => stage?.spin()}
+						onClick={() => {
+							if (stage?.spin()) speak(robot.cls, robot.giant);
+						}}
 						ref={canvas}
 						role="img"
 					/>
@@ -212,7 +236,10 @@ export function RobotDeckClient({ robots, label }: { robots: DeckRobot[]; label:
 								<button
 									aria-pressed={i === pick}
 									disabled={can3d === false}
-									onClick={() => setPick(i)}
+									onClick={() => {
+										if (i !== pick) speak(r.cls, r.giant);
+										setPick(i);
+									}}
 									onFocus={() => stage?.prefetch(r.model)}
 									onPointerEnter={() => stage?.prefetch(r.model)}
 									type="button"

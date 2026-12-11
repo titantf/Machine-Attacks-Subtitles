@@ -177,6 +177,26 @@ export function Pics({ items }: { items: [string, string][] }) {
 	);
 }
 
+// The class each single robot is in the mission files (scripts/population/mvm_ma_*.pop), for
+// its voice: bosses speak in the giant voice; Late Backup is a normal-size Sniper. Gray Mann is
+// not a robot and says nothing.
+const VOICES: Record<string, [string, boolean]> = {
+	bannai: ["Demoman", true],
+	cymanic: ["Soldier", true],
+	duvada: ["Sniper", true],
+	giantsoldier: ["Soldier", true],
+	jakete: ["Scout", true],
+	keeper: ["Pyro", true],
+	krizauba: ["Medic", true],
+	latebackup: ["Sniper", false],
+	maha: ["Pyro", true],
+	metalgen: ["Spy", true],
+	spencer: ["Heavy", true],
+	tankheavy: ["Heavy", true],
+	tinke: ["Engineer", true],
+	titan: ["Heavy", true],
+};
+
 /** One robot: portrait (in 3D when it has a model in site/models), a quick fact list and what it does. */
 export function Robot({
 	img,
@@ -196,7 +216,13 @@ export function Robot({
 	return (
 		<div className="ma-robot">
 			{model ? (
-				<RobotModel alt={name ?? ""} model={`/models/${model}.glb`} poster={`/img/reapers/${img}.webp`} />
+				<RobotModel
+					alt={name ?? ""}
+					cls={VOICES[model]?.[0]}
+					giant={VOICES[model]?.[1]}
+					model={`/models/${model}.glb`}
+					poster={`/img/reapers/${img}.webp`}
+				/>
 			) : (
 				<img alt={name ?? ""} className="ma-robot-img not-prose" height={240} loading="lazy" src={`/img/reapers/${img}.webp`} width={180} />
 			)}

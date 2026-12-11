@@ -156,6 +156,14 @@ h2 {
 .bar nav a:hover { background: var(--amber); color: var(--ink); }
 .bar nav a.pill { background: var(--amber); color: var(--ink); margin-left: 8px; }
 .bar nav a.pill:hover { background: #ffd05a; }
+/* The sound switch: off on every visit; amber while on */
+.bar nav .snd { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 8px 12px 7px; border: 0; border-radius: 9px; background: none; color: inherit; font: 700 15px/1 var(--display); text-transform: uppercase; letter-spacing: .03em; cursor: pointer; transition: background-color .15s ease, color .15s ease; }
+.bar nav .snd:hover { background: var(--amber); color: var(--ink); }
+.bar nav .snd[aria-pressed="true"] { color: var(--amber); }
+.bar nav .snd[aria-pressed="true"]:hover { color: var(--ink); }
+.snd svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.snd .snd-cone { fill: currentColor; }
+.snd[aria-pressed="true"] .snd-off, .snd:not([aria-pressed="true"]) .snd-on { display: none; }
 
 /* Hero */
 .hero {
@@ -777,6 +785,8 @@ h2 {
 	.bar nav a { font-size: 14px; padding: 9px 7px 8px; }
 	.bar nav a.pill { margin-left: 4px; padding: 9px 10px 8px; }
 	.bar nav .nav-wide { display: none; }
+	.bar nav .snd { padding: 7px; }
+	.snd-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 	.scene { min-height: 64vh; }
 	.scene-in { padding-top: 110px; }
 	.act h3 { flex-direction: column; align-items: flex-start; gap: 10px; }
@@ -825,6 +835,7 @@ h2 {
 	.mark img { height: 22px; }
 	.bar nav a { font-size: 13px; padding: 9px 5px 8px; }
 	.bar nav a.pill { padding: 9px 8px 8px; }
+	.bar nav .snd { padding: 6px 5px; }
 }
 @media (max-width: 359px) {
 	.mark { display: none; }

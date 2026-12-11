@@ -1,8 +1,11 @@
 // The Reaper stage: the game's own robot model, in its BLU paint, wearing the
 // Reaper's hats and holding its weapon, on a turntable. It plays the robot's
 // combat stand with a slow scan on top that gives way to watching the cursor,
-// turns by drag, spins on click, and draws only while on screen.
+// turns by drag, spins on click, and draws only while on screen. With sound on
+// (sound.js), the robot says one of its lines when picked or clicked.
 // A port of the robot stage on the AOT page, without a build step.
+
+export { say, soundSwitch } from "./sound.js";
 
 const REST_YAW = 0.5;
 const BANDS = 24;
@@ -164,7 +167,12 @@ function createTurn(canvas, reduced) {
 	canvas.addEventListener("pointerup", up);
 	canvas.addEventListener("pointercancel", up);
 	return {
-		spin() { if (moved < 4 && !reduced) spinLeft = Math.PI * 2; },
+		// Answers whether it was a click rather than the end of a drag.
+		spin() {
+			if (moved >= 4) return false;
+			if (!reduced) spinLeft = Math.PI * 2;
+			return true;
+		},
 		reset() { yaw = REST_YAW; velocity = 0; spinLeft = 0; },
 		step(delta) {
 			if (!dragging) {

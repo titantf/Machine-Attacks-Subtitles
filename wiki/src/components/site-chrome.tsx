@@ -2,6 +2,8 @@
 // page of ma.titan.tf. Plain <a> on purpose: these go to the landing page, outside the /wiki
 // basePath that next/link would add.
 
+import { SoundSwitch } from "@/components/sound-switch";
+
 const SECTIONS = [
 	{ href: "/#story", label: "Story" },
 	{ href: "/#reapers", label: "Reapers" },
@@ -24,6 +26,7 @@ export function SiteBar() {
 							{s.label}
 						</a>
 					))}
+					<SoundSwitch />
 					<a aria-current="page" className="pill" href="/wiki/">
 						Wiki
 					</a>
