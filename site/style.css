@@ -747,6 +747,52 @@ h2 {
 .foot a:hover { color: var(--amber); }
 
 /* Tablet */
+/* City Never Sleeps pass 2: a visitor's guide to Mann Co. Each act is a lane with its own round map,
+   each episode a numbered stop on a postcard, and a dashed route runs from stop to stop. */
+mark.hl { display: inline-block; padding: .02em .12em 0; margin: 0 .02em; background: var(--hi); color: var(--ink); border-radius: .08em; rotate: -1.5deg; text-shadow: none; }
+
+.scene-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title lane" "sum lane"; align-items: end; column-gap: clamp(24px, 4vw, 64px); }
+.scene-in h3 { grid-area: title; }
+.scene-in .scene-sum { grid-area: sum; }
+.lane { --s: clamp(150px, 16vw, 230px); grid-area: lane; position: relative; isolation: isolate; width: var(--s); height: var(--s); margin-bottom: 6px; border-radius: 50%; rotate: 4deg; box-shadow: 0 0 0 clamp(5px, .6vw, 8px) #efe6d3, 12px 14px 0 clamp(5px, .6vw, 8px) rgba(0, 0, 0, .34); }
+.lane-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; filter: grayscale(.5) brightness(.55); }
+.lane::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: var(--grain), radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--c) 55%, transparent), color-mix(in srgb, var(--c) 70%, #000) 78%); }
+.lane svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lane path { fill: none; stroke: var(--hi); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 1 9; }
+.lane a { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 6px; border-radius: 16px; background: var(--hi); color: var(--ink); font: 800 14px/1 var(--display); text-decoration: none; box-shadow: 0 3px 0 rgba(0, 0, 0, .45); transition: scale .15s ease, background-color .15s ease; }
+.lane a:hover, .lane a:focus-visible { scale: 1.18; background: #fff; }
+.lane-tag { position: absolute; left: 50%; bottom: -10px; translate: -50% 0; rotate: -7deg; white-space: nowrap; padding: 7px 11px 6px; border-radius: 3px; background: var(--hi); color: var(--ink); font: 800 12px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 3px 0 rgba(0, 0, 0, .4); }
+
+.eps { --gap: clamp(64px, 9vw, 130px); gap: var(--gap); }
+.ep { position: relative; }
+.ep + .ep::before {
+	content: "";
+	position: absolute;
+	left: 18%;
+	right: 18%;
+	bottom: 100%;
+	height: var(--gap);
+	background: var(--hi);
+	opacity: .55;
+	-webkit-mask: var(--route-r) center / 100% 100% no-repeat;
+	mask: var(--route-r) center / 100% 100% no-repeat;
+	pointer-events: none;
+}
+.ep:nth-child(odd) + .ep::before { -webkit-mask-image: var(--route-l); mask-image: var(--route-l); }
+.eps {
+	--route-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M86 6 C86 60 14 40 14 94' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-dasharray='.1 12' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+	--route-l: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M14 6 C14 60 86 40 86 94' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-dasharray='.1 12' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+.ep-shot { padding: clamp(8px, .9vw, 12px); background: var(--grain), #efe6d3; border-radius: 3px; box-shadow: 12px 14px 0 rgba(0, 0, 0, .3); rotate: -2deg; }
+.ep:nth-child(even) .ep-shot { rotate: 2deg; }
+.ep .ep-shot:hover, .ep .ep-shot:focus-visible { rotate: 0deg; }
+.ep-shot::before { content: none; }
+.ep-shot img { clip-path: none; border-radius: 1px; }
+.ep-shot::after { content: ""; position: absolute; right: calc(clamp(8px, .9vw, 12px) + 12px); bottom: calc(clamp(8px, .9vw, 12px) + 12px); width: 22px; height: 22px; background: #efe6d3; opacity: .9; clip-path: polygon(40% 0, 100% 0, 100% 60%, 80% 40%, 30% 90%, 10% 70%, 60% 20%); transition: translate .2s ease; }
+.ep-shot:hover::after, .ep-shot:focus-visible::after { translate: 3px -3px; }
+.ep-num { left: -24px; top: -24px; display: grid; place-items: center; min-width: 0; width: clamp(58px, 5.4vw, 76px); height: clamp(58px, 5.4vw, 76px); padding: 0; border-radius: 50%; clip-path: none; background: var(--hi); color: var(--ink); font-size: clamp(22px, 2.4vw, 32px); letter-spacing: -.04em; rotate: -6deg; box-shadow: 0 5px 0 rgba(0, 0, 0, .4); }
+
 @media (max-width: 1000px) {
 	.arena.js { grid-template-columns: minmax(0, 1fr); grid-template-areas: "rolls" "stage" "file"; }
 	.arena.js .stage { min-height: clamp(420px, 70vh, 620px); }
@@ -882,4 +928,20 @@ h2 {
 	.giants li:hover > img { scale: none; }
 	.reel-shot img, .reel-shot::after { transition: none; }
 	.reel-shot:hover img, .reel-shot:hover::after { scale: none; }
+}
+
+/* Phones: the lane map sits beside the act number, and the route runs straight down */
+@media (max-width: 900px) {
+	.ep + .ep::before, .ep:nth-child(odd) + .ep::before { left: 0; right: 0; -webkit-mask-image: var(--route-s); mask-image: var(--route-s); }
+	.eps { --gap: 64px; --route-s: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 10 L50 90' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-dasharray='.1 12' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
+	.ep-num { left: -12px; top: -18px; min-width: 0; }
+}
+@media (max-width: 720px) {
+	.scene-in { grid-template-areas: "title lane" "sum sum"; align-items: start; }
+	.lane { --s: 124px; margin: 12px 4px 0 0; }
+	.lane a { min-width: 24px; height: 24px; padding: 0 4px; font-size: 11px; }
+	.lane-tag { font-size: 10px; padding: 5px 8px 4px; bottom: -14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.lane a, .ep-shot::after { transition: none; }
 }
