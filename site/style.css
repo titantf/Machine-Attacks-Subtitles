@@ -793,6 +793,66 @@ mark.hl { display: inline-block; padding: .02em .12em 0; margin: 0 .02em; backgr
 .ep-shot:hover::after, .ep-shot:focus-visible::after { translate: 3px -3px; }
 .ep-num { left: -24px; top: -24px; display: grid; place-items: center; min-width: 0; width: clamp(58px, 5.4vw, 76px); height: clamp(58px, 5.4vw, 76px); padding: 0; border-radius: 50%; clip-path: none; background: var(--hi); color: var(--ink); font-size: clamp(22px, 2.4vw, 32px); letter-spacing: -.04em; rotate: -6deg; box-shadow: 0 5px 0 rgba(0, 0, 0, .4); }
 
+/* City Never Sleeps passes 3 to 12 */
+
+/* 3. Act titles: a lead-in sticker over the name */
+.act-name { display: block; }
+.act-lead { display: table; margin: 0 0 .32em -.04em; padding: .5em .7em .42em; border-radius: 3px; background: var(--sign); color: var(--ink); font: 800 clamp(14px, 1.3vw, 19px)/1 var(--display); letter-spacing: .05em; text-shadow: none; rotate: -4deg; box-shadow: 0 4px 0 rgba(0, 0, 0, .35); }
+
+/* 4. The villain note, kraft paper taped to the wall */
+.villain figcaption, .credits ul { position: relative; background: var(--grain), #d7c09a; color: #2a2219; box-shadow: 8px 10px 0 rgba(0, 0, 0, .35); }
+.villain figcaption::before, .credits ul::before { content: ""; position: absolute; top: -12px; left: 50%; width: 92px; height: 24px; translate: -50% 0; rotate: -4deg; background: rgba(244, 238, 222, .62); box-shadow: 0 1px 2px rgba(0, 0, 0, .18); }
+.villain figcaption { padding: 22px 20px 18px; rotate: 3deg; color: #3a2f22; }
+.villain figcaption b { color: #a3241f; }
+
+/* 5. Bosses on torn paper panels */
+.giants li::before { clip-path: none; background: var(--grain), var(--g); -webkit-mask: var(--torn-t) 0 0 / 700px 12px repeat-x, linear-gradient(#000 0 0) 0 12px / 100% calc(100% - 24px) no-repeat, var(--torn-b) 0 100% / 700px 12px repeat-x; mask: var(--torn-t) 0 0 / 700px 12px repeat-x, linear-gradient(#000 0 0) 0 12px / 100% calc(100% - 24px) no-repeat, var(--torn-b) 0 100% / 700px 12px repeat-x; }
+.giants li:nth-child(even)::before { -webkit-mask-position: -300px 0, 0 12px, -300px 100%; mask-position: -300px 0, 0 12px, -300px 100%; }
+.giants li { rotate: -.6deg; }
+.giants li:nth-child(even) { rotate: .6deg; }
+.g-tag > span { padding: 6px 9px 5px; border-radius: 3px; background: var(--amber); color: var(--ink); rotate: -3deg; box-shadow: 0 3px 0 rgba(0, 0, 0, .3); }
+
+/* 6. Gray Mann, the last fight, in a spotlight with a catch */
+.giants li.final { rotate: 0deg; }
+.giants li.final::before { background: var(--grain), radial-gradient(38% 120% at 9% 0%, rgba(255, 236, 196, .26), transparent 72%), radial-gradient(60% 80% at 100% 100%, rgba(200, 57, 60, .22), transparent 70%), #141519; }
+.giants li.final h4 { font-size: clamp(34px, 4vw, 60px); }
+.giants li.final .g-tag > span { background: var(--red); color: #fff; border-radius: 999px; padding: 7px 14px 6px; }
+
+/* 7. Logo stamp */
+.logo { position: relative; }
+.logo-stamp { position: absolute; left: .3em; bottom: .02em; padding: .42em .62em .36em; border-radius: 3px; background: var(--red); color: #fff; font: 800 max(13px, .105em)/1 var(--display); letter-spacing: .06em; text-transform: uppercase; text-shadow: none; rotate: 5deg; box-shadow: 0 4px 0 rgba(0, 0, 0, .4); white-space: nowrap; }
+
+/* 8. Reaper file tags as tilted trait stickers, like "STRICT / TERRIFYING / SAVIOR" */
+.file-tag { gap: 10px; }
+.file-tag > * { padding: 8px 11px 7px; box-shadow: 0 3px 0 rgba(0, 0, 0, .35); }
+.file-tag b { rotate: -3deg; }
+.file-tag span { background: var(--sign); color: var(--ink); rotate: 2deg; }
+.file-tag span:last-child { background: var(--amber); color: var(--ink); rotate: -2deg; }
+
+/* 10. Bonus rooms on torn paper, the count as a sticker */
+.room { clip-path: none; background: var(--grain), var(--f); -webkit-mask: var(--torn-t) 0 0 / 700px 12px repeat-x, linear-gradient(#000 0 0) 0 12px / 100% calc(100% - 24px) no-repeat, var(--torn-b) 0 100% / 700px 12px repeat-x; mask: var(--torn-t) 0 0 / 700px 12px repeat-x, linear-gradient(#000 0 0) 0 12px / 100% calc(100% - 24px) no-repeat, var(--torn-b) 0 100% / 700px 12px repeat-x; }
+.room:nth-child(even) { -webkit-mask-position: -260px 0, 0 12px, -260px 100%; mask-position: -260px 0, 0 12px, -260px 100%; }
+.room .room-n { justify-self: start; padding: 8px 12px 7px; border-radius: 3px; background: var(--k); color: var(--ink); rotate: -3deg; box-shadow: 0 4px 0 rgba(0, 0, 0, .3); }
+.room-n b { font-size: clamp(34px, 3.4vw, 50px); }
+
+/* 11. The two full runs as postcards, episode jumps as round stops */
+.reel { clip-path: none; background: none; }
+.reel-shot { overflow: visible; padding: clamp(8px, .9vw, 12px); background: var(--grain), #efe6d3; border-radius: 3px; rotate: -1.5deg; box-shadow: 12px 14px 0 rgba(0, 0, 0, .3); transition: rotate .25s ease; }
+.reel:nth-child(even) .reel-shot { rotate: 1.5deg; }
+.reel .reel-shot:hover, .reel .reel-shot:focus-visible { rotate: 0deg; }
+.reel-shot:hover img { scale: none; }
+.reel-len { right: calc(clamp(8px, .9vw, 12px) + 10px); bottom: calc(clamp(8px, .9vw, 12px) + 10px); }
+.reel-text { padding: clamp(24px, 2.8vw, 36px) 0 0; }
+.reel-eps { padding: 16px 0 0; gap: 8px; }
+.reel-eps a { display: grid; place-items: center; min-width: 42px; height: 42px; padding: 0 9px; border-radius: 21px; background: rgba(255, 255, 255, .1); font-size: 14px; }
+.reel-eps a:hover, .reel-eps a:focus-visible { background: var(--amber); color: var(--ink); }
+
+/* 12. Credits on a taped paper note */
+.credits ul { padding: clamp(24px, 3vw, 36px) clamp(22px, 3vw, 40px); rotate: -.8deg; color: #3a2f22; }
+.credits ul b, .credits ul a { color: #1d1812; }
+.credits ul a { text-decoration-color: rgba(163, 36, 31, .55); }
+.credits ul a:hover, .credits ul a:focus-visible { color: #a3241f; text-decoration-color: #a3241f; }
+
 @media (max-width: 1000px) {
 	.arena.js { grid-template-columns: minmax(0, 1fr); grid-template-areas: "rolls" "stage" "file"; }
 	.arena.js .stage { min-height: clamp(420px, 70vh, 620px); }
@@ -944,4 +1004,14 @@ mark.hl { display: inline-block; padding: .02em .12em 0; margin: 0 .02em; backgr
 }
 @media (prefers-reduced-motion: reduce) {
 	.lane a, .ep-shot::after { transition: none; }
+}
+
+@media (max-width: 720px) {
+	.villain figcaption { padding: 16px 14px 14px; font-size: 14.5px; }
+	.logo-stamp { left: .1em; bottom: -.35em; }
+	.giants li, .giants li:nth-child(even) { rotate: 0deg; }
+	.giants li.final .g-tag > span { border-radius: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.reel-shot { transition: none; }
 }
