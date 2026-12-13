@@ -1,0 +1,4 @@
+{
+ "robots/sentry-buster-giant.glb": { "skip": "A Sentry Buster carries no weapon and has no class skeleton to pose." },
+ "robots/error-buster-giant.glb": { "skip": "Sentry Buster model (Error Buster, Charger Buster): no weapon, no class skeleton." }
+}

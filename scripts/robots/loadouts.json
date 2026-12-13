@@ -1,0 +1,2652 @@
+{
+ "assasin.glb": {
+  "robots": [
+   "Assasin"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_xms_cold_shoulder",
+    "spawns": 2
+   }
+  ]
+ },
+ "bannai.glb": {
+  "robots": [
+   "Bannai",
+   "Bannai Clone"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_grenadelauncher",
+    "spawns": 3
+   },
+   {
+    "slot": "item1",
+    "held": "c_claidheamohmor",
+    "spawns": 2
+   },
+   {
+    "slot": "melee",
+    "held": "c_shogun_katana",
+    "spawns": 2
+   },
+   {
+    "slot": "melee",
+    "held": "c_scotland_shard",
+    "spawns": 1
+   },
+   {
+    "slot": "primary",
+    "held": "c_stickybomb_launcher",
+    "spawns": 1
+   }
+  ]
+ },
+ "blooddrinker.glb": {
+  "robots": [
+   "BloodDrinker"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_smg",
+    "spawns": 2
+   }
+  ]
+ },
+ "champion.glb": {
+  "robots": [
+   "Champion"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": null,
+    "spawns": 2
+   }
+  ]
+ },
+ "cymanic.glb": {
+  "robots": [
+   "Cymanic",
+   "Cymanic Clone"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_rocketlauncher",
+    "spawns": 4
+   },
+   {
+    "slot": "melee",
+    "held": "c_pickaxe_s2",
+    "spawns": 2
+   },
+   {
+    "slot": "secondary",
+    "held": "c_shotgun",
+    "spawns": 2
+   },
+   {
+    "slot": "primary",
+    "held": "c_directhit",
+    "spawns": 1
+   }
+  ]
+ },
+ "deadlychaos.glb": {
+  "robots": [
+   "DeadlyChaos"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_quadball",
+    "spawns": 2
+   }
+  ]
+ },
+ "duvada.glb": {
+  "robots": [
+   "Duvada",
+   "Duvada Clone"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_pro_smg",
+    "spawns": 3
+   },
+   {
+    "slot": "secondary",
+    "held": "c_smg",
+    "spawns": 2
+   },
+   {
+    "slot": "item1",
+    "held": "urinejar",
+    "spawns": 2
+   },
+   {
+    "slot": "item2",
+    "held": "c_bow",
+    "spawns": 2
+   }
+  ]
+ },
+ "giantsoldier.glb": {
+  "robots": [
+   "Giant Soldier Boss"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_bet_rocketlauncher",
+    "spawns": 2
+   }
+  ]
+ },
+ "godblesser.glb": {
+  "robots": [
+   "GodBlesser"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_proto_medigun",
+    "spawns": 2
+   }
+  ]
+ },
+ "hellsucker.glb": {
+  "robots": [
+   "HellSucker"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_flamethrower",
+    "spawns": 2
+   }
+  ]
+ },
+ "jakete.glb": {
+  "robots": [
+   "Jakete",
+   "Jakete Clone"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_scattergun",
+    "spawns": 2
+   },
+   {
+    "slot": "item1",
+    "held": "c_sd_cleaver",
+    "spawns": 2
+   },
+   {
+    "slot": "melee",
+    "held": "c_wooden_bat",
+    "spawns": 2
+   },
+   {
+    "slot": "secondary",
+    "held": "c_pistol",
+    "spawns": 1
+   },
+   {
+    "slot": "item2",
+    "held": "c_double_barrel",
+    "spawns": 1
+   },
+   {
+    "slot": "secondary",
+    "held": "c_shortstop",
+    "spawns": 1
+   }
+  ]
+ },
+ "keeper.glb": {
+  "robots": [
+   "Keeper"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_rift_fire_axe",
+    "spawns": 4
+   }
+  ]
+ },
+ "krizauba.glb": {
+  "robots": [
+   "KrizaUba",
+   "KrizaUba Clone"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_medigun",
+    "spawns": 5
+   },
+   {
+    "slot": "secondary",
+    "held": "c_proto_medigun",
+    "spawns": 2
+   },
+   {
+    "slot": "primary",
+    "held": "c_syringegun",
+    "spawns": 1
+   },
+   {
+    "slot": "primary",
+    "held": "c_proto_syringegun",
+    "spawns": 1
+   }
+  ]
+ },
+ "latebackup.glb": {
+  "robots": [
+   "Late Backup"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_smg",
+    "spawns": 2
+   }
+  ]
+ },
+ "maha.glb": {
+  "robots": [
+   "Maha",
+   "Maha Clone"
+  ],
+  "variants": [
+   {
+    "slot": "item1",
+    "held": "c_scorch_shot",
+    "spawns": 3
+   },
+   {
+    "slot": "primary",
+    "held": "c_flamethrower",
+    "spawns": 2
+   },
+   {
+    "slot": "melee",
+    "held": "c_fireaxe_pyro",
+    "spawns": 1
+   },
+   {
+    "slot": "primary",
+    "held": "c_degreaser",
+    "spawns": 1
+   },
+   {
+    "slot": "melee",
+    "held": "c_drg_thirddegree",
+    "spawns": 1
+   },
+   {
+    "slot": "primary",
+    "held": "c_flameball",
+    "spawns": 1
+   }
+  ]
+ },
+ "metalgen.glb": {
+  "robots": [
+   "Metalgen",
+   "Metalgen Clone"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_knife",
+    "spawns": 2
+   },
+   {
+    "slot": "secondary",
+    "held": "c_revolver",
+    "spawns": 2
+   },
+   {
+    "slot": "melee",
+    "held": "c_switchblade",
+    "spawns": 2
+   },
+   {
+    "slot": "secondary",
+    "held": "c_snub_nose",
+    "spawns": 2
+   },
+   {
+    "slot": "secondary",
+    "held": "c_dex_revolver",
+    "spawns": 1
+   }
+  ]
+ },
+ "nuclearmaster.glb": {
+  "robots": [
+   "NuclearMaster"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_bet_rocketlauncher",
+    "spawns": 2
+   }
+  ]
+ },
+ "robots/accurately-sniper.glb": {
+  "robots": [
+   "Accurately Sniper",
+   "Sniper Fighter 02"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_sniperrifle",
+    "spawns": 30
+   }
+  ]
+ },
+ "robots/adaptive-zombie.glb": {
+  "robots": [
+   "Adaptive Zombie"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_scimitar",
+    "spawns": 3
+   }
+  ]
+ },
+ "robots/advanced-samurai-soldier.glb": {
+  "robots": [
+   "Advanced Samurai Soldier"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_shogun_katana_soldier",
+    "spawns": 10
+   }
+  ]
+ },
+ "robots/alien.glb": {
+  "robots": [
+   "Alien"
+  ],
+  "variants": [
+   {
+    "slot": "primary2",
+    "held": "c_drg_cowmangler",
+    "spawns": 2
+   }
+  ]
+ },
+ "robots/annoying-scout.glb": {
+  "robots": [
+   "Annoying Scout"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_candy_cane",
+    "spawns": 10
+   }
+  ]
+ },
+ "robots/ant-scout.glb": {
+  "robots": [
+   "Ant Scout"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_xms_giftwrap",
+    "spawns": 3
+   }
+  ]
+ },
+ "robots/armored-annoying-scout.glb": {
+  "robots": [
+   "Armored Annoying Scout"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_candy_cane",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/armored-blast-soldier.glb": {
+  "robots": [
+   "Armored Blast Soldier",
+   "Blast Soldier"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_liberty_launcher",
+    "spawns": 2
+   }
+  ]
+ },
+ "robots/armored-giant-deflector-heavy.glb": {
+  "robots": [
+   "Armored Giant Deflector Heavy"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_minigun",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/armored-giant-demoknight.glb": {
+  "robots": [
+   "Armored Giant Demoknight",
+   "Chief Tavish"
+  ],
+  "variants": [
+   {
+    "slot": "item1",
+    "held": "c_claymore",
+    "spawns": 2
+   }
+  ]
+ },
+ "robots/armored-heater.glb": {
+  "robots": [
+   "Armored Heater"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_canton",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/armored-minicrit-soldier.glb": {
+  "robots": [
+   "Armored Minicrit Soldier"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_rocketlauncher",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/armored-resistant-soldier.glb": {
+  "robots": [
+   "Armored Resistant Soldier"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_rocketlauncher",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/armored-sandman-scout-giant.glb": {
+  "robots": [
+   "Armored Sandman Scout"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_wooden_bat",
+    "spawns": 5
+   }
+  ]
+ },
+ "robots/armored-zombie.glb": {
+  "robots": [
+   "Armored Zombie"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_fists_of_steel",
+    "spawns": 3
+   }
+  ]
+ },
+ "robots/axtinguisher-executor.glb": {
+  "robots": [
+   "Axtinguisher Executor"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_axtinguisher_pyro",
+    "spawns": 3
+   }
+  ]
+ },
+ "robots/backburner.glb": {
+  "robots": [
+   "Backburner"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_backburner",
+    "spawns": 4
+   }
+  ]
+ },
+ "robots/baseball-zombie.glb": {
+  "robots": [
+   "Baseball Zombie"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_wooden_bat",
+    "spawns": 3
+   }
+  ]
+ },
+ "robots/black-box-rocket.glb": {
+  "robots": [
+   "Black Box Rocket"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_blackbox",
+    "spawns": 2
+   }
+  ]
+ },
+ "robots/blast-absorber.glb": {
+  "robots": [
+   "Armored Blast Absorber",
+   "Blast Absorber"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_blackbox",
+    "spawns": 8
+   }
+  ]
+ },
+ "robots/blazing-zombie.glb": {
+  "robots": [
+   "Blazing Zombie"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_boxing_gloves",
+    "spawns": 3
+   }
+  ]
+ },
+ "robots/bleeder-zombie.glb": {
+  "robots": [
+   "Bleeder Zombie"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_wood_machete",
+    "spawns": 3
+   }
+  ]
+ },
+ "robots/bleeder.glb": {
+  "robots": [
+   "Bleeder"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_wood_machete",
+    "spawns": 2
+   }
+  ]
+ },
+ "robots/bonk-scout.glb": {
+  "robots": [
+   "Bonk Scout"
+  ],
+  "variants": [
+   {
+    "slot": "item1",
+    "held": "c_energy_drink",
+    "spawns": 6
+   }
+  ]
+ },
+ "robots/boomer.glb": {
+  "robots": [
+   "Armored Boomer",
+   "Boomer"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_caber",
+    "spawns": 12
+   }
+  ]
+ },
+ "robots/bowman-rapid-fire-giant.glb": {
+  "robots": [
+   "Bowman Rapid Fire"
+  ],
+  "variants": [
+   {
+    "slot": "item2",
+    "held": "c_bow",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/boxer.glb": {
+  "robots": [
+   "Armored Boxer",
+   "Boxer",
+   "Boxer Heavy",
+   "Heavyweight Champ"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_boxing_gloves",
+    "spawns": 26
+   }
+  ]
+ },
+ "robots/bullet-absorber.glb": {
+  "robots": [
+   "Armored Bullet Absorber",
+   "Bullet Absorber"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_gatling_gun",
+    "spawns": 8
+   }
+  ]
+ },
+ "robots/burning-knight.glb": {
+  "robots": [
+   "Burning Knight"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_rift_fire_mace",
+    "spawns": 3
+   }
+  ]
+ },
+ "robots/butcher.glb": {
+  "robots": [
+   "Armored Butcher",
+   "Butcher"
+  ],
+  "variants": [
+   {
+    "slot": "item1",
+    "held": "c_sd_cleaver",
+    "spawns": 19
+   }
+  ]
+ },
+ "robots/captain-beast-giant.glb": {
+  "robots": [
+   "Captain Beast"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_gatling_gun",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/captain-punch-giant.glb": {
+  "robots": [
+   "Captain Punch"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_fists_of_steel",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/chaos-sniper.glb": {
+  "robots": [
+   "Chaos Sniper",
+   "Hitman Sniper"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_pro_rifle",
+    "spawns": 6
+   }
+  ]
+ },
+ "robots/chaos.glb": {
+  "robots": [
+   "Armored Chaos",
+   "Chaos"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_reserve_shooter",
+    "spawns": 18
+   }
+  ]
+ },
+ "robots/chief-blast-soldier-giant.glb": {
+  "robots": [
+   "Chief Blast Soldier"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_liberty_launcher",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/chief-concheror-soldier-giant.glb": {
+  "robots": [
+   "Chief Concheror Soldier"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_rocketlauncher",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/compact-sir-nukesalot-giant.glb": {
+  "robots": [
+   "Compact Sir Nukesalot",
+   "Sir Nukesalot"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_demo_cannon",
+    "spawns": 2
+   }
+  ]
+ },
+ "robots/concussive-zombie.glb": {
+  "robots": [
+   "Concussive Zombie"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_sledgehammer",
+    "spawns": 3
+   }
+  ]
+ },
+ "robots/crit-absorber.glb": {
+  "robots": [
+   "Armored Crit Absorber",
+   "Crit Absorber"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_scotland_shard",
+    "spawns": 8
+   }
+  ]
+ },
+ "robots/crocodile.glb": {
+  "robots": [
+   "Crocodile"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_croc_knife",
+    "spawns": 2
+   }
+  ]
+ },
+ "robots/demoknight.glb": {
+  "robots": [
+   "Armored Demoknight",
+   "Demoknight"
+  ],
+  "variants": [
+   {
+    "slot": "item1",
+    "held": "c_claymore",
+    "spawns": 31
+   }
+  ]
+ },
+ "robots/demoman-fighter-01-giant.glb": {
+  "robots": [
+   "Demoman Fighter 01"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_lochnload",
+    "spawns": 6
+   }
+  ]
+ },
+ "robots/demoman-fighter-03-giant.glb": {
+  "robots": [
+   "Demoman Fighter 03"
+  ],
+  "variants": [
+   {
+    "slot": "item1",
+    "held": "c_claymore",
+    "spawns": 5
+   },
+   {
+    "slot": "melee",
+    "held": "c_bottle",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/demoman-fighter-04-giant.glb": {
+  "robots": [
+   "Demoman Fighter 04"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_grenadelauncher",
+    "spawns": 6
+   }
+  ]
+ },
+ "robots/demoman.glb": {
+  "robots": [
+   "Burst Fire Demo",
+   "Demoman",
+   "Tiny Demoman"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_grenadelauncher",
+    "spawns": 100
+   }
+  ]
+ },
+ "robots/detonator-pyro.glb": {
+  "robots": [
+   "Detonator Pyro",
+   "Firework Man"
+  ],
+  "variants": [
+   {
+    "slot": "item1",
+    "held": "c_detonator",
+    "spawns": 25
+   }
+  ]
+ },
+ "robots/direct-hit-blast-soldier-giant.glb": {
+  "robots": [
+   "Direct Hit Blast Soldier"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_directhit",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/elite-demoman-giant.glb": {
+  "robots": [
+   "Armored Elite Demoman",
+   "Elite Demoman"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_paintrain",
+    "spawns": 8
+   }
+  ]
+ },
+ "robots/elite-heavy-giant.glb": {
+  "robots": [
+   "Armored Elite Heavy",
+   "Elite Heavy"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_tomislav",
+    "spawns": 8
+   }
+  ]
+ },
+ "robots/elite-pyro-giant.glb": {
+  "robots": [
+   "Armored Elite Pyro",
+   "Elite Pyro"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_rainblower",
+    "spawns": 8
+   }
+  ]
+ },
+ "robots/elite-scout-giant.glb": {
+  "robots": [
+   "Armored Elite Scout",
+   "Elite Scout"
+  ],
+  "variants": [
+   {
+    "slot": "item2",
+    "held": "c_soda_popper",
+    "spawns": 8
+   }
+  ]
+ },
+ "robots/elite-sniper-giant.glb": {
+  "robots": [
+   "Armored Elite Sniper",
+   "Elite Sniper"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_pro_smg",
+    "spawns": 8
+   }
+  ]
+ },
+ "robots/elite-soldier-giant.glb": {
+  "robots": [
+   "Armored Elite Soldier",
+   "Elite Soldier"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_liberty_launcher",
+    "spawns": 8
+   }
+  ]
+ },
+ "robots/engineer.glb": {
+  "robots": [
+   "Engineer"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_shotgun",
+    "spawns": 17
+   }
+  ]
+ },
+ "robots/error-buster-giant.glb": {
+  "robots": [
+   "Charger Buster",
+   "Error Buster"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_grenadelauncher",
+    "spawns": 24
+   }
+  ]
+ },
+ "robots/extended-backup-soldier.glb": {
+  "robots": [
+   "Extended Backup Soldier"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_rocketlauncher",
+    "spawns": 6
+   }
+  ]
+ },
+ "robots/extended-buff-soldier.glb": {
+  "robots": [
+   "Extended Buff Soldier"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_rocketlauncher",
+    "spawns": 5
+   }
+  ]
+ },
+ "robots/extended-conch-soldier.glb": {
+  "robots": [
+   "Extended Conch Soldier"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_rocketlauncher",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/fast-scorch-shot.glb": {
+  "robots": [
+   "Fast Scorch Shot"
+  ],
+  "variants": [
+   {
+    "slot": "item1",
+    "held": "c_scorch_shot",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/fast-spiner-heavy.glb": {
+  "robots": [
+   "Fast Spiner Heavy"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_tomislav",
+    "spawns": 2
+   }
+  ]
+ },
+ "robots/faster-scout.glb": {
+  "robots": [
+   "Faster Scout"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_holymackerel",
+    "spawns": 3
+   }
+  ]
+ },
+ "robots/fire-absorber.glb": {
+  "robots": [
+   "Armored Fire Absorber",
+   "Fire Absorber"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_degreaser",
+    "spawns": 8
+   }
+  ]
+ },
+ "robots/flying-scout.glb": {
+  "robots": [
+   "Flying Scout"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_bonk_bat",
+    "spawns": 2
+   }
+  ]
+ },
+ "robots/force-a-nature-scout.glb": {
+  "robots": [
+   "Force-A-Nature Scout"
+  ],
+  "variants": [
+   {
+    "slot": "item2",
+    "held": "c_double_barrel",
+    "spawns": 12
+   }
+  ]
+ },
+ "robots/force-a-nature-super-scout-giant.glb": {
+  "robots": [
+   "Force-a-Nature Super Scout"
+  ],
+  "variants": [
+   {
+    "slot": "item2",
+    "held": "c_double_barrel",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/force-a-nature.glb": {
+  "robots": [
+   "Force a Nature"
+  ],
+  "variants": [
+   {
+    "slot": "item2",
+    "held": "c_double_barrel",
+    "spawns": 16
+   }
+  ]
+ },
+ "robots/force-of-nature.glb": {
+  "robots": [
+   "Armored Force of Nature",
+   "Force of Nature"
+  ],
+  "variants": [
+   {
+    "slot": "item2",
+    "held": "c_double_barrel",
+    "spawns": 13
+   }
+  ]
+ },
+ "robots/giant-airblast-pyro.glb": {
+  "robots": [
+   "Armored Giant Airblast Pyro",
+   "Giant Airblast Pyro"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_degreaser",
+    "spawns": 8
+   }
+  ]
+ },
+ "robots/giant-backburner-pyro.glb": {
+  "robots": [
+   "Boss: Giant Pyro Backburner",
+   "Giant Backburner Pyro",
+   "Giant Pyro Backburner"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_backburner",
+    "spawns": 4
+   }
+  ]
+ },
+ "robots/giant-black-box-soldier.glb": {
+  "robots": [
+   "Giant Black Box Soldier"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_blackbox",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/giant-demoknight.glb": {
+  "robots": [
+   "Giant Demoknight"
+  ],
+  "variants": [
+   {
+    "slot": "item1",
+    "held": "c_claymore",
+    "spawns": 13
+   }
+  ]
+ },
+ "robots/giant-flare-pyro.glb": {
+  "robots": [
+   "Armored Giant Flare Pyro",
+   "Giant Flare Pyro"
+  ],
+  "variants": [
+   {
+    "slot": "item1",
+    "held": "c_detonator",
+    "spawns": 14
+   }
+  ]
+ },
+ "robots/giant-guardian-demoman.glb": {
+  "robots": [
+   "Armored Giant Burst Fire Demo",
+   "Demoman Fighter 02",
+   "Giant Burst Fire Demo",
+   "Giant Demoman",
+   "Giant Guardian Demoman",
+   "Giant Rapid Fire Demo Chief",
+   "Giant Rapid Fire Demoman",
+   "Titan Demoman"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_grenadelauncher",
+    "spawns": 45
+   }
+  ]
+ },
+ "robots/giant-heavy.glb": {
+  "robots": [
+   "Giant Heavy",
+   "Heavy Fighter 01",
+   "Titan Heavy"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_minigun",
+    "spawns": 45
+   },
+   {
+    "slot": "primary",
+    "held": "c_canton",
+    "spawns": 2
+   }
+  ]
+ },
+ "robots/giant-indiadan-heavy.glb": {
+  "robots": [
+   "Armored Giant Indiadan Heavy",
+   "Giant Indiadan Heavy",
+   "Giant Indian Heavy"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_bear_claw",
+    "spawns": 18
+   }
+  ]
+ },
+ "robots/giant-iron-burst-demo.glb": {
+  "robots": [
+   "Giant Iron Burst Demo"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_quadball",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/giant-jumping-sandman.glb": {
+  "robots": [
+   "Giant Jumping Sandman"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_wooden_bat",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/giant-natasha-heavy.glb": {
+  "robots": [
+   "Giant Natascha Heavy",
+   "Giant Natasha Heavy"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_minigun_natascha",
+    "spawns": 2
+   }
+  ]
+ },
+ "robots/giant-pyro-super-pusher.glb": {
+  "robots": [
+   "Giant Pyro Super Pusher"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_degreaser",
+    "spawns": 17
+   }
+  ]
+ },
+ "robots/giant-pyro.glb": {
+  "robots": [
+   "Giant Pyro"
+  ],
+  "variants": [
+   {
+    "slot": "item1",
+    "held": "c_scorch_shot",
+    "spawns": 2
+   },
+   {
+    "slot": "primary",
+    "held": "c_flamethrower",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/giant-scout.glb": {
+  "robots": [
+   "Giant Scout"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_bat",
+    "spawns": 2
+   }
+  ]
+ },
+ "robots/giant-soldier-boss.glb": {
+  "robots": [
+   "Armored Giant Charged Soldier",
+   "Giant Charged Soldier",
+   "Giant Crit Soldier",
+   "Giant Soldier"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_bet_rocketlauncher",
+    "spawns": 26
+   }
+  ]
+ },
+ "robots/giant-stuner-scout.glb": {
+  "robots": [
+   "Giant Stuner Scout",
+   "Super Stuner Scout"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_wooden_bat",
+    "spawns": 16
+   }
+  ]
+ },
+ "robots/giant-sydney-sniper.glb": {
+  "robots": [
+   "Giant Sydney Sniper"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_sydney_sleeper",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/glass-cannon-zombie.glb": {
+  "robots": [
+   "Glass Cannon Zombie"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_paintrain",
+    "spawns": 3
+   }
+  ]
+ },
+ "robots/headtaker.glb": {
+  "robots": [
+   "Headtaker"
+  ],
+  "variants": [
+   {
+    "slot": "item1",
+    "held": "c_headtaker",
+    "spawns": 3
+   }
+  ]
+ },
+ "robots/healer-medic.glb": {
+  "robots": [
+   "Armored Healer Medic",
+   "Healer Medic"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_proto_medigun",
+    "spawns": 9
+   }
+  ]
+ },
+ "robots/heavy-fighter-02-giant.glb": {
+  "robots": [
+   "Heavy Fighter 02"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_shotgun",
+    "spawns": 6
+   }
+  ]
+ },
+ "robots/heavy-fighter-03-giant.glb": {
+  "robots": [
+   "Heavy Fighter 03"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": null,
+    "spawns": 6
+   }
+  ]
+ },
+ "robots/heavy-fighter-04-giant.glb": {
+  "robots": [
+   "Heavy Fighter 04"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_minigun_natascha",
+    "spawns": 2
+   }
+  ]
+ },
+ "robots/heavy-shotgun.glb": {
+  "robots": [
+   "Heavy Shotgun"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_shotgun",
+    "spawns": 5
+   }
+  ]
+ },
+ "robots/heavy-shotguner.glb": {
+  "robots": [
+   "Heavy Shotguner"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_russian_riot",
+    "spawns": 28
+   }
+  ]
+ },
+ "robots/heavy-zombie.glb": {
+  "robots": [
+   "Heavy Zombie"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_bear_claw",
+    "spawns": 3
+   }
+  ]
+ },
+ "robots/heavy.glb": {
+  "robots": [
+   "Heavy",
+   "Tiny Heavy"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_minigun",
+    "spawns": 98
+   }
+  ]
+ },
+ "robots/heller.glb": {
+  "robots": [
+   "Armored Heller",
+   "Heller"
+  ],
+  "variants": [
+   {
+    "slot": "item1",
+    "held": "c_flaregun_pyro",
+    "spawns": 6
+   }
+  ]
+ },
+ "robots/hunter.glb": {
+  "robots": [
+   "Armored Hunter",
+   "Bowman",
+   "Hunter"
+  ],
+  "variants": [
+   {
+    "slot": "item2",
+    "held": "c_bow",
+    "spawns": 51
+   }
+  ]
+ },
+ "robots/infernal-guardian-demo.glb": {
+  "robots": [
+   "Infernal Guardian"
+  ],
+  "variants": [
+   {
+    "slot": "melee_allclass",
+    "held": "c_demo_sultan_sword",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/infernal-guardian.glb": {
+  "robots": [
+   "Infernal Guardian"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_rift_fire_axe",
+    "spawns": 3
+   }
+  ]
+ },
+ "robots/iron-heavy-giant.glb": {
+  "robots": [
+   "Armored Steel Gauntlet",
+   "Iron Heavy",
+   "Steel Gauntlet"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_fists_of_steel",
+    "spawns": 53
+   }
+  ]
+ },
+ "robots/loch-n-demoman.glb": {
+  "robots": [
+   "Loch-N-Demoman"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_lochnload",
+    "spawns": 2
+   }
+  ]
+ },
+ "robots/luck-or-bad.glb": {
+  "robots": [
+   "Luck or Bad"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_shogun_warfan",
+    "spawns": 5
+   }
+  ]
+ },
+ "robots/machine-sniper.glb": {
+  "robots": [
+   "Armored Giant Unzoom Sniper",
+   "Giant Unzoom Shooter Sniper",
+   "Machine Sniper",
+   "Unzoom Shooter Sniper Chief"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_bazaar_sniper",
+    "spawns": 30
+   }
+  ]
+ },
+ "robots/major-bomber-giant.glb": {
+  "robots": [
+   "Major Bomber"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_grenadelauncher",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/medic-fighter-03-giant.glb": {
+  "robots": [
+   "Medic Fighter 03",
+   "Quick-Fix Medic"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_proto_medigun",
+    "spawns": 5
+   }
+  ]
+ },
+ "robots/medic.glb": {
+  "robots": [
+   "Armored Giant Medic",
+   "Armored Uber Medic",
+   "Giant Medic",
+   "Medic",
+   "Medic Fighter 01",
+   "Medic Fighter 02",
+   "Medic Fighter 04",
+   "Tiny Medic"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_medigun",
+    "spawns": 76
+   },
+   {
+    "slot": "secondary",
+    "held": "c_proto_medigun",
+    "spawns": 4
+   },
+   {
+    "slot": "primary",
+    "held": "c_syringegun",
+    "spawns": 4
+   }
+  ]
+ },
+ "robots/medical-zombie.glb": {
+  "robots": [
+   "Medical Zombie"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_ubersaw",
+    "spawns": 3
+   }
+  ]
+ },
+ "robots/milkman.glb": {
+  "robots": [
+   "Armored Milkman",
+   "Milkman"
+  ],
+  "variants": [
+   {
+    "slot": "item1",
+    "held": "c_madmilk",
+    "spawns": 18
+   }
+  ]
+ },
+ "robots/minicrit-soldier.glb": {
+  "robots": [
+   "Minicrit Soldier"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_pickaxe_s2",
+    "spawns": 25
+   },
+   {
+    "slot": "primary",
+    "held": "c_rocketlauncher",
+    "spawns": 6
+   }
+  ]
+ },
+ "robots/natascha-heavy.glb": {
+  "robots": [
+   "Natascha Heavy",
+   "NatashaHeavy"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_minigun_natascha",
+    "spawns": 4
+   }
+  ]
+ },
+ "robots/not-so-arsonic-archer.glb": {
+  "robots": [
+   "Not-So Arsonic Archer"
+  ],
+  "variants": [
+   {
+    "slot": "item2",
+    "held": "c_bow",
+    "spawns": 3
+   }
+  ]
+ },
+ "robots/piss-shooter-sniper.glb": {
+  "robots": [
+   "Piss Shooter Sniper"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_sydney_sleeper",
+    "spawns": 11
+   }
+  ]
+ },
+ "robots/piss-thrower.glb": {
+  "robots": [
+   "Armored Piss Thrower",
+   "Piss Thrower"
+  ],
+  "variants": [
+   {
+    "slot": "item1",
+    "held": "urinejar",
+    "spawns": 13
+   }
+  ]
+ },
+ "robots/pusher.glb": {
+  "robots": [
+   "Armored Pusher",
+   "Pusher",
+   "Pusher Pyro"
+  ],
+  "variants": [
+   {
+    "slot": "item1",
+    "held": "c_scorch_shot",
+    "spawns": 13
+   }
+  ]
+ },
+ "robots/pyro-fighter-02-giant.glb": {
+  "robots": [
+   "Pyro Fighter 02"
+  ],
+  "variants": [
+   {
+    "slot": "item1",
+    "held": "c_flaregun_pyro",
+    "spawns": 6
+   }
+  ]
+ },
+ "robots/pyro-fighter-03-giant.glb": {
+  "robots": [
+   "Pyro Fighter 03"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_axtinguisher_pyro",
+    "spawns": 2
+   }
+  ]
+ },
+ "robots/pyro-fighter-04-giant.glb": {
+  "robots": [
+   "Pyro Fighter 04"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_sledgehammer",
+    "spawns": 2
+   }
+  ]
+ },
+ "robots/pyro-flare.glb": {
+  "robots": [
+   "Pyro Flare"
+  ],
+  "variants": [
+   {
+    "slot": "item1",
+    "held": "c_flaregun_pyro",
+    "spawns": 16
+   }
+  ]
+ },
+ "robots/pyro.glb": {
+  "robots": [
+   "Deflector Pyro",
+   "Pyro",
+   "Tiny Pyro"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_flamethrower",
+    "spawns": 66
+   },
+   {
+    "slot": "secondary",
+    "held": "c_shotgun",
+    "spawns": 4
+   },
+   {
+    "slot": "item1",
+    "held": "c_drg_manmelter",
+    "spawns": 2
+   }
+  ]
+ },
+ "robots/reaper-sniper-giant.glb": {
+  "robots": [
+   "Reaper Sniper"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_sniperrifle",
+    "spawns": 2
+   }
+  ]
+ },
+ "robots/resistant-soldier.glb": {
+  "robots": [
+   "Resistant Soldier",
+   "Resistant Solider"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_pickaxe",
+    "spawns": 26
+   },
+   {
+    "slot": "primary",
+    "held": "c_rocketlauncher",
+    "spawns": 7
+   }
+  ]
+ },
+ "robots/rocket-shotguner.glb": {
+  "robots": [
+   "Rocket Shotguner"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_directhit",
+    "spawns": 8
+   }
+  ]
+ },
+ "robots/samurai-demo.glb": {
+  "robots": [
+   "Samurai Demo"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_shogun_katana",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/samurai-soldier.glb": {
+  "robots": [
+   "Armored Samurai Soldier",
+   "Samurai Soldier"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_shogun_katana_soldier",
+    "spawns": 30
+   }
+  ]
+ },
+ "robots/sand-man.glb": {
+  "robots": [
+   "Hyper League Scout",
+   "Minor League Scout",
+   "Sand man",
+   "Sandman"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_wooden_bat",
+    "spawns": 14
+   }
+  ]
+ },
+ "robots/scout-fighter-01-giant.glb": {
+  "robots": [
+   "Giant Scattergun Scout",
+   "Scout Fighter 01"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_scattergun",
+    "spawns": 7
+   }
+  ]
+ },
+ "robots/scout-fighter-02-giant.glb": {
+  "robots": [
+   "Scout Fighter 02"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_shortstop",
+    "spawns": 6
+   }
+  ]
+ },
+ "robots/scout-fighter-03-giant.glb": {
+  "robots": [
+   "Scout Fighter 03"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_wooden_bat",
+    "spawns": 6
+   }
+  ]
+ },
+ "robots/scout.glb": {
+  "robots": [
+   "Robot Trigger Tank",
+   "Scout"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_scattergun",
+    "spawns": 107
+   },
+   {
+    "slot": "secondary",
+    "held": "c_pistol",
+    "spawns": 65
+   },
+   {
+    "slot": "melee",
+    "held": "c_bat",
+    "spawns": 33
+   }
+  ]
+ },
+ "robots/sentry-buster-giant.glb": {
+  "robots": [
+   "Sentry Buster"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_caber",
+    "spawns": 14
+   }
+  ]
+ },
+ "robots/sentry-hitter.glb": {
+  "robots": [
+   "Sentry Hitter"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_sledgehammer",
+    "spawns": 10
+   }
+  ]
+ },
+ "robots/sentryranger-giant.glb": {
+  "robots": [
+   "SentryRanger"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_shotgun",
+    "spawns": 2
+   }
+  ]
+ },
+ "robots/sergeant-crits-giant.glb": {
+  "robots": [
+   "Sergeant Crits"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_rocketlauncher",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/shadow-demoman.glb": {
+  "robots": [
+   "Armored Shadow Demoman",
+   "Shadow Demoman"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_demo_cannon",
+    "spawns": 6
+   }
+  ]
+ },
+ "robots/shortstop-scout.glb": {
+  "robots": [
+   "Shortstop Scout"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_shortstop",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/shotgunner-pyro.glb": {
+  "robots": [
+   "Shotgunner Pyro"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_shotgun",
+    "spawns": 35
+   }
+  ]
+ },
+ "robots/sniper-fighter-04-giant.glb": {
+  "robots": [
+   "Sniper Fighter 04"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_scimitar",
+    "spawns": 4
+   }
+  ]
+ },
+ "robots/sniper.glb": {
+  "robots": [
+   "Sniper",
+   "Sniper Fighter 03",
+   "Tiny Sniper"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_smg",
+    "spawns": 79
+   },
+   {
+    "slot": "item2",
+    "held": "c_bow",
+    "spawns": 2
+   }
+  ]
+ },
+ "robots/soldier-fighter-01-giant.glb": {
+  "robots": [
+   "Soldier Fighter 01"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_pickaxe_s2",
+    "spawns": 6
+   }
+  ]
+ },
+ "robots/soldier.glb": {
+  "robots": [
+   "Soldier",
+   "Tiny Soldier"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_rocketlauncher",
+    "spawns": 101
+   },
+   {
+    "slot": "secondary",
+    "held": "c_shotgun",
+    "spawns": 29
+   }
+  ]
+ },
+ "robots/spencer-clone-giant.glb": {
+  "robots": [
+   "???"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_minigun",
+    "spawns": 2
+   }
+  ]
+ },
+ "robots/spy-buster-giant.glb": {
+  "robots": [
+   "Spy",
+   "Spy Buster",
+   "Tiny Spy"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_revolver",
+    "spawns": 30
+   }
+  ]
+ },
+ "robots/steel-gauntlet-pusher-giant.glb": {
+  "robots": [
+   "Steel Gauntlet Pusher"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_fists_of_steel",
+    "spawns": 5
+   }
+  ]
+ },
+ "robots/stinky-zombie.glb": {
+  "robots": [
+   "Stinky Zombie"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_holymackerel",
+    "spawns": 3
+   }
+  ]
+ },
+ "robots/suicide-zombie.glb": {
+  "robots": [
+   "Suicide Zombie"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_caber",
+    "spawns": 3
+   }
+  ]
+ },
+ "robots/swordman-zombie.glb": {
+  "robots": [
+   "Swordman Zombie"
+  ],
+  "variants": [
+   {
+    "slot": "item1",
+    "held": "c_claymore",
+    "spawns": 3
+   }
+  ]
+ },
+ "robots/sydney-sniper.glb": {
+  "robots": [
+   "Sydney Sniper"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_sydney_sleeper",
+    "spawns": 2
+   }
+  ]
+ },
+ "robots/terrorist.glb": {
+  "robots": [
+   "Terrorist"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_smg",
+    "spawns": 4
+   }
+  ]
+ },
+ "robots/tinke-soldier-giant.glb": {
+  "robots": [
+   "Tinke Soldier"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_shotgun",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/tiny-scout.glb": {
+  "robots": [
+   "Light Zombie",
+   "Tiny Scout",
+   "Zombie"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_bat",
+    "spawns": 13
+   },
+   {
+    "slot": "secondary",
+    "held": "c_shortstop",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/titan-medic.glb": {
+  "robots": [
+   "Titan Medic"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_proto_medigun",
+    "spawns": 8
+   }
+  ]
+ },
+ "robots/titan-pyro.glb": {
+  "robots": [
+   "Chief Pyro",
+   "Pyro Fighter 01",
+   "Titan Pyro"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_flamethrower",
+    "spawns": 16
+   }
+  ]
+ },
+ "robots/titan-scout.glb": {
+  "robots": [
+   "Titan Scout"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_bat",
+    "spawns": 9
+   },
+   {
+    "slot": "primary",
+    "held": "c_scattergun",
+    "spawns": 4
+   }
+  ]
+ },
+ "robots/titan-sniper.glb": {
+  "robots": [
+   "Armored Bowman",
+   "Sniper Fighter 01",
+   "Titan Sniper"
+  ],
+  "variants": [
+   {
+    "slot": "item2",
+    "held": "c_bow",
+    "spawns": 15
+   }
+  ]
+ },
+ "robots/titan-soldier.glb": {
+  "robots": [
+   "Colonel Barrage",
+   "Giant Burst Fire Soldier",
+   "Giant Rapid Fire Soldier",
+   "Soldier Fighter 02",
+   "Titan Soldier"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_rocketlauncher",
+    "spawns": 23
+   }
+  ]
+ },
+ "robots/uber-medic.glb": {
+  "robots": [
+   "Armored Critical Medic",
+   "Critical Medic",
+   "Uber Medic"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_medigun",
+    "spawns": 50
+   }
+  ]
+ },
+ "robots/uber-pierce-soldier-giant.glb": {
+  "robots": [
+   "Major Crits",
+   "Uber Pierce Soldier"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_rocketlauncher",
+    "spawns": 3
+   },
+   {
+    "slot": "primary",
+    "held": "c_blackbox",
+    "spawns": 2
+   },
+   {
+    "slot": "primary",
+    "held": "c_liberty_launcher",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/unknown-pyro-giant.glb": {
+  "robots": [
+   "???"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_flamethrower",
+    "spawns": 2
+   }
+  ]
+ },
+ "robots/upgraded-demoman.glb": {
+  "robots": [
+   "Armored Upgraded Demoman",
+   "Upgraded Demoman"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_grenadelauncher",
+    "spawns": 10
+   }
+  ]
+ },
+ "robots/upgraded-heavy.glb": {
+  "robots": [
+   "Armored Upgraded Heavy",
+   "Upgraded Heavy"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_minigun",
+    "spawns": 10
+   }
+  ]
+ },
+ "robots/upgraded-hunter-sniper.glb": {
+  "robots": [
+   "Armored Upgraded Bowman",
+   "Upgraded Bowman",
+   "Upgraded Hunter Sniper"
+  ],
+  "variants": [
+   {
+    "slot": "item2",
+    "held": "c_bow",
+    "spawns": 10
+   }
+  ]
+ },
+ "robots/upgraded-medic.glb": {
+  "robots": [
+   "Armored Upgraded Medic",
+   "Upgraded Medic"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_medigun",
+    "spawns": 10
+   }
+  ]
+ },
+ "robots/upgraded-pyro.glb": {
+  "robots": [
+   "Armored Upgraded Pyro",
+   "Upgraded Pyro"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_flamethrower",
+    "spawns": 10
+   }
+  ]
+ },
+ "robots/upgraded-scout.glb": {
+  "robots": [
+   "Armored Upgraded Scout",
+   "Upgraded Scout"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_scattergun",
+    "spawns": 10
+   }
+  ]
+ },
+ "robots/upgraded-soldier.glb": {
+  "robots": [
+   "Armored Upgraded Soldier",
+   "Upgraded Soldier"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_rocketlauncher",
+    "spawns": 10
+   }
+  ]
+ },
+ "robots/upgraded-spy.glb": {
+  "robots": [
+   "Armored Upgraded Spy",
+   "Upgraded Spy"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_revolver",
+    "spawns": 10
+   }
+  ]
+ },
+ "robots/zombie-demo.glb": {
+  "robots": [
+   "Zombie"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_bottle",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/zombie-heav.glb": {
+  "robots": [
+   "Zombie"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": null,
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/zombie-medi.glb": {
+  "robots": [
+   "Zombie"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_bonesaw",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/zombie-pyro.glb": {
+  "robots": [
+   "Zombie"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_fireaxe_pyro",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/zombie-snip.glb": {
+  "robots": [
+   "Zombie"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_machete",
+    "spawns": 1
+   }
+  ]
+ },
+ "robots/zombie.glb": {
+  "robots": [
+   "Zombie"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_shovel",
+    "spawns": 1
+   }
+  ]
+ },
+ "slayer.glb": {
+  "robots": [
+   "Slayer"
+  ],
+  "variants": [
+   {
+    "slot": "secondary",
+    "held": "c_pistol",
+    "spawns": 2
+   }
+  ]
+ },
+ "spencer.glb": {
+  "robots": [
+   "Spencer",
+   "Spencer Clone"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": null,
+    "spawns": 4
+   },
+   {
+    "slot": "primary",
+    "held": "c_minigun",
+    "spawns": 3
+   },
+   {
+    "slot": "secondary",
+    "held": "c_shotgun",
+    "spawns": 2
+   }
+  ]
+ },
+ "tankheavy.glb": {
+  "robots": [
+   "Tank Heavy"
+  ],
+  "variants": [
+   {
+    "slot": "melee",
+    "held": "c_sr3_punch",
+    "spawns": 5
+   }
+  ]
+ },
+ "tinke.glb": {
+  "robots": [
+   "Tinke",
+   "Tinke Clone"
+  ],
+  "variants": [
+   {
+    "slot": "primary",
+    "held": "c_shotgun",
+    "spawns": 4
+   }
+  ]
+ }
+}
