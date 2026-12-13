@@ -37,6 +37,7 @@ For each model:
 | `exceptions.json` | Models the check skips, each with a reason (Sentry Busters: no weapon, no class skeleton). |
 | `loadouts.ts`, `make-loadouts.py` | Rebuild `loadouts.json` from the popfiles. |
 | `fix-robots.mjs` | Repairs models that fail. |
+| `fix-textures.mjs` | Puts back texture colour a WebP encode wiped under alpha 0. |
 
 ## When the popfiles or the robot list change
 
@@ -77,3 +78,20 @@ If no robot holds a weapon, `--items <dir>` takes it from TF2's own item
 model as Hype converts it (`<dir>/<model>.glb`, from
 `https://hype.titan.tf/assets/tf/models/<model path>.glb`). Render the result
 and look at it before you ship it.
+
+## Black or dark textures
+
+TF2 keeps paint and team-tint masks (and phong masks) in a texture's alpha.
+A WebP encoder run without `exact` treats alpha 0 as see-through and blacks
+out the colour under it, which turned the Cow Mangler and 40 more items
+black. When you re-encode a texture, keep the colour (`cwebp -exact`, or
+sharp/libwebp with exact on), or drop the alpha if nothing uses it.
+
+`fix-textures.mjs` finds wiped textures and puts the game's colour back from
+Hype's converted items (RED from `/assets/tf/<model>.glb`, BLU from
+`/assets/tf/skins/`), after checking it is the same picture:
+
+    node scripts/robots/fix-textures.mjs site/models --items-game <tf>/scripts/items/items_game.txt --fix
+
+Without `--fix` it only lists them. Textures that are black in the game too
+(about 13, unused texture space) are reported and left alone.
