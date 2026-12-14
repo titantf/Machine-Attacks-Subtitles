@@ -29,6 +29,14 @@ export default function Layout({ children }: LayoutProps<"/">) {
 			<head>
 				<link as="font" crossOrigin="" href="/fonts/Tektur-Variable.woff2" rel="preload" type="font/woff2" />
 				<link as="font" crossOrigin="" href="/fonts/HankenGrotesk-Variable.woff2" rel="preload" type="font/woff2" />
+				{/* Page views go to our own Plausible (data.amajor.ai): no cookies, live site only. */}
+				{process.env.NODE_ENV === "production" && (
+					<script
+						data-domain="ma.titan.tf"
+						defer
+						src="https://data.amajor.ai/js/script.outbound-links.js"
+					/>
+				)}
 			</head>
 			<body className="flex min-h-screen flex-col">
 				{/* Always dark, like the landing page: the shared header is dark, so a light page
