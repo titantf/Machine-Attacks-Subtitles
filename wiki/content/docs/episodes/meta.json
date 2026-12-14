@@ -1,0 +1,18 @@
+{
+  "title": "Episodes",
+  "icon": "Map",
+  "defaultOpen": true,
+  "pages": [
+    "index",
+    "---The escape---",
+    "ep1", "ep2", "ep3",
+    "---The Reapers---",
+    "ep4", "ep5", "ep6", "ep7",
+    "---Gray's war---",
+    "ep8", "ep9", "ep10",
+    "---Back from the dead---",
+    "ep10b", "ep11", "ep12", "ep12b", "ep13",
+    "---Mann City---",
+    "ep14", "ep15", "ep16", "ep16b"
+  ]
+}

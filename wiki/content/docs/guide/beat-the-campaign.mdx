@@ -1,0 +1,88 @@
+---
+title: Beat the campaign
+description: The route from Episode 1 to the Gray Arena, the team you need for each part, how difficulty scales, and the bugs that end runs.
+icon: Trophy
+---
+
+Machine Attacks is 21 maps played in a row. Win one and the server moves you to the next, all the way to the Gray Arena. This page is the big picture. The [episode pages](/episodes) have the step by step.
+
+## The route
+
+1. **Episodes 1 to 3: the escape.** Break out of the base, through the cave and onto a train. Short maps, low cash. Learn the rhythm here.
+2. **Episodes 4 to 7: the Reapers.** The first named bosses: [Cymanic and Jakete](/robots/reapers#cymanic), [Bannai](/robots/reapers#bannai), [Duvada](/robots/reapers#duvada). Puzzles get longer.
+3. **Episodes 8 to 10: Gray's war.** [Episode 8](/episodes/ep8) is ten real waves ending with [Spencer](/robots/reapers#spencer). Then a fight across ships and the death of the team.
+4. **Episodes 10b to 13: back from the dead.** The afterlife trials, Tinke, Metalgen, three bumper car maps and Maha in the desert.
+5. **Episodes 14 to 16b: Mann City.** The longest maps, with levels, jobs and the Episode 15 Reaper Robots, then the Gray Arena.
+
+<Note>
+Money does not carry over. Every map starts you with its own cash, from $2,000 to $8,000, and upgrades reset too. Spend it all, every map.
+</Note>
+
+## How the maps chain
+
+At the end of each map the server tries every known version of the next map's file name, newest first, and loads the first one it has. If a server is missing a map, the chain stops there. Old servers sometimes crashed when Episode 10 or 10b changed map on its own, so some skipped straight to Episode 11. After [Episode 16b](/episodes/ep16b) the chain loops back to the start.
+
+There is no save. Your progress is the map the server is on.
+
+## Bring the right team
+
+Every map is built for six. A balanced team of Engineer, Medic and four damage classes clears most of it. Some maps need a specific class:
+
+| Where | Bring | Why |
+| --- | --- | --- |
+| Every episode | Engineer and Medic | Sentries hold the defend sections, Uber wins the boss fights |
+| [Episode 2](/episodes/ep2) | Scout, Soldier or Demoman | Someone has to cross the mesh gate and hit the button |
+| [Episode 3](/episodes/ep3) | Sniper and Engineer | Shoot the missile off the enemy train from range |
+| [Episode 7](/episodes/ep7) | Spy, and a Soldier or sticky-jumping Demoman | Stage 5 needs a Spy, and some ledges need a jumper |
+| [Episodes 10](/episodes/ep10) and [16](/episodes/ep16) | Demoman with the stock launcher | Recommended by namu.wiki for both maps |
+| [Episode 10b](/episodes/ep10b) | Huntsman Sniper and Demoknight | Recommended for the afterlife trials |
+| [Episodes 12](/episodes/ep12) and [13](/episodes/ep13) | Pyro | Spy checks against Metalgen, and recommended for Maha's map |
+| [Bumper cars](/episodes/ep12b) | Spy and Heavy | Recommended by namu.wiki for the car maps |
+| [Episodes 11](/episodes/ep11) and [15](/episodes/ep15) | Soldier with the Escape Plan | Fast runs to the capture points |
+| [Episode 16b](/episodes/ep16b) | Sniper | Breaks Gray's glass fastest |
+
+The class list comes from namu.wiki. See [Classes](/guide/classes) for each class's free perk.
+
+## Difficulty scales with players
+
+Version 3 dropped the old Easy and Hard modes. Instead, the maps read how many players are in and scale damage. The current setting shows at the bottom right of your screen.
+
+| Players | Your damage | Damage you take |
+| --- | --- | --- |
+| 1 to 3 | x2 | x0.5 |
+| 4 to 7 | x1 | x1 |
+| 8 to 10 | x0.5 | x2 |
+
+A small team is not a death sentence. A packed 10 player server is actually the hardest way to play.
+
+## When you lose
+
+- Most maps end when your whole team is dead at the same time. Some add their own rule: a generator, a timer, an area to hold. Each episode page says how you lose.
+- Episodes 12, 13, 14, 15 and 16b have a **restart room**. All six players stand in it to restart the mission.
+- In Episode 14 a loss reloads the whole map to clear bugs.
+
+## Run killers to avoid
+
+<Callout type="warn" title="Read this before the boss fights">
+
+- **Do not kill a boss too fast.** Burst damage that skips a form can break the map's triggers. In Episode 8 it can send you back to wave 1. Maxed Pyro airblast that throws a boss around for fall damage is a known cause.
+- **Do not change loadout at a locker** after buying upgrades. It wipes all but premium upgrades. Changing class or reconnecting does the same.
+- **Watch your sentries in Episode 12.** One in front of Metalgen's hidden spawn traps him.
+- **Do not shoot Tinke's glass early** in Episode 11.
+- **Crashes.** "ED_Alloc: no free edict" can hit Episode 14 and others when too much is on screen. An extreme fire rate on some weapons has crashed servers too.
+
+</Callout>
+
+## The ending
+
+Win the Gray Arena and break all eight glass sections in front of Gray. He survives, the team walks out, and "The End" fills the screen. There is only one ending, and no achievements. Then the server loads Episode 1 again.
+
+<Accordions>
+<Accordion title="Sources">
+
+- Map chaining, restart rooms and difficulty text: the v3 map entities
+- Class needs, upgrade wipe, crashes: [namu.wiki](https://namu.wiki/w/Machine%20Attacks!) (Korean) and comments under the Soggy Flaps playthrough
+- [Steam guide 596246906](https://steamcommunity.com/sharedfiles/filedetails/?id=596246906) (older version)
+
+</Accordion>
+</Accordions>

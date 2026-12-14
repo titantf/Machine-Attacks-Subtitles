@@ -2,14 +2,15 @@ name: Pages
 
 # Publishes the landing page in site/ to GitHub Pages on every push to master that touches site/.
 # Preview: https://titantf.github.io/Machine-Attacks-Subtitles/ (later https://ma.titan.tf/).
-# Static files only, no build step. Free while the repo is public. Same setup as jiaweing/orchard.
+# The landing is static files. The wiki in wiki/ is a Fumadocs static export built here and copied to site/wiki,
+# so it is served at /wiki on ma.titan.tf. Free while the repo is public. Same setup as jiaweing/orchard.
 # The site is served under /Machine-Attacks-Subtitles/ on the preview and under / on ma.titan.tf,
 # so pages in site/ must link their files with relative paths.
 
 on:
   push:
     branches: [master]
-    paths: ['site/**', '.github/workflows/pages.yml']
+    paths: ['site/**', 'wiki/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -33,6 +34,14 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - name: Build wiki
+        working-directory: wiki
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+      - name: Copy wiki into site
+        run: cp -r wiki/out site/wiki
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: site
