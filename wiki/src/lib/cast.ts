@@ -17,7 +17,7 @@ const ORDER = new Map(EPISODES.map((e, i) => [e.slug, i]));
 export const byEpisode = (a: string, b: string) => (ORDER.get(a) ?? 99) - (ORDER.get(b) ?? 99);
 export const episodeOf = (slug: string) => EPISODES.find((e) => e.slug === slug);
 
-/** mvm_ma_ep12b1_3.cfg -> ep12b, mvm_ma_ep10b_4_tera.cfg -> ep10b, mvm_ma_ep1_3_1.cfg -> ep1. */
+/** mvm_ma_ep12b1_3_v3.cfg -> ep12b, mvm_ma_ep10b_3_v3.cfg -> ep10b, mvm_ma_ep1_3_v4.cfg -> ep1. */
 function slugOf(file: string) {
 	const m = /^mvm_ma_(ep\d+)(b)?/.exec(file);
 	return m ? m[1] + (m[2] ?? "") : null;

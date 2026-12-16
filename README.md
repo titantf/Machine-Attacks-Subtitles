@@ -2,7 +2,7 @@
 
 # Machine Attacks Subtitles
 
-Better English for **Machine Attacks**, the 21-map Mann vs Machine story campaign by redmyclan. The maps tell their story through on-screen text, and the original lines were hard to follow. This project rewrites every line so the story reads clearly and each class sounds like themselves, without changing a single map.
+Better English for **Machine Attacks**, the 21-map Mann vs Machine story campaign by redmyclan, in hamn's New Version remakes. The maps tell their story through on-screen text, and the original lines were hard to follow. This project rewrites every line so the story reads clearly and each class sounds like themselves, without changing a single map.
 
 The subtitles run on the [titan.tf](https://titan.tf) MvM servers.
 
@@ -10,27 +10,27 @@ The subtitles run on the [titan.tf](https://titan.tf) MvM servers.
 
 | Episode | Chapter | File |
 | --- | --- | --- |
-| 1 | Machine Attacks | `mvm_ma_ep1_3_1` |
-| 2 | Escape | `mvm_ma_ep2_3_1` |
-| 3 | To a New Place | `mvm_ma_ep3_3` |
-| 4 | Reaper | `mvm_ma_ep4_3_1` |
-| 5 | Into the Deep | `mvm_ma_ep5_3` |
-| 6 | The Mastermind | `mvm_ma_ep6_3` |
-| 7 | The Trial | `mvm_ma_ep7_3` |
-| 8 | The Waves | `mvm_ma_ep8_3` |
-| 9 | The Battle Ships | `mvm_ma_ep9_3` |
-| 10 | Death Ahead | `mvm_ma_ep10_3` |
-| 10b | Afterlife | `mvm_ma_ep10b_4_tera` |
-| 11 | We Are Back! | `mvm_ma_ep11_3` |
-| 12 | The Rebel Robot | `mvm_ma_ep12_3` |
-| 12, part 1 | No title card | `mvm_ma_ep12b1_3` |
-| 12, part 2 | No title card | `mvm_ma_ep12b2_3` |
-| 12, part 3 | No title card | `mvm_ma_ep12b3_3` |
-| 13 | Dust | `mvm_ma_ep13_3` |
-| 14 | Welcome to Mann City | `mvm_ma_ep14_3_fix3` |
-| 15 | The Way to the Main Base | `mvm_ma_ep15_3_fix` |
-| 16 | Final Fight! | `mvm_ma_ep16_3` |
-| 16b | No title card | `mvm_ma_ep16b_3` |
+| 1 | Machine Attacks | `mvm_ma_ep1_3_v4` |
+| 2 | Escape | `mvm_ma_ep2_3_v4` |
+| 3 | To a New Place | `mvm_ma_ep3_3_v5` |
+| 4 | Reaper | `mvm_ma_ep4_3_v5` |
+| 5 | Into the Deep | `mvm_ma_ep5_3_v7` |
+| 6 | The Mastermind | `mvm_ma_ep6_3_v4` |
+| 7 | The Trial | `mvm_ma_ep7_3_v3` |
+| 8 | The Waves | `mvm_ma_ep8_3_v4` |
+| 9 | The Battle Ships | `mvm_ma_ep9_3_v4` |
+| 10 | Death Ahead | `mvm_ma_ep10_3_v4` |
+| 10b | Afterlife | `mvm_ma_ep10b_3_v3` |
+| 11 | We Are Back! | `mvm_ma_ep11_3_v5` |
+| 12 | The Rebel Robot | `mvm_ma_ep12_3_v6` |
+| 12, part 1 | No title card | `mvm_ma_ep12b1_3_v3` |
+| 12, part 2 | No title card | `mvm_ma_ep12b2_3_v3` |
+| 12, part 3 | No title card | `mvm_ma_ep12b3_3_v3` |
+| 13 | Dust | `mvm_ma_ep13_3_v3` |
+| 14 | Welcome to Mann City | `mvm_ma_ep14_3_v5` |
+| 15 | The Way to the Main Base | `mvm_ma_ep15_3_v5a` |
+| 16 | Final Fight! | `mvm_ma_ep16_3_v4` |
+| 16b | No title card | `mvm_ma_ep16b_3_v6` |
 
 ## How it works
 
@@ -66,5 +66,6 @@ Spotted a typo, a line that sounds off, or something that does not match what ha
 
 ## Credits
 
-- **[redmyclan](https://gamebanana.com/members/1192845)** made Machine Attacks. **Teratorn** modified Episode 10b.
+- **[redmyclan](https://gamebanana.com/members/1192845)** made Machine Attacks.
+- **[hamn](https://gamebanana.com/members/1567028)** remade every map as the New Version. These subtitles match those maps.
 - Subtitle fixes by the titan.tf team, **[fk456](https://github.com/fk456)**, **[Ah_Roon](https://github.com/RoonMoonlight)**, **[Realswitzer](https://github.com/Realswitzer)** and everyone who sent a pull request.
