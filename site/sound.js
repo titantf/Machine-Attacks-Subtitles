@@ -1,5 +1,5 @@
 // Sound for the landing and the wiki, behind one switch in the top bar. It is
-// on by default, so the landing's music starts as soon as the page loads, or
+// on by default, so the landing's music starts as soon as the page has loaded, or
 // at the first click or key press where the browser blocks sound until then.
 // Turning it off is kept for the next visit.
 // On, the landing plays ROBOTS!, the Mann vs. Machine main menu song, and a
@@ -137,7 +137,9 @@ function waitForGesture() {
 	for (const type of events) addEventListener(type, go, true);
 }
 
-/** Plays a looped track while the switch is on. */
+/** Plays a looped track while the switch is on. The track is far larger than the
+ * page, so it waits until the page itself has arrived. A click or key press
+ * before that still starts it at once. */
 export function playMusic(file) {
 	if (music) return;
 	music = new Audio(new URL(file, AUDIO));
@@ -145,7 +147,12 @@ export function playMusic(file) {
 	music.preload = "none";
 	music.volume = 0;
 	document.addEventListener("visibilitychange", syncMusic);
-	syncMusic();
+	if (document.readyState === "complete") {
+		syncMusic();
+		return;
+	}
+	waitForGesture();
+	addEventListener("load", syncMusic, { once: true });
 }
 
 // Voice lines: never the same line twice in a row, one robot at a time.

@@ -62,7 +62,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/Tektur-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/HankenGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/shots/ep9-00-1920.webp" imagesrcset="img/shots/ep9-00-640.webp 640w, img/shots/ep9-00-1200.webp 1200w, img/shots/ep9-00-1920.webp 1920w" imagesizes="(max-width: 720px) 300vw, 100vw">
+<link rel="preload" as="image" href="img/shots/ep9-00-tall.webp" type="image/webp" media="(max-width: 480px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/shots/ep9-00-1920.webp" media="(min-width: 480.02px)" imagesrcset="img/shots/ep9-00-640.webp 640w, img/shots/ep9-00-1200.webp 1200w, img/shots/ep9-00-1920.webp 1920w" imagesizes="(max-width: 720px) 300vw, 100vw">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="motion.css">
 <!-- Page views go to our own Plausible (data.amajor.ai): no cookies. -->
@@ -101,7 +102,12 @@
 
 <main id="main">
 <section class="hero" aria-labelledby="hero-title">
-	<img class="hero-bg" src="img/shots/ep9-00-1920.webp" srcset="img/shots/ep9-00-640.webp 640w, img/shots/ep9-00-1200.webp 1200w, img/shots/ep9-00-1920.webp 1920w" sizes="(max-width: 720px) 300vw, 100vw" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+	<!-- Phones show the middle of the picture only, so they get that part alone: ep9-00-tall is the
+	     centre 768 pixels of ep9-00-1920 at full height. -->
+	<picture>
+		<source media="(max-width: 480px)" srcset="img/shots/ep9-00-tall.webp" type="image/webp">
+		<img class="hero-bg" src="img/shots/ep9-00-1920.webp" srcset="img/shots/ep9-00-640.webp 640w, img/shots/ep9-00-1200.webp 1200w, img/shots/ep9-00-1920.webp 1920w" sizes="(max-width: 720px) 300vw, 100vw" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+	</picture>
 	<div class="wrap hero-in">
 		<p class="tag">A Mann vs. Machine campaign by redmyclan</p>
 		<h1 id="hero-title" class="logo">
@@ -125,7 +131,7 @@
 	</div>
 	<div class="hero-cast" aria-hidden="true">
 		<img class="c-bannai" src="img/cut/bannai.webp" alt="" width="395" height="794" decoding="async">
-		<img class="c-spencer" src="img/cut/spencer.webp" alt="" width="511" height="782" decoding="async">
+		<img class="c-spencer" src="img/cut/spencer.webp" srcset="img/cut/spencer-392.webp 392w, img/cut/spencer.webp 511w" sizes="(max-width: 389px) 138px, (max-width: 900px) 35.3vw, min(22.3vw, 381px)" alt="" width="511" height="782" decoding="async">
 		<img class="c-duvada" src="img/cut/duvada.webp" alt="" width="434" height="737" decoding="async">
 		<img class="c-cymanic" src="img/cut/cymanic.webp" alt="" width="531" height="805" decoding="async">
 	</div>

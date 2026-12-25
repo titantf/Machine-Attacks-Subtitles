@@ -16,6 +16,70 @@
 	font-display: swap;
 }
 
+/* Stand-ins for the moment before the two fonts arrive: the device's own Arial (Windows, Apple)
+   or Roboto (Android), scaled to the same letter widths and line heights, so lines do not break
+   again and the page does not jump when the real letters replace them. */
+@font-face {
+	font-family: "Tektur Fallback";
+	src: local("Arial Bold"), local("Arial-BoldMT");
+	font-weight: 400 900;
+	size-adjust: 92.3%;
+	ascent-override: 108.3%;
+	descent-override: 32.5%;
+	line-gap-override: 0%;
+	unicode-range: U+20-7E, U+A0-AC, U+AE-FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2026;
+}
+@font-face {
+	font-family: "Tektur Fallback Android";
+	src: local("Roboto Bold"), local("Roboto-Bold");
+	font-weight: 400 900;
+	size-adjust: 99.6%;
+	ascent-override: 100.4%;
+	descent-override: 30.1%;
+	line-gap-override: 0%;
+	unicode-range: U+20-7E, U+A0-AC, U+AE-FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2026;
+}
+@font-face {
+	font-family: "Hanken Fallback";
+	src: local("Arial");
+	font-weight: 100 599;
+	size-adjust: 100.4%;
+	ascent-override: 99.6%;
+	descent-override: 30.2%;
+	line-gap-override: 0%;
+	unicode-range: U+20-7E, U+A0-AC, U+AE-FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2026;
+}
+@font-face {
+	font-family: "Hanken Fallback";
+	src: local("Arial Bold"), local("Arial-BoldMT");
+	font-weight: 600 900;
+	size-adjust: 95.2%;
+	ascent-override: 105.0%;
+	descent-override: 31.8%;
+	line-gap-override: 0%;
+	unicode-range: U+20-7E, U+A0-AC, U+AE-FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2026;
+}
+@font-face {
+	font-family: "Hanken Fallback Android";
+	src: local("Roboto"), local("Roboto-Regular");
+	font-weight: 100 599;
+	size-adjust: 101.2%;
+	ascent-override: 98.8%;
+	descent-override: 29.9%;
+	line-gap-override: 0%;
+	unicode-range: U+20-7E, U+A0-AC, U+AE-FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2026;
+}
+@font-face {
+	font-family: "Hanken Fallback Android";
+	src: local("Roboto Bold"), local("Roboto-Bold");
+	font-weight: 600 900;
+	size-adjust: 101%;
+	ascent-override: 99.0%;
+	descent-override: 30.0%;
+	line-gap-override: 0%;
+	unicode-range: U+20-7E, U+A0-AC, U+AE-FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2026;
+}
+
 :root {
 	--night: #0d0e11;
 	--night-2: #15171c;
@@ -32,8 +96,8 @@
 	--cash: #9fe05a;
 	--sign: #fbf8f1;
 	--hi: var(--amber);
-	--display: "Tektur", ui-sans-serif, system-ui, sans-serif;
-	--sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+	--display: "Tektur", "Tektur Fallback", "Tektur Fallback Android", ui-sans-serif, system-ui, sans-serif;
+	--sans: "Hanken Grotesk", "Hanken Fallback", "Hanken Fallback Android", ui-sans-serif, system-ui, sans-serif;
 	--hazard: repeating-linear-gradient(-45deg, #f2b632 0 16px, #16171a 16px 32px);
 	--grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E");
 	--torn-t: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 16' preserveAspectRatio='none'%3E%3Cpath d='M0 16 L0 5.4 L13 6.2 L23 2.4 L49 2.6 L59 12.4 L74 1.9 L96 6.5 L112 2.6 L134 2.2 L146 12.9 L156 8.4 L177 2.1 L193 2.1 L206 5.0 L219 8.0 L237 8.2 L251 2.7 L266 6.0 L292 10.0 L302 8.9 L326 9.7 L348 10.8 L371 8.5 L394 5.8 L410 11.0 L426 2.5 L444 7.8 L463 10.3 L481 8.8 L492 2.9 L514 3.5 L533 3.3 L557 6.6 L568 10.7 L587 5.6 L607 8.6 L630 2.3 L641 12.8 L665 9.9 L676 2.2 L694 9.3 L717 4.9 L738 12.1 L758 1.8 L781 5.8 L793 7.4 L808 10.7 L821 10.4 L842 6.2 L866 2.5 L889 6.3 L900 5.4 L900 16Z'/%3E%3C/svg%3E");
@@ -197,6 +261,7 @@ h2 {
 	grid-template-rows: 1fr auto;
 	background: #0a0b14;
 }
+.hero > picture { display: contents; }
 .hero-bg { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
 .hero::before {
 	content: "";

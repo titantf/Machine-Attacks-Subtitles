@@ -21,13 +21,77 @@
 	font-display: swap;
 }
 
+/* Stand-ins for the moment before the two fonts arrive: the device's own Arial (Windows, Apple)
+   or Roboto (Android), scaled to the same letter widths and line heights, so lines do not break
+   again and the page does not jump when the real letters replace them. */
+@font-face {
+	font-family: "Tektur Fallback";
+	src: local("Arial Bold"), local("Arial-BoldMT");
+	font-weight: 400 900;
+	size-adjust: 90%;
+	ascent-override: 111.1%;
+	descent-override: 33.3%;
+	line-gap-override: 0%;
+	unicode-range: U+20-7E, U+A0-AC, U+AE-FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2026;
+}
+@font-face {
+	font-family: "Tektur Fallback Android";
+	src: local("Roboto Bold"), local("Roboto-Bold");
+	font-weight: 400 900;
+	size-adjust: 96%;
+	ascent-override: 104.2%;
+	descent-override: 31.2%;
+	line-gap-override: 0%;
+	unicode-range: U+20-7E, U+A0-AC, U+AE-FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2026;
+}
+@font-face {
+	font-family: "Hanken Fallback";
+	src: local("Arial");
+	font-weight: 100 599;
+	size-adjust: 100.4%;
+	ascent-override: 99.6%;
+	descent-override: 30.2%;
+	line-gap-override: 0%;
+	unicode-range: U+20-7E, U+A0-AC, U+AE-FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2026;
+}
+@font-face {
+	font-family: "Hanken Fallback";
+	src: local("Arial Bold"), local("Arial-BoldMT");
+	font-weight: 600 900;
+	size-adjust: 95.2%;
+	ascent-override: 105.0%;
+	descent-override: 31.8%;
+	line-gap-override: 0%;
+	unicode-range: U+20-7E, U+A0-AC, U+AE-FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2026;
+}
+@font-face {
+	font-family: "Hanken Fallback Android";
+	src: local("Roboto"), local("Roboto-Regular");
+	font-weight: 100 599;
+	size-adjust: 101.2%;
+	ascent-override: 98.8%;
+	descent-override: 29.9%;
+	line-gap-override: 0%;
+	unicode-range: U+20-7E, U+A0-AC, U+AE-FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2026;
+}
+@font-face {
+	font-family: "Hanken Fallback Android";
+	src: local("Roboto Bold"), local("Roboto-Bold");
+	font-weight: 600 900;
+	size-adjust: 101%;
+	ascent-override: 99.0%;
+	descent-override: 30.0%;
+	line-gap-override: 0%;
+	unicode-range: U+20-7E, U+A0-AC, U+AE-FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2026;
+}
+
 @theme {
-	--font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
-	--font-display: "Tektur", ui-sans-serif, system-ui, sans-serif;
-	--font-pixel: "Tektur", ui-sans-serif, system-ui, sans-serif;
-	--font-hand: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+	--font-sans: "Hanken Grotesk", "Hanken Fallback", "Hanken Fallback Android", ui-sans-serif, system-ui, sans-serif;
+	--font-display: "Tektur", "Tektur Fallback", "Tektur Fallback Android", ui-sans-serif, system-ui, sans-serif;
+	--font-pixel: "Tektur", "Tektur Fallback", "Tektur Fallback Android", ui-sans-serif, system-ui, sans-serif;
+	--font-hand: "Hanken Grotesk", "Hanken Fallback", "Hanken Fallback Android", ui-sans-serif, system-ui, sans-serif;
 	/* No code fonts anywhere: the search box's key hints and the contents numbers use the text face. */
-	--font-mono: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "Hanken Grotesk", "Hanken Fallback", "Hanken Fallback Android", ui-sans-serif, system-ui, sans-serif;
 
 	--color-fd-background: #efe7d8;
 	--color-fd-foreground: #1b1a1c;

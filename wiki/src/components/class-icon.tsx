@@ -39,10 +39,11 @@ export function portraitClass(src: string): string | undefined {
 	return PORTRAITS[m[1]];
 }
 
-/** The class emblem, before a name. Decorative: the class is in the text nearby, and in the tooltip. */
+/** The class emblem, before a name. Decorative: the class is in the text nearby, and in the tooltip.
+ * Lazy, because a page can hold hundreds and React asks for eager pictures ahead of the styles. */
 export function ClassIcon({ cls }: { cls?: string }) {
 	const key = cls?.toLowerCase();
 	if (!key || !CLASSES.has(key)) return null;
 	const name = key.charAt(0).toUpperCase() + key.slice(1);
-	return <img alt="" className="ma-ci" height={64} src={`/img/icon/${key}.webp`} title={name} width={64} />;
+	return <img alt="" className="ma-ci" decoding="async" height={64} loading="lazy" src={`/img/icon/${key}.webp`} title={name} width={64} />;
 }

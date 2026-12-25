@@ -190,25 +190,56 @@ function createTurn(canvas, reduced) {
 	};
 }
 
-function posedBox(THREE, model) {
+// Picking a robot must answer the tap first, so the work of standing it up
+// waits for the page to paint once, then runs in slices short enough for the
+// next tap to get in between. The timer covers a tab that is not painting.
+const painted = () => new Promise((resolve) => {
+	const late = setTimeout(resolve, 120);
+	requestAnimationFrame(() => setTimeout(() => { clearTimeout(late); resolve(); }));
+});
+const breathe = () => (globalThis.scheduler?.yield ? scheduler.yield() : new Promise((resolve) => setTimeout(resolve)));
+const SLICE = 8;
+const BATCH = 256;
+
+/** Measures the model as it stands: its box, the box of each skinned mesh in
+ * its own space, and how far it reaches around its middle at every height.
+ * Answers null when wanted() turns false on the way. */
+async function measure(THREE, model, wanted) {
 	model.updateMatrixWorld(true);
-	model.traverse((c) => { if (c.isSkinnedMesh) c.computeBoundingBox(); });
-	return new THREE.Box3().setFromObject(model);
-}
-function posedSweep(THREE, model, box, axis) {
-	const bands = new Array(BANDS).fill(0);
-	const tall = Math.max(box.max.y - box.min.y, 1e-6);
+	const meshes = [];
+	model.traverse((c) => { if (c.isMesh) meshes.push(c); });
+	const box = new THREE.Box3();
+	const skins = [];
+	const points = [];
 	const at = new THREE.Vector3();
-	model.traverse((child) => {
-		if (!child.isMesh) return;
-		const count = child.geometry.getAttribute("position").count;
+	let until = performance.now() + SLICE;
+	for (const mesh of meshes) {
+		const count = mesh.geometry.getAttribute("position").count;
+		const own = new THREE.Box3();
+		const placed = new Float64Array(count * 3);
 		for (let i = 0; i < count; i++) {
-			child.getVertexPosition(i, at).applyMatrix4(child.matrixWorld);
-			const band = Math.min(BANDS - 1, Math.max(0, Math.floor(((at.y - box.min.y) / tall) * BANDS)));
-			bands[band] = Math.max(bands[band], Math.hypot(at.x - axis.x, at.z - axis.z));
+			if (i % BATCH === 0 && performance.now() > until) {
+				await breathe();
+				if (!wanted()) return null;
+				until = performance.now() + SLICE;
+			}
+			own.expandByPoint(mesh.getVertexPosition(i, at));
+			at.applyMatrix4(mesh.matrixWorld).toArray(placed, i * 3);
 		}
-	});
-	return bands;
+		if (mesh.isSkinnedMesh) skins.push(own);
+		points.push(placed);
+		box.union(own.clone().applyMatrix4(mesh.matrixWorld));
+	}
+	const center = box.getCenter(new THREE.Vector3());
+	const tall = Math.max(box.max.y - box.min.y, 1e-6);
+	const sweep = new Array(BANDS).fill(0);
+	for (const placed of points) {
+		for (let i = 0; i < placed.length; i += 3) {
+			const band = Math.min(BANDS - 1, Math.max(0, Math.floor(((placed[i + 1] - box.min.y) / tall) * BANDS)));
+			sweep[band] = Math.max(sweep[band], Math.hypot(placed[i] - center.x, placed[i + 2] - center.z));
+		}
+	}
+	return { center, floor: box.min.y, height: box.max.y - box.min.y, skins, sweep };
 }
 function fitView(tall, sweep, half, halfWide) {
 	const slope = Math.tan(half);
@@ -272,6 +303,7 @@ export async function createStage(canvas, { reducedMotion }) {
 	let current = null; // { model, mixer, scan, framed, eyeLine }
 	let ticket = 0;
 	const cache = new Map();
+	const sizes = new Map(); // what measure() found, by model address
 
 	function frame() {
 		if (!current) return;
@@ -313,11 +345,14 @@ export async function createStage(canvas, { reducedMotion }) {
 
 	async function load(url) {
 		const mine = ++ticket;
+		const wanted = () => mine === ticket;
 		const gltf = await fetchModel(url);
-		if (mine !== ticket) return false;
+		if (!wanted()) return false;
 		// A fresh copy of the scene each time, so a cached model can stand
 		// again after it was taken down.
 		const { clone } = await import("./vendor/SkeletonUtils.js");
+		await painted();
+		if (!wanted()) return false;
 		const model = clone(gltf.scene);
 		model.traverse((child) => {
 			if (!child.isMesh) return;
@@ -327,13 +362,8 @@ export async function createStage(canvas, { reducedMotion }) {
 				if (m.isMeshStandardMaterial) { m.metalness = 0.25; m.roughness = 0.55; }
 			}
 		});
-		if (current) {
-			turntable.remove(current.model);
-			current.mixer?.stopAllAction();
-		}
-		turntable.rotation.y = 0;
-		turntable.updateMatrixWorld(true);
-		turntable.add(model);
+		// The new robot is posed and measured off the turntable, so the one on
+		// it stays until the swap below.
 		const clip = gltf.animations.find((a) => a.name === "idle") ?? gltf.animations[0];
 		let mixer = null, scan = null, action = null;
 		if (clip) {
@@ -342,9 +372,17 @@ export async function createStage(canvas, { reducedMotion }) {
 			mixer.setTime(0);
 			scan = createScan(THREE, model, Math.random() * Math.PI * 2);
 		}
-		const box = posedBox(THREE, model);
-		const center = box.getCenter(new THREE.Vector3());
-		const sweep = posedSweep(THREE, model, box, center);
+		// Every copy of a model stands in the same pose, so it is measured once.
+		const size = sizes.get(url) ?? await measure(THREE, model, wanted);
+		if (!size || !wanted()) return false;
+		sizes.set(url, size);
+		// three would work these out again, vertex by vertex, in the first draw.
+		let skin = 0;
+		model.traverse((child) => {
+			if (!child.isSkinnedMesh) return;
+			child.boundingBox = size.skins[skin++].clone();
+			child.boundingSphere = child.boundingBox.getBoundingSphere(new THREE.Sphere());
+		});
 		if (mixer && action && clip) {
 			// The MA robots hold the first frame of their stand: later frames of
 			// the converted clips fold the body over. The scan and the gaze
@@ -353,9 +391,15 @@ export async function createStage(canvas, { reducedMotion }) {
 			action.paused = true;
 			mixer.update(0);
 		}
-		const size = box.getSize(new THREE.Vector3());
-		model.position.sub(new THREE.Vector3(center.x, box.min.y, center.z));
-		current = { model, mixer, scan, framed: { height: size.y, sweep }, eyeLine: 0.25 };
+		model.position.sub(new THREE.Vector3(size.center.x, size.floor, size.center.z));
+		if (current) {
+			turntable.remove(current.model);
+			current.mixer?.stopAllAction();
+		}
+		turntable.rotation.y = 0;
+		turntable.add(model);
+		turntable.updateMatrixWorld(true);
+		current = { model, mixer, scan, framed: { height: size.height, sweep: size.sweep }, eyeLine: 0.25 };
 		turn.reset();
 		resize();
 		return true;
