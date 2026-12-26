@@ -14,7 +14,7 @@ for (const img of document.querySelectorAll(".hero-cast img")) {
 }
 
 // Hero HUD: cycles real on-screen lines from the maps, with the episode and starting cash
-// of the map each line comes from. Stays on the first line when the reader prefers reduced motion.
+// of the map each line comes from (the same cash as the wiki's episode table). Stays on the first line when the reader prefers reduced motion.
 (() => {
 	const hud = document.querySelector(".hud");
 	const el = document.querySelector("[data-lines]");
@@ -22,14 +22,14 @@ for (const img of document.querySelectorAll(".hero-cast img")) {
 	const ep = hud.querySelector("[data-ep]");
 	const cash = hud.querySelector("[data-cash]");
 	const lines = [
-		["1", "$2,000", "Sniper: Hang on, mate... What's going on? Why are there robots here?"],
-		["1", "$2,000", "Demoman: Then let's blast the door down, lads! No door's too strong for my bombs!"],
-		["4", "$2,500", "Robot Soldier: We call ourselves Reaper. And I am here to take you all down."],
-		["5", "$3,000", "Medic: Ja, I will heal everyone now! So much blood... wunderbar."],
-		["9", "$4,500", "Soldier: I have parachutes for everyone! Use them!"],
-		["10b", "$4,000", "Merasmus: It's not even Halloween! Wait... is it?"],
+		["1", "$5,000", "Sniper: Hang on, mate... What's going on? Why are there robots here?"],
+		["1", "$5,000", "Demoman: Then let's blast the door down, lads! No door's too strong for my bombs!"],
+		["4", "$11,000", "Robot Soldier: We call ourselves Reaper. And I am here to take you all down."],
+		["5", "$4,000", "Medic: Ja, I will heal everyone now! So much blood... wunderbar."],
+		["9", "$5,000", "Soldier: I have parachutes for everyone! Use them!"],
+		["10b", "$5,000", "Merasmus: It's not even Halloween! Wait... is it?"],
 		["12b1", "$3,000", "Engineer: Reckon we take these bumper cars to Gray's main base."],
-		["14", "$5,000", "Heavy: Do not worry! We crushed over 9000 robots. Let us go!"],
+		["14", "$11,000", "Heavy: Do not worry! We crushed over 9000 robots. Let us go!"],
 	];
 	let i = 0;
 	setInterval(() => {
@@ -59,6 +59,9 @@ for (const img of document.querySelectorAll(".hero-cast img")) {
 			perk.classList.toggle("on", on);
 		});
 		if (focus) tab.focus();
+		try {
+			sessionStorage.setItem("ma-class", tab.id);
+		} catch {}
 	};
 	tabs.forEach((t, n) => {
 		t.addEventListener("click", () => show(t));
@@ -74,5 +77,10 @@ for (const img of document.querySelectorAll(".hero-cast img")) {
 		});
 	});
 	picker.classList.add("js");
-	show(tabs[0]);
+	// Back or a reload brings the last picked class back.
+	let kept = null;
+	try {
+		kept = sessionStorage.getItem("ma-class");
+	} catch {}
+	show(tabs.find((t) => t.id === kept) ?? tabs[0]);
 })();

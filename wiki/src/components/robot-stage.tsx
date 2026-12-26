@@ -179,6 +179,22 @@ export function RobotDeckClient({ robots, label }: { robots: DeckRobot[]; label:
 	const [can3d, setCan3d] = useState<boolean | null>(null);
 	const robot = robots[pick];
 
+	// Back or a reload brings the last picked robot of this list back.
+	const keptAs = `ma-deck ${label} ${robots.length}`;
+	const first = useRef(true);
+	useEffect(() => {
+		try {
+			const key = `${location.pathname} ${keptAs}`;
+			if (first.current) {
+				first.current = false;
+				const kept = Number(sessionStorage.getItem(key));
+				if (Number.isInteger(kept) && kept > 0 && kept < robots.length) setPick(kept);
+				return;
+			}
+			sessionStorage.setItem(key, String(pick));
+		} catch {}
+	}, [pick, keptAs, robots.length]);
+
 	useEffect(() => {
 		let on = true;
 		loadKit().then((k) => on && setCan3d(Boolean(k)));

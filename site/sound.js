@@ -94,7 +94,9 @@ function fade() {
 		const goal = target();
 		const delta = Math.min(0.1, (now - last) / 1000);
 		last = now;
-		level += Math.sign(goal - level) * Math.min(Math.abs(goal - level), delta * 0.6);
+		// The frame's time can lie before the start time, so the step never goes backwards.
+		level += Math.sign(goal - level) * Math.min(Math.abs(goal - level), Math.max(0, delta) * 0.6);
+		level = Math.min(1, Math.max(0, level));
 		music.volume = level;
 		if (level === 0 && goal === 0) {
 			music.pause();
@@ -220,6 +222,12 @@ export function volumeSlider(input) {
 		},
 		true,
 	);
+	// Escape closes it too, so it does not stay over the search field on a phone.
+	wrap.addEventListener("keydown", (e) => {
+		if (e.key !== "Escape") return;
+		wrap.classList.remove("is-open");
+		document.activeElement?.blur();
+	});
 }
 
 for (const b of document.querySelectorAll("[data-sound]")) soundSwitch(b);

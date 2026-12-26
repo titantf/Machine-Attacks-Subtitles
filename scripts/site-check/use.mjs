@@ -36,6 +36,24 @@ const open = async (page, path) => {
 	await page.goto(SITE + path, { waitUntil: "load" });
 	await settle(page, 900);
 };
+/** Waits until a smooth scroll has come to rest. */
+const rest = (page) => page.evaluate(async () => {
+	const t0 = performance.now();
+	let last = -1;
+	let same = 0;
+	while (same < 6 && performance.now() - t0 < 8000) {
+		same = scrollY === last ? same + 1 : 0;
+		last = scrollY;
+		await new Promise((r) => setTimeout(r, 100));
+	}
+});
+/** The runner has no graphics chip, so the site keeps its pictures there. This lets the 3D run anyway. */
+const allow3d = (page) => page.addInitScript(() => {
+	const get = HTMLCanvasElement.prototype.getContext;
+	HTMLCanvasElement.prototype.getContext = function (type, options) {
+		return get.call(this, type, options && { ...options, failIfMajorPerformanceCaveat: false });
+	};
+});
 
 const parts = [
 	["section links", async (page) => {
@@ -44,12 +62,14 @@ const parts = [
 			if (!(await link.isVisible())) continue;
 			const href = await link.getAttribute("href");
 			await link.click();
-			await settle(page, 1400);
+			await settle(page, 300);
+			await rest(page);
 			const at = await page.evaluate((h) => {
 				const bar = document.querySelector(".bar").getBoundingClientRect();
 				const head = document.querySelector(h).querySelector("h2, h3").getBoundingClientRect();
 				return { bar: getComputedStyle(document.querySelector(".bar")).position === "static" ? 0 : Math.round(bar.bottom), tall: innerHeight, top: Math.round(head.top) };
 			}, href);
+			if (at.top < at.bar || at.top >= at.tall) await shot(page, `lands${href.replace(/\W/g, "-")}`);
 			note(at.top >= at.bar && at.top < at.tall, `home ${href}`, `heading at ${at.top}, bar ends ${at.bar}`);
 		}
 		await shot(page, "home-play");
@@ -95,6 +115,10 @@ const parts = [
 			await settle(page, 300);
 			const now = await b.getAttribute("aria-pressed");
 			await shot(page, `sound${path.replace(/\W/g, "")}`);
+			await page.mouse.move(2, 500);
+			await page.keyboard.press("Escape");
+			await settle(page, 400);
+			note((await page.locator("[data-volume]").locator("visible=true").count()) === 0, `volume slider on ${path} closes with Escape`);
 			await page.reload({ waitUntil: "load" });
 			await settle(page, 900);
 			const kept = await page.locator("[data-sound]").first().getAttribute("aria-pressed");
@@ -120,8 +144,8 @@ const parts = [
 		await settle(page, 2000);
 		await box.press("Enter");
 		await page.waitForURL(/wiki\/.+/, { timeout: 8000 });
-		await settle(page);
-		note((await page.locator("[role=dialog]").count()) === 0, "search: Enter opens the page and closes the search", page.url());
+		await settle(page, 1500);
+		note((await page.locator("[role=dialog]").locator("visible=true").count()) === 0, "search: Enter opens the page and closes the search", page.url());
 		await page.goBack();
 		await settle(page);
 		note(new URL(page.url()).pathname === "/wiki/", "search: Back returns to the wiki", page.url());
@@ -168,7 +192,8 @@ const parts = [
 		await page.evaluate(() => scrollTo({ behavior: "instant", top: 2500 }));
 		await settle(page);
 		const y1 = await page.evaluate(() => scrollY);
-		await page.locator("#nd-page a[href^='/wiki/']").last().click();
+		// A click from the page itself: Playwright's own click would scroll to the link first.
+		await page.locator("#nd-page a[href^='/wiki/']").last().evaluate((a) => a.click());
 		await settle(page, 1200);
 		await page.goBack();
 		await settle(page, 1800);
@@ -179,9 +204,26 @@ const parts = [
 			await page.goto(SITE + path, { waitUntil: "load" });
 			await settle(page);
 			await shot(page, `missing${path.replace(/\W/g, "")}`);
-			const own = await page.evaluate(() => document.querySelectorAll("a[href='/'], a[href='/wiki/']").length);
+			const own = await page.evaluate(() => (/GitHub Pages/.test(document.title) ? 0 : document.querySelectorAll("a[href='/'], a[href='/wiki/']").length));
 			note(own > 0, `missing page ${path}`, own ? "own page with a way back" : `${await page.title()}, no way back`);
 		}
+	}],
+	["3D robots", async (page) => {
+		await allow3d(page);
+		await open(page, "/wiki/episodes/ep4/");
+		const deck = page.locator(".ma-deck").first();
+		await deck.scrollIntoViewIfNeeded();
+		await deck.locator("[data-ready]").waitFor({ timeout: 30_000 });
+		await deck.locator("li button").nth(3).evaluate((b) => b.click());
+		await settle(page, 6000);
+		await shot(page, "deck-3d");
+		const picked = () => page.locator(".ma-deck").first().locator("[aria-pressed=true] b").innerText();
+		const was = await picked();
+		await page.goto(`${SITE}/wiki/`, { waitUntil: "load" });
+		await page.goBack({ waitUntil: "load" });
+		await settle(page, 2500);
+		const now = await picked();
+		note(was === now, "robot list: pick after Back", `${was} then ${now}`);
 	}],
 	["no 3D and no sound script", async (page) => {
 		await page.route(/\/(stage|sound|arena)\.js/, (r) => r.abort());
@@ -217,12 +259,15 @@ for (const path of ["/", "/wiki/", "/wiki/guide/getting-started/", "/wiki/guide/
 			});
 			// Already picked: nothing should change.
 			if (await b.evaluate((e) => e.getAttribute("aria-selected") === "true" || (e.getAttribute("aria-pressed") === "true" && !e.hasAttribute("data-sound")))) continue;
-			const clicked = await b.click({ timeout: 2500 }).then(() => true, (e) => e.message.split("\n").find((l) => /intercepts|outside|not stable/.test(l)) ?? "no click");
+			const clicked = await b.click({ timeout: 2500 }).then(() => true, (e) => e.message.split("\n").find((l) => /intercepts|outside|not stable/.test(l)) ?? e.message.trim().split("\n").at(-1));
 			await settle(page, 350);
 			const changed = await page.evaluate(() => window.__changed ?? 1).catch(() => 1);
 			if (clicked !== true || !changed) dead.push(`${name || kind} (${clicked === true ? "nothing changed" : clicked.trim().slice(0, 120)})`);
 			await page.keyboard.press("Escape");
-			await settle(page, 200);
+			// Off the button, so a hover panel closes before the next one.
+			await page.mouse.move(2, 500);
+			await page.evaluate(() => document.activeElement?.blur()).catch(() => {});
+			await settle(page, 300);
 		}
 		note(!dead.length && !unnamed, `buttons on ${path}: ${handles.length}`, [...dead, unnamed ? `${unnamed} without a name` : ""].filter(Boolean).join("; "));
 	}]);

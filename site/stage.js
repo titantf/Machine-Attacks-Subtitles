@@ -31,7 +31,10 @@ function loadKit() {
 export function hasWebGL() {
 	try {
 		const probe = document.createElement("canvas");
-		const context = probe.getContext("webgl2") ?? probe.getContext("webgl");
+		// A device without a graphics chip draws every frame on its processor, and the page
+		// stands still for seconds. It keeps the pictures instead.
+		const only = { failIfMajorPerformanceCaveat: true };
+		const context = probe.getContext("webgl2", only) ?? probe.getContext("webgl", only);
 		context?.getExtension("WEBGL_lose_context")?.loseContext();
 		return Boolean(context);
 	} catch {

@@ -22,6 +22,7 @@ if (arena) {
 
 	let stage = null;
 	let picked = tabs[0];
+	const KEPT = "ma-reaper";
 
 	async function stand(file) {
 		if (!stage) return;
@@ -38,11 +39,11 @@ if (arena) {
 		}
 	}
 
-	function keepInView(tab) {
+	function keepInView(tab, behavior = reduced ? "auto" : "smooth") {
 		const roll = tab.parentElement;
 		if (roll.scrollWidth <= roll.clientWidth) return;
 		const left = tab.offsetLeft - roll.offsetLeft - (roll.clientWidth - tab.offsetWidth) / 2;
-		roll.scrollTo({ left, behavior: reduced ? "auto" : "smooth" });
+		roll.scrollTo({ left, behavior });
 	}
 
 	function show(tab, focus) {
@@ -80,6 +81,9 @@ if (arena) {
 			still.loading = "eager";
 			show(tab, focus);
 			keepInView(tab);
+			try {
+				sessionStorage.setItem(KEPT, tab.id);
+			} catch {}
 		};
 		t.addEventListener("click", () => pick(t));
 		t.addEventListener("keydown", (e) => {
@@ -98,7 +102,14 @@ if (arena) {
 	});
 
 	arena.classList.add("js");
-	show(tabs[0]);
+	// Back or a reload brings the last picked Reaper back.
+	let kept = null;
+	try {
+		kept = sessionStorage.getItem(KEPT);
+	} catch {}
+	const first = tabs.find((t) => t.id === kept) ?? tabs[0];
+	show(first);
+	if (first !== tabs[0]) keepInView(first, "auto");
 
 	// The 3D stage loads only when the arena comes near the screen, and only on
 	// a device that can draw it. The renders stay up everywhere else.

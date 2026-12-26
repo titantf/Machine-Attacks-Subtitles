@@ -218,7 +218,7 @@ h2 {
 /* A soft fade behind the tile, so page text scrolling under it does not show in the gap above */
 .bar::before { content: ""; position: absolute; inset: 0 0 auto; z-index: -1; height: calc(var(--bar-space) + 6px); background: linear-gradient(180deg, rgba(13, 14, 17, .9) 40%, rgba(13, 14, 17, 0)); pointer-events: none; }
 .bar-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(100%, calc(var(--wrap) - 2 * var(--pad) + 32px)); height: var(--bar-h); margin: 0 auto; padding: 0 10px 0 16px; background: var(--night-2); border-radius: 16px; box-shadow: 0 5px 0 rgba(0, 0, 0, .45); pointer-events: auto; }
-.mark { display: block; flex: none; }
+.mark { display: block; flex: none; padding: 8px 0; }
 .mark img { height: 34px; width: auto; }
 .bar nav { display: flex; align-items: center; gap: 2px; }
 .bar nav a { font: 700 15px/1 var(--display); text-transform: uppercase; letter-spacing: .03em; text-decoration: none; padding: 11px 12px 10px; border-radius: 9px; transition: background-color .15s ease, color .15s ease; }
@@ -808,7 +808,7 @@ h2 {
 .foot { background: var(--night-2); color: var(--paper-2); font-size: 15px; }
 .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-top: 24px; padding-bottom: 28px; }
 .foot nav { display: flex; gap: 20px; }
-.foot a { color: var(--paper); font-weight: 700; text-decoration: none; }
+.foot a { display: inline-block; padding: 8px 0; margin: -8px 0; color: var(--paper); font-weight: 700; text-decoration: none; }
 .foot a:hover { color: var(--amber); }
 
 /* Tablet */

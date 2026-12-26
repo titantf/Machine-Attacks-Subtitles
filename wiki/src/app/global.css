@@ -806,6 +806,7 @@ h1 {
 }
 .ma-bar-mark {
 	flex: none;
+	padding: 8px 0;
 }
 .ma-bar-mark img {
 	display: block;
@@ -1048,6 +1049,9 @@ h1 {
 	gap: 18px;
 }
 .ma-foot a {
+	display: inline-block;
+	padding: 8px 0;
+	margin: -8px 0;
 	color: var(--ma-paper);
 	text-decoration: none;
 	font-weight: 600;
@@ -1598,6 +1602,17 @@ h1 {
 	.ma-navbox div {
 		grid-template-columns: 1fr;
 		gap: 4px;
+	}
+	/* Room for a finger, also on the episode numbers */
+	.ma-navbox div > a {
+		padding: 4px 0;
+	}
+	.ma-navbox p {
+		gap: 2px 10px;
+	}
+	.ma-navbox p a {
+		min-width: 28px;
+		padding: 5px 0;
 	}
 }
 
