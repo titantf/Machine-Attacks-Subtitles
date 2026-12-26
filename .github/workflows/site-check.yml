@@ -1,0 +1,102 @@
+# Checks the live site (ma.titan.tf), started by hand:
+#   gh workflow run site-check.yml -f what=walk
+#   gh workflow run site-check.yml -f what=speed -f pages='["/","/wiki/"]'
+# walk: every page at 390, 768, 1024 and 1440 px, for sideways scrolling, cut text, broken
+# pictures, errors and dead links, with a picture of each page (scripts/site-check/walk.mjs).
+# speed: each page on a slow phone and a weak PC, with titan's own speed test, so the numbers
+# compare with titan.tf's. Reads the public site only: no secrets.
+name: Site check
+
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "walk, speed or both"
+        required: true
+        type: choice
+        options: [walk, speed, both]
+        default: walk
+      pages:
+        description: "speed: the paths, as a JSON list"
+        required: false
+        default: '["/", "/wiki/", "/wiki/episodes/", "/wiki/episodes/ep15/", "/wiki/guide/getting-started/", "/wiki/robots/common-robots/", "/wiki/robots/reapers/", "/wiki/characters/", "/wiki/characters/soldier/", "/wiki/watch/"]'
+      runs:
+        description: "speed: loads per page; the table shows the median"
+        required: false
+        default: "5"
+
+permissions:
+  contents: read
+
+jobs:
+  walk:
+    if: inputs.what != 'speed'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { width: 390, scheme: dark, links: "1" }
+          - { width: 390, scheme: light }
+          - { width: 768, scheme: dark }
+          - { width: 1024, scheme: dark }
+          - { width: 1440, scheme: dark }
+          - { width: 1440, scheme: light }
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container: mcr.microsoft.com/playwright:v1.65.2-noble
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/site-check
+      - name: Walk
+        env:
+          WALK_LINKS: ${{ matrix.links }}
+          WALK_OUT: ${{ github.workspace }}/walk
+          WALK_SCHEME: ${{ matrix.scheme }}
+          WALK_WIDTH: ${{ matrix.width }}
+        run: |
+          mkdir -p /tmp/run && cd /tmp/run
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund playwright-core@1.65.2 > /dev/null
+          cp "$GITHUB_WORKSPACE"/scripts/site-check/*.mjs .
+          HOME=/root node walk.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: walk-${{ matrix.width }}-${{ matrix.scheme }}
+          path: walk
+          retention-days: 7
+
+  speed:
+    if: inputs.what != 'walk'
+    strategy:
+      fail-fast: false
+      matrix:
+        page: ${{ fromJSON(inputs.pages) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: mcr.microsoft.com/playwright:v1.65.2-noble
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          repository: titantf/titan
+          sparse-checkout: |
+            scripts/ci/web-speed.mjs
+            scripts/ci/web-speed-why.mjs
+            scripts/ci/web-speed-net.mjs
+            scripts/ci/web-speed-restyle.mjs
+          sparse-checkout-cone-mode: false
+      - name: Measure
+        env:
+          SPEED_MODES: auto
+          SPEED_PAGES: https://ma.titan.tf${{ matrix.page }}
+          SPEED_RUNS: ${{ inputs.runs }}
+          SPEED_WHY: "1"
+        run: |
+          mkdir -p /tmp/run && cd /tmp/run
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund playwright-core@1.65.2 > /dev/null
+          cp "$GITHUB_WORKSPACE"/scripts/ci/web-speed*.mjs .
+          HOME=/root node web-speed.mjs
