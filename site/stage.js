@@ -35,8 +35,12 @@ export function hasWebGL() {
 		// stands still for seconds. It keeps the pictures instead.
 		const only = { failIfMajorPerformanceCaveat: true };
 		const context = probe.getContext("webgl2", only) ?? probe.getContext("webgl", only);
-		context?.getExtension("WEBGL_lose_context")?.loseContext();
-		return Boolean(context);
+		if (!context) return false;
+		// Some browsers draw that way without saying so; the renderer's name still tells.
+		const info = context.getExtension("WEBGL_debug_renderer_info");
+		const name = String(context.getParameter(info?.UNMASKED_RENDERER_WEBGL ?? context.RENDERER));
+		context.getExtension("WEBGL_lose_context")?.loseContext();
+		return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
 	} catch {
 		return false;
 	}

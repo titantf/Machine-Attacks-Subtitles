@@ -1603,7 +1603,13 @@ h1 {
 		grid-template-columns: 1fr;
 		gap: 4px;
 	}
-	/* Room for a finger, also on the episode numbers */
+}
+@media (max-width: 1023px), (pointer: coarse) {
+	/* Room for a finger, also on the episode numbers and the page's parent above the title */
+	#nd-page a.truncate {
+		padding: 4px 0;
+		margin: -4px 0;
+	}
 	.ma-navbox div > a {
 		padding: 4px 0;
 	}

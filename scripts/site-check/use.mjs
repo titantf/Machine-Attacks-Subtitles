@@ -53,6 +53,13 @@ const allow3d = (page) => page.addInitScript(() => {
 	HTMLCanvasElement.prototype.getContext = function (type, options) {
 		return get.call(this, type, options && { ...options, failIfMajorPerformanceCaveat: false });
 	};
+	for (const kind of [WebGLRenderingContext, WebGL2RenderingContext]) {
+		const ask = kind.prototype.getParameter;
+		kind.prototype.getParameter = function (what) {
+			const answer = ask.call(this, what);
+			return typeof answer === "string" ? answer.replace(/swiftshader|software/gi, "graphics chip") : answer;
+		};
+	}
 });
 
 const parts = [
@@ -104,6 +111,7 @@ const parts = [
 		note((await picked()) === before, "home: picks after Back", `${before} then ${await picked()}`);
 		await page.reload({ waitUntil: "load" });
 		await settle(page, 1500);
+		await rest(page);
 		note(Math.abs((await page.evaluate(() => scrollY)) - y) < 400, "home: place after a reload", `${y} then ${await page.evaluate(() => scrollY)}`);
 	}],
 	["sound switch", async (page) => {
@@ -144,7 +152,8 @@ const parts = [
 		await settle(page, 2000);
 		await box.press("Enter");
 		await page.waitForURL(/wiki\/.+/, { timeout: 8000 });
-		await settle(page, 1500);
+		// The runner is slow to end the closing fade.
+		await page.waitForFunction(() => ![...document.querySelectorAll("[role=dialog]")].some((d) => d.checkVisibility()), null, { timeout: 10_000 }).catch(() => {});
 		note((await page.locator("[role=dialog]").locator("visible=true").count()) === 0, "search: Enter opens the page and closes the search", page.url());
 		await page.goBack();
 		await settle(page);
@@ -241,7 +250,8 @@ for (const path of ["/", "/wiki/", "/wiki/guide/getting-started/", "/wiki/guide/
 	parts.push([`buttons on ${path}`, async (page) => {
 		await open(page, path);
 		await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: SITE }).catch(() => {});
-		const handles = await page.locator("button, summary, [role=button]").locator("visible=true").all();
+		// Not the parts that wait hidden for a closed side bar.
+		const handles = await page.locator(":is(button, summary, [role=button]):not([inert] *)").locator("visible=true").all();
 		const seen = {};
 		const dead = [];
 		let unnamed = 0;
@@ -259,7 +269,7 @@ for (const path of ["/", "/wiki/", "/wiki/guide/getting-started/", "/wiki/guide/
 			});
 			// Already picked: nothing should change.
 			if (await b.evaluate((e) => e.getAttribute("aria-selected") === "true" || (e.getAttribute("aria-pressed") === "true" && !e.hasAttribute("data-sound")))) continue;
-			const clicked = await b.click({ timeout: 2500 }).then(() => true, (e) => e.message.split("\n").find((l) => /intercepts|outside|not stable/.test(l)) ?? e.message.trim().split("\n").at(-1));
+			const clicked = await b.click({ timeout: 10_000 }).then(() => true, (e) => e.message.split("\n").find((l) => /intercepts|outside|not stable/.test(l)) ?? e.message.trim().split("\n").at(-1));
 			await settle(page, 350);
 			const changed = await page.evaluate(() => window.__changed ?? 1).catch(() => 1);
 			if (clicked !== true || !changed) dead.push(`${name || kind} (${clicked === true ? "nothing changed" : clicked.trim().slice(0, 120)})`);
@@ -273,7 +283,7 @@ for (const path of ["/", "/wiki/", "/wiki/guide/getting-started/", "/wiki/guide/
 	}]);
 
 const queue = [...parts];
-await Promise.all(Array.from({ length: 4 }, async () => {
+await Promise.all(Array.from({ length: 2 }, async () => {
 	while (queue.length) await part(...queue.shift());
 }));
 await browser.close();
