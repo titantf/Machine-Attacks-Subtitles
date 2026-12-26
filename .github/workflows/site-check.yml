@@ -3,6 +3,7 @@
 #   gh workflow run site-check.yml -f what=speed -f pages='["/","/wiki/"]'
 # walk: every page at 390, 768, 1024 and 1440 px, for sideways scrolling, cut text, broken
 # pictures, errors and dead links, with a picture of each page (scripts/site-check/walk.mjs).
+# use: clicks through the site at 390 and 1440 px (scripts/site-check/use.mjs), runs with walk.
 # speed: each page on a slow phone and a weak PC, with titan's own speed test, so the numbers
 # compare with titan.tf's. Reads the public site only: no secrets.
 name: Site check
@@ -11,10 +12,10 @@ on:
   workflow_dispatch:
     inputs:
       what:
-        description: "walk, speed or both"
+        description: "walk (with use), use alone, speed or both"
         required: true
         type: choice
-        options: [walk, speed, both]
+        options: [walk, use, speed, both]
         default: walk
       pages:
         description: "speed: the paths, as a JSON list"
@@ -30,7 +31,7 @@ permissions:
 
 jobs:
   walk:
-    if: inputs.what != 'speed'
+    if: inputs.what == 'walk' || inputs.what == 'both'
     strategy:
       fail-fast: false
       matrix:
@@ -68,8 +69,39 @@ jobs:
           path: walk
           retention-days: 7
 
+  use:
+    if: inputs.what != 'speed'
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390, 1440]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container: mcr.microsoft.com/playwright:v1.65.2-noble
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/site-check
+      - name: Use the site
+        env:
+          WALK_OUT: ${{ github.workspace }}/walk
+          WALK_WIDTH: ${{ matrix.width }}
+        run: |
+          mkdir -p /tmp/run && cd /tmp/run
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund playwright-core@1.65.2 > /dev/null
+          cp "$GITHUB_WORKSPACE"/scripts/site-check/*.mjs .
+          HOME=/root node use.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: use-${{ matrix.width }}
+          path: walk
+          retention-days: 7
+
   speed:
-    if: inputs.what != 'walk'
+    if: inputs.what == 'speed' || inputs.what == 'both'
     strategy:
       fail-fast: false
       matrix:
