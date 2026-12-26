@@ -7,7 +7,9 @@ import { say } from "./sound.js";
 
 const arena = document.querySelector("[data-arena]");
 if (arena) {
-	const TOP_HP = 200000;
+	// The most health any Reaper starts with. The bar grows with the square root, so
+	// Spencer's millions leave the others more than a sliver.
+	const TOP_HP = 8000000;
 	const tabs = [...arena.querySelectorAll('[role="tab"]')];
 	const stageEl = arena.querySelector("[data-stage]");
 	const ghost = arena.querySelector("[data-ghost]");
@@ -65,7 +67,7 @@ if (arena) {
 		if (emblem) emblem.loading = still.loading;
 		bossName.replaceChildren(...(emblem ? [emblem] : []), name);
 		bossHp.textContent = hp.toLocaleString("en-US");
-		bossFill.style.setProperty("--hp", String(Math.max(0.02, hp / TOP_HP)));
+		bossFill.style.setProperty("--hp", String(Math.sqrt(hp / TOP_HP)));
 		const art = file.querySelector(".still");
 		still.src = art.getAttribute("src");
 		still.alt = art.alt;
