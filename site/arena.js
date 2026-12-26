@@ -60,7 +60,9 @@ if (arena) {
 		ghost.style.setProperty("--len", String(name.length));
 		// The boss bar shows the same class emblem as the file card.
 		const icon = file.querySelector("h3 .ci");
-		bossName.replaceChildren(...(icon ? [icon.cloneNode()] : []), name);
+		const emblem = icon?.cloneNode();
+		if (emblem) emblem.loading = still.loading;
+		bossName.replaceChildren(...(emblem ? [emblem] : []), name);
 		bossHp.textContent = hp.toLocaleString("en-US");
 		bossFill.style.setProperty("--hp", String(Math.max(0.02, hp / TOP_HP)));
 		const art = file.querySelector(".still");
@@ -68,14 +70,16 @@ if (arena) {
 		still.alt = art.alt;
 		canvas.setAttribute("aria-label", `${art.alt}, in 3D. Drag to turn.`);
 		if (focus) tab.focus();
-		keepInView(tab);
 		stand(file);
 	}
 
 	tabs.forEach((t, n) => {
 		const pick = (tab, focus) => {
 			if (tab !== picked) speak(tab);
+			// The first Reaper's pictures wait until the arena is near. A picked one shows at once.
+			still.loading = "eager";
 			show(tab, focus);
+			keepInView(tab);
 		};
 		t.addEventListener("click", () => pick(t));
 		t.addEventListener("keydown", (e) => {

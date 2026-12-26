@@ -4,6 +4,15 @@ document.addEventListener("dragstart", (e) => {
 	if (e.target instanceof Element && e.target.closest("img, picture")) e.preventDefault();
 });
 
+// The Reapers in the hero step in when their pictures are here, not before.
+for (const img of document.querySelectorAll(".hero-cast img")) {
+	if (img.complete) continue;
+	img.style.animationPlayState = "paused";
+	const go = () => { img.style.animationPlayState = ""; };
+	img.addEventListener("load", go, { once: true });
+	img.addEventListener("error", go, { once: true });
+}
+
 // Hero HUD: cycles real on-screen lines from the maps, with the episode and starting cash
 // of the map each line comes from. Stays on the first line when the reader prefers reduced motion.
 (() => {
@@ -44,7 +53,10 @@ document.addEventListener("dragstart", (e) => {
 			const on = t === tab;
 			t.setAttribute("aria-selected", on);
 			t.tabIndex = on ? 0 : -1;
-			document.getElementById(t.getAttribute("aria-controls")).classList.toggle("on", on);
+			const perk = document.getElementById(t.getAttribute("aria-controls"));
+			// The first portrait waits until the picker is near. A picked one shows at once.
+			if (on && t !== tabs[0]) perk.querySelector("img").loading = "eager";
+			perk.classList.toggle("on", on);
 		});
 		if (focus) tab.focus();
 	};
