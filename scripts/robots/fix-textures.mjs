@@ -3,7 +3,7 @@
 // TF2 keeps paint/team-tint masks and phong masks in a texture's alpha. A WebP encoder run without
 // "exact" treats alpha 0 as see-through and blacks out the colour there, so the Cow Mangler, hats and
 // more came out black. This takes the same texture from Hype's converted items
-// (https://hype.titan.tf/assets/tf/<model>.glb, BLU ones from /assets/tf/skins/), checks it is the same
+// (https://titan.tf/assets/tf/<model>.glb, BLU ones from /assets/tf/skins/), checks it is the same
 // picture (same alpha, same colour where ours still has colour) and swaps the bytes in.
 // Textures that are black in the game too are left alone.
 //
@@ -70,7 +70,7 @@ async function hypeTexture(matName) {
   for (const g of guesses) {
     const file = path.join(cacheDir, g.replaceAll("/", "__") + ".glb");
     if (!fs.existsSync(file)) {
-      const r = await fetch(`https://hype.titan.tf/assets/tf/${g}.glb`);
+      const r = await fetch(`https://titan.tf/assets/tf/${g}.glb`);
       if (!r.ok) { fs.writeFileSync(file, ""); continue; }
       fs.writeFileSync(file, Buffer.from(await r.arrayBuffer()));
     }
@@ -84,14 +84,14 @@ async function hypeTexture(matName) {
   return null;
 }
 
-const bluIndex = await (await fetch("https://hype.titan.tf/assets/tf/skins/blu.json")).json();
+const bluIndex = await (await fetch("https://titan.tf/assets/tf/skins/blu.json")).json();
 async function bluTexture(matName) {
   const key = matName.includes("/") ? matName : Object.keys(bluIndex.materials).find((k) => k.endsWith("/" + matName));
   const e = bluIndex.materials?.[key];
   if (!e?.map) return null;
   const file = path.join(cacheDir, "skin__" + e.map.replaceAll("/", "__") + ".webp");
   if (!fs.existsSync(file)) {
-    const r = await fetch(`https://hype.titan.tf/assets/tf/skins/${e.map}.webp`);
+    const r = await fetch(`https://titan.tf/assets/tf/skins/${e.map}.webp`);
     fs.writeFileSync(file, r.ok ? Buffer.from(await r.arrayBuffer()) : "");
   }
   if (fs.statSync(file).size === 0) return null;

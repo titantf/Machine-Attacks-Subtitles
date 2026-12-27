@@ -76,7 +76,7 @@ node scripts/robots/check-robots.mjs
 
 If no robot holds a weapon, `--items <dir>` takes it from TF2's own item
 model as Hype converts it (`<dir>/<model>.glb`, from
-`https://hype.titan.tf/assets/tf/models/<model path>.glb`). Render the result
+`https://titan.tf/assets/tf/models/<model path>.glb`). Render the result
 and look at it before you ship it.
 
 ## Black or dark textures
