@@ -968,7 +968,7 @@ mark.hl { display: inline-block; padding: .02em .12em 0; margin: 0 .02em; backgr
 }
 
 /* Too narrow for all seven links in the floating bar */
-@media (max-width: 800px) {
+@media (max-width: 880px) {
 	.bar nav .nav-wide { display: none; }
 }
 

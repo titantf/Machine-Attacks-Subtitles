@@ -985,7 +985,7 @@ h1 {
 	box-shadow: 0 0 0 3px var(--ma-amber);
 }
 /* Phones: the slider hangs from the bar's right edge so it never runs off the screen */
-@media (max-width: 800px) {
+@media (max-width: 880px) {
 	.ma-bar-in {
 		position: relative;
 	}
@@ -1003,7 +1003,7 @@ h1 {
 		transform: none;
 	}
 }
-@media (max-width: 800px) {
+@media (max-width: 880px) {
 	.ma-bar nav .nav-wide {
 		display: none;
 	}
