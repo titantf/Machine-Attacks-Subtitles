@@ -617,6 +617,28 @@ h1 {
 	font-size: 13px;
 	color: var(--color-fd-muted-foreground);
 }
+/* The word on the stage while a model is on its way, or did not arrive */
+.ma-deck-wait {
+	position: absolute;
+	inset: 64px 16px 0;
+	display: grid;
+	place-content: center;
+	justify-items: center;
+	gap: 12px;
+	font-size: 15px;
+	color: var(--color-fd-muted-foreground);
+	pointer-events: none;
+}
+.ma-deck-wait button {
+	min-height: 44px;
+	padding: 0 20px;
+	border-radius: 999px;
+	font: 700 15px/1 var(--font-display);
+	color: var(--color-fd-foreground);
+	background: var(--color-fd-accent);
+	cursor: pointer;
+	pointer-events: auto;
+}
 .ma-deck-list {
 	max-height: var(--deck-h);
 	overflow-y: auto;

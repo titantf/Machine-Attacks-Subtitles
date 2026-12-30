@@ -177,7 +177,12 @@ export function say(cls, giant) {
 	next.volume = VOICE_VOLUME * vol;
 	next.addEventListener("ended", () => music && fade());
 	voice = next;
-	next.play().then(() => music && fade(), () => {});
+	next.play().then(() => music && fade(), () => {
+		// A line that did not arrive is not a robot talking: the music goes back up.
+		if (voice !== next) return;
+		voice = null;
+		if (music) fade();
+	});
 }
 
 /** Makes a button the sound switch. */

@@ -234,6 +234,22 @@ const parts = [
 		const now = await picked();
 		note(was === now, "robot list: pick after Back", `${was} then ${now}`);
 	}],
+	["3D robot that does not arrive", async (page) => {
+		await allow3d(page);
+		await page.route(/\.glb/, (r) => r.abort());
+		await open(page, "/wiki/episodes/ep4/");
+		const deck = page.locator(".ma-deck").first();
+		await deck.scrollIntoViewIfNeeded();
+		const again = deck.getByRole("button", { name: "Try again" });
+		await again.waitFor({ timeout: 30_000 });
+		await shot(page, "deck-failed");
+		await page.unroute(/\.glb/);
+		await again.click();
+		await deck.locator("[data-ready]").waitFor({ timeout: 30_000 });
+		await settle(page, 1500);
+		await shot(page, "deck-again");
+		note((await again.count()) === 0, "robot list: Try again brings the model");
+	}],
 	["no 3D and no sound script", async (page) => {
 		await page.route(/\/(stage|sound|arena)\.js/, (r) => r.abort());
 		await open(page, "/wiki/episodes/ep4/");

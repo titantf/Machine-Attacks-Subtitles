@@ -51,10 +51,12 @@ function makeRoom() {
 	}
 }
 
-/** Puts a stage on the canvas while the box is near the screen. Answers the stage, or null. */
+/** Puts a stage on the canvas while the box is near the screen. Answers the stage, or null.
+ * broken: the 3D code did not arrive or could not start, so the pictures or the plain list stay. */
 function useStage(box: React.RefObject<HTMLElement | null>) {
 	const [stage, setStage] = useState<Stage | null>(null);
 	const [canvasKey, setCanvasKey] = useState(0);
+	const [broken, setBroken] = useState(false);
 	const canvas = useRef<HTMLCanvasElement | null>(null);
 
 	useEffect(() => {
@@ -93,6 +95,7 @@ function useStage(box: React.RefObject<HTMLElement | null>) {
 				else setStage(current);
 			} catch {
 				current = null;
+				if (!gone) setBroken(true);
 			}
 			waking = false;
 		};
@@ -116,7 +119,7 @@ function useStage(box: React.RefObject<HTMLElement | null>) {
 		};
 	}, [box]);
 
-	return { stage, canvas, canvasKey };
+	return { stage, canvas, canvasKey, broken };
 }
 
 /** One robot model in a portrait box. The rendered portrait shows until the model stands. */
@@ -173,10 +176,14 @@ const fmt = (r: DeckRobot) => [r.giant ? `Giant ${r.cls}` : r.cls, r.hp ? `${r.h
 /** A stage with a list of robots beside it: pick one and it stands on the stage. */
 export function RobotDeckClient({ robots, label }: { robots: DeckRobot[]; label: string }) {
 	const box = useRef<HTMLDivElement>(null);
-	const { stage, canvas, canvasKey } = useStage(box);
+	const { stage, canvas, canvasKey, broken } = useStage(box);
 	const [pick, setPick] = useState(0);
 	const [shown, setShown] = useState(-1);
-	const [can3d, setCan3d] = useState<boolean | null>(null);
+	const [supported, setSupported] = useState<boolean | null>(null);
+	const can3d = broken ? false : supported;
+	// How the picked robot's model is doing, for the word on the stage while it is not up.
+	const [wait, setWait] = useState<"slow" | "failed" | null>(null);
+	const [tries, setTries] = useState(0);
 	const robot = robots[pick];
 
 	// Back or a reload brings the last picked robot of this list back.
@@ -197,7 +204,7 @@ export function RobotDeckClient({ robots, label }: { robots: DeckRobot[]; label:
 
 	useEffect(() => {
 		let on = true;
-		loadKit().then((k) => on && setCan3d(Boolean(k)));
+		loadKit().then((k) => on && setSupported(Boolean(k)));
 		return () => {
 			on = false;
 		};
@@ -209,17 +216,34 @@ export function RobotDeckClient({ robots, label }: { robots: DeckRobot[]; label:
 			return;
 		}
 		let on = true;
+		setWait(null);
+		// A model that is there at once needs no word.
+		const slow = setTimeout(() => setWait("slow"), 1200);
+		const again = () => setTries((n) => n + 1);
 		stage.load(robot.model).then(
-			(ok) => on && ok && setShown(pick),
-			() => {},
+			(ok) => {
+				if (!on || !ok) return;
+				clearTimeout(slow);
+				setWait(null);
+				setShown(pick);
+			},
+			() => {
+				if (!on) return;
+				clearTimeout(slow);
+				setWait("failed");
+				// Back online: try once more without a click.
+				addEventListener("online", again, { once: true });
+			},
 		);
 		// The robot after this one is a likely next pick.
 		const next = robots[pick + 1];
 		if (next) void stage.prefetch(next.model);
 		return () => {
 			on = false;
+			clearTimeout(slow);
+			removeEventListener("online", again);
 		};
-	}, [stage, robot, pick, robots]);
+	}, [stage, robot, pick, robots, tries]);
 
 	const single = robots.length === 1;
 	let lastCls = "";
@@ -245,6 +269,16 @@ export function RobotDeckClient({ robots, label }: { robots: DeckRobot[]; label:
 						</b>
 						<span>{fmt(robot)}</span>
 					</div>
+					{shown === pick || !wait ? null : (
+						<div className="ma-deck-wait" role="status">
+							<p>{wait === "slow" ? "Loading the 3D model" : "The 3D model did not load."}</p>
+							{wait === "failed" ? (
+								<button onClick={() => setTries((n) => n + 1)} type="button">
+									Try again
+								</button>
+							) : null}
+						</div>
+					)}
 				</div>
 			)}
 			{single && can3d !== false ? null : (
