@@ -422,7 +422,7 @@ h1 {
 	background: var(--color-fd-foreground);
 	color: var(--color-fd-background);
 }
-@media (max-width: 640px) {
+@media (max-width: 640px), (min-width: 768px) and (max-width: 1023px) {
 	.ma-dl-list li {
 		grid-template-columns: minmax(0, 1fr) auto;
 	}
@@ -741,7 +741,8 @@ h1 {
 	}
 }
 
-@media (max-width: 560px) {
+/* Phones, and tablets where the sidebar leaves the text no more room than a phone has */
+@media (max-width: 560px), (min-width: 768px) and (max-width: 1023px) {
 	.ma-robot {
 		grid-template-columns: 96px minmax(0, 1fr);
 		gap: 0 12px;
@@ -756,6 +757,15 @@ h1 {
 	.ma-robot-body > .ma-facts {
 		grid-template-columns: 1fr;
 		margin-bottom: 0;
+	}
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+	.ma-robot {
+		grid-template-columns: 150px minmax(0, 1fr);
+	}
+	/* Four facts as two pairs, never three and one */
+	.ma-facts:where(:has(> :nth-child(4):last-child)) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
@@ -1337,7 +1347,8 @@ h1 {
 	background: var(--color-fd-card);
 	font-size: 14px;
 }
-@media (min-width: 768px) {
+/* Beside the text only where both have room: on a tablet the sidebar already takes its share */
+@media (min-width: 1024px) {
 	.ma-ibox {
 		float: right;
 		width: 270px;
@@ -1698,4 +1709,16 @@ h1 img.ma-ci.ma-ci {
 /* In a table the emblem stays on the same line as its name, also in narrow phone columns. */
 td:has(> img.ma-ci) {
 	white-space: nowrap;
+}
+
+/* Robot tables end in a sentence: give it room and let the table scroll, not one word a line */
+@media (max-width: 1023px) {
+	tr:has(> td:first-child > img.ma-ci) > td:nth-child(4):last-child {
+		min-width: 200px;
+	}
+}
+
+/* The sidebar never folds away here, so its column has nothing to slide for: the page stands still from the first paint */
+#nd-docs-layout {
+	transition: none;
 }
