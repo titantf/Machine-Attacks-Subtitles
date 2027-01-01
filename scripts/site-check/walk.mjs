@@ -62,7 +62,15 @@ const context = await browser.newContext({ colorScheme: SCHEME, isMobile: WIDTH 
 const results = {};
 const queue = [...pages];
 
+// The host answers 429 when one visitor opens this many pages at once. That says nothing about
+// the page, so everyone waits a minute and the page is opened again, up to five times.
+const PAUSE_MS = 65_000;
+const tries = {};
+let quietUntil = 0;
+const turnedAway = (r) => r && (r.status === 429 || r.errors.some((e) => e.startsWith("429 ")));
+
 async function visit(url) {
+	await new Promise((done) => setTimeout(done, Math.max(0, quietUntil - Date.now())));
 	const page = await context.newPage();
 	const errors = [];
 	page.on("pageerror", (e) => errors.push(`error: ${e.message.slice(0, 160)}`));
@@ -88,7 +96,15 @@ async function visit(url) {
 	await page.close();
 }
 await Promise.all(Array.from({ length: AT_ONCE }, async () => {
-	while (queue.length) await visit(queue.shift());
+	while (queue.length) {
+		const url = queue.shift();
+		await visit(url);
+		tries[url] = (tries[url] ?? 0) + 1;
+		if (turnedAway(results[url]) && tries[url] < 5) {
+			quietUntil = Math.max(quietUntil, Date.now() + PAUSE_MS);
+			queue.push(url);
+		}
+	}
 }));
 await browser.close();
 
