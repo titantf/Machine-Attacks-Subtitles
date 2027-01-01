@@ -1711,10 +1711,21 @@ td:has(> img.ma-ci) {
 	white-space: nowrap;
 }
 
-/* Robot tables end in a sentence: give it room and let the table scroll, not one word a line */
+/* A table that ends in a sentence: on phones and tablets the sentence goes under its row at full width */
 @media (max-width: 1023px) {
-	tr:has(> td:first-child > img.ma-ci) > td:nth-child(4):last-child {
-		min-width: 200px;
+	.ma-told :is(table, thead, tbody) {
+		display: block;
+	}
+	.ma-told tr {
+		display: grid;
+		grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+	}
+	.ma-told th:nth-child(4) {
+		display: none;
+	}
+	.ma-told td:nth-child(4) {
+		grid-column: 1 / -1;
+		padding-top: 0;
 	}
 }
 
