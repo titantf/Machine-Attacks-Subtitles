@@ -102,7 +102,7 @@ export const episodes: [slug: string, ep: string, title: string][] = [
 	["ep10b", "10b", "Afterlife"],
 	["ep11", "11", "We Are Back!"],
 	["ep12", "12", "The Rebel Robot"],
-	["ep12b", "12, parts 1 to 3", "Out by bumper car"],
+	["ep12b", "12b", "Out by bumper car"],
 	["ep13", "13", "Dust"],
 	["ep14", "14", "Welcome to Mann City"],
 	["ep15", "15", "The Way to the Main Base"],

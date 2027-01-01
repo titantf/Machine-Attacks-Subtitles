@@ -528,7 +528,7 @@ h2 {
 	transition: transform .3s ease;
 }
 .roll button { container-type: inline-size; }
-.roll button span { font: 800 min(15px, calc(145cqi / (var(--len, 8) + 2)))/1.1 var(--display); text-transform: uppercase; margin-top: 8px; padding: 0 4px; white-space: nowrap; }
+.roll button span { font: 800 min(15px, calc(133cqi / (var(--len, 8) + 2.3)))/1.1 var(--display); text-transform: uppercase; margin-top: 8px; padding: 0 4px; white-space: nowrap; }
 .roll button small { font: 500 12px/1.2 var(--sans); color: var(--paper-2); margin-top: 3px; }
 .roll button:hover { background: var(--night-3); }
 .roll button:hover > img { transform: scale(1.06); }
@@ -923,7 +923,7 @@ mark.hl { display: inline-block; padding: .02em .12em 0; margin: 0 .02em; backgr
 	.arena.js .stage { min-height: clamp(420px, 70vh, 620px); }
 	.roll, .roll[aria-labelledby="roll-fifteen"] { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 calc(-1 * var(--pad)); padding: 4px var(--pad) 2px; scroll-padding: 0 var(--pad); }
 	.roll::-webkit-scrollbar { display: none; }
-	.roll button { flex: 0 0 104px; scroll-snap-align: start; }
+	.roll button { flex: 0 0 120px; scroll-snap-align: start; }
 	.giants { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.classes-in { grid-template-columns: minmax(0, 1fr); }
 	.room, .room:nth-child(n+4) { grid-column: span 3; }
@@ -954,6 +954,9 @@ mark.hl { display: inline-block; padding: .02em .12em 0; margin: 0 .02em; backgr
 	.facts > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 	.num-cut { display: none; }
 	.facts dt { font-size: clamp(44px, 11.5vw, 96px); }
+	/* The nine classes stay in one row, and both tiles keep one height */
+	.facts:not(.played) .f-ic { min-height: 50px; }
+	.f-ic:has(img:nth-child(9)) img { height: 26px; }
 	.played dt { font-size: clamp(34px, 9vw, 72px); }
 	.route { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 	.route li:first-child { grid-column: 1 / -1; }
@@ -988,6 +991,9 @@ mark.hl { display: inline-block; padding: .02em .12em 0; margin: 0 .02em; backgr
 	.snd-pop { left: auto; right: 0; transform: translateY(-6px); }
 	.snd-wrap:hover .snd-pop, .snd-wrap:focus-within .snd-pop, .snd-wrap.is-open .snd-pop { transform: none; }
 	.snd-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+	/* The nine classes in a 3 by 3 tile */
+	.f-ic:has(img:nth-child(9)) { display: grid; grid-template-columns: repeat(3, auto); }
+	.f-ic:has(img:nth-child(9)) img { height: 36px; }
 	.scene { min-height: 64vh; }
 	.scene-in { padding-top: 110px; }
 	.act h3 { flex-direction: column; align-items: flex-start; gap: 10px; }

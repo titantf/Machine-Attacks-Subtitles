@@ -21,4 +21,4 @@ Use absolute URLs, for example `https://ma.titan.tf/img/og/episodes/ep7.jpg`, wi
 | `watch.jpg` | `/wiki/watch/` |
 | `sources.jpg` | `/wiki/sources/` |
 
-When a page's title or description changes, remake its card with `scripts/og/make.py` (needs Python with Pillow and Chrome): `python scripts/og/make.py . site/img/og`.
+When a page's title or description changes, remake its card with `scripts/og/make.py` (needs Python with Pillow and Chrome): `python scripts/og/make.py . site/img/og`. Without Chrome at hand, start the **Share cards** workflow and download its pictures.

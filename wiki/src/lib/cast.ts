@@ -42,7 +42,9 @@ export function allLines(): Line[] {
 		for (const raw of readFileSync(join(dir, file), "utf8").split(/\r?\n/)) {
 			const m = /^\s*"[^"]+"\s+"([A-Z][A-Za-z ]{1,24}): (.+)"\s*$/.exec(raw);
 			if (!m) continue;
-			const [, speaker, text] = m;
+			const speaker = m[1];
+			// The files write a line break as \n
+			const text = m[2].replace(/\s*\\n\s*/g, " ").trim();
 			const key = `${speaker}|${text}`;
 			if (seen.has(key)) continue;
 			seen.add(key);

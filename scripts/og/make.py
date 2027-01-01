@@ -123,8 +123,10 @@ def feature(kind, names):
     if not names:
         return ""
     parts = []
-    if kind == "shot":  # one episode screenshot, 416x236 shown at 430 wide
-        parts.append(f'<img src="{img(names[0])}" alt="" style="width:430px;top:120px;left:0;rotate:3deg">')
+    if kind == "shot":  # one episode screenshot, 416x236 shown at 430 wide; a square one smaller, clear of the address
+        w, h = Image.open(SITE / "img" / f"{names[0]}.webp").size
+        size = "width:370px;top:50px;left:50px" if h > w * 0.8 else "width:430px;top:120px;left:0"
+        parts.append(f'<img src="{img(names[0])}" alt="" style="{size};rotate:3deg">')
         if len(names) > 1:
             parts.append(f'<img src="{img(names[1])}" alt="" style="width:300px;top:262px;left:-6px;rotate:-4deg">')
     elif kind == "video":  # two 960x540 thumbnails
@@ -202,7 +204,8 @@ def main():
         "common-robots": ("shot", ["ep8", "ep11"]),
     }
     for stem, art in robot_art.items():
-        m = front(DOCS / "robots" / f"{stem}.mdx")
+        page = DOCS / "robots" / f"{stem}.mdx"
+        m = front(page if page.exists() else DOCS / "robots" / stem / "index.mdx")
         jobs.append(card(f"robots/{stem}", "Wiki · Robots", m["title"], m["description"], art=art, seed=5))
 
     classes = [f"class-{c}" for c in ["scout", "soldier", "pyro", "demoman", "heavy", "engineer", "medic", "sniper", "spy"]]

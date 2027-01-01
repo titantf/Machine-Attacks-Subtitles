@@ -151,6 +151,9 @@ export function Appearances({ id }: { id: string }) {
 	);
 }
 
+/** A line with its stage directions, such as *Shutting down*, in italics. */
+const spoken = (text: string) => text.split(/\*([^*]+)\*/).map((part, i) => (i % 2 ? <em key={i}>{part}</em> : part));
+
 /** Every line a character speaks in the rewritten subtitles, episode by episode. */
 export function Lines({ id }: { id: string }) {
 	const c = need(id);
@@ -170,7 +173,7 @@ export function Lines({ id }: { id: string }) {
 						</summary>
 						<ul>
 							{mine.map((l) => (
-								<li key={l.text}>{l.text}</li>
+								<li key={l.text}>{spoken(l.text)}</li>
 							))}
 						</ul>
 					</details>
